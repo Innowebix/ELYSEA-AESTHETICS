@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import InsightsDirectory from "@/components/insights-directory";
 import { PageIntro, PageLinks } from "@/components/inner-page";
@@ -9,20 +10,12 @@ const title = `Insights | ${CLINIC.name}`;
 const description =
     `Explore clinic guides and informational articles from ${CLINIC.name} in Bharuch, Gujarat.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title,
     description,
-    robots: {
-        index: false,
-        follow: true,
-    },
-    openGraph: {
-        title,
-        description,
-        type: "website",
-        locale: "en_IN",
-    },
-};
+    pathname: "/insights",
+    indexable: false,
+});
 
 export default function InsightsPage() {
     return (

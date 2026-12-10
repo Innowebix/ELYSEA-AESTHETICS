@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -37,16 +40,11 @@ export async function generateMetadata({
     const description =
         `Explore ${category.name.toLowerCase()} services at ${CLINIC.name} in Bharuch. Contact our clinic for treatment information and availability.`;
 
-    return {
+    return createPageMetadata({
         title,
         description,
-        openGraph: {
-            title,
-            description,
-            type: "website",
-            locale: "en_IN",
-        },
-    };
+        pathname: category.href,
+    });
 }
 
 export default async function CategoryPage({
@@ -61,6 +59,13 @@ export default async function CategoryPage({
 
     return (
         <div className="relative bg-porcelain">
+            <JsonLd
+                data={getBreadcrumbSchema([
+                    { name: "Home", pathname: "/" },
+                    { name: "Treatments", pathname: "/treatments" },
+                    { name: category.name, pathname: category.href },
+                ])}
+            />
             <header className="mx-auto max-w-7xl px-5 pb-14 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pb-20 lg:pt-48">
                 <nav
                     aria-label="Breadcrumb"

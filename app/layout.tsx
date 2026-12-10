@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import type { Metadata, Viewport } from "next";
@@ -20,6 +21,7 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
+    metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
 	title: "Elysèa Aesthetic Clinic | Skin, Hair & Laser Care in Bharuch",
 	description:
 		"Explore skin, cosmetic, facial, hair, laser and minor-procedure services at Elysèa Aesthetic Clinic in Bharuch, Gujarat. Contact the clinic directly for service details and availability.",

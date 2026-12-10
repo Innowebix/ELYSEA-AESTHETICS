@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Results from "@/components/results";
 import { PageIntro, PageLinks } from "@/components/inner-page";
@@ -6,16 +7,12 @@ import { CLINIC } from "@/lib/clinic";
 const title = `Our Clinic | ${CLINIC.name}`;
 const description = `Explore photographs of ${CLINIC.name} and find out how to visit our clinic in Bharuch, Gujarat.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title,
     description,
-    openGraph: {
-        title,
-        description,
-        type: "website",
-        locale: "en_IN",
-    },
-};
+    pathname: "/our-clinic",
+    indexable: true,
+});
 
 export default function OurClinicPage() {
     return (

@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Faq from "@/components/faq";
 import { PageIntro, PageLinks } from "@/components/inner-page";
@@ -6,16 +7,12 @@ import { CLINIC } from "@/lib/clinic";
 const title = `Frequently Asked Questions | ${CLINIC.name}`;
 const description = `Find answers to frequently asked questions about ${CLINIC.name}, treatment enquiries and visiting our clinic in Bharuch.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title,
     description,
-    openGraph: {
-        title,
-        description,
-        type: "website",
-        locale: "en_IN",
-    },
-};
+    pathname: "/faq",
+    indexable: true,
+});
 
 export default function FaqPage() {
     return (

@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import TreatmentCategoryNavigation from "@/components/treatment-category-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -5,11 +6,11 @@ import TreatmentDirectory from "@/components/treatment-directory";
 import { CLINIC } from "@/lib/clinic";
 import { TREATMENT_STATS } from "@/lib/treatments";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title: `Treatments & Services | ${CLINIC.name}`,
-    description:
-        `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in Bharuch, Gujarat.`,
-};
+    description: `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in Bharuch, Gujarat.`,
+    pathname: "/treatments",
+});
 
 export default function TreatmentsPage() {
     return (

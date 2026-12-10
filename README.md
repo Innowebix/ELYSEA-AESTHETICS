@@ -20,3 +20,24 @@ npm run dev      # http://localhost:3000
 npm run build && npm start
 npm run typecheck
 ```
+
+## SEO and production environment
+
+The website uses the following server-side environment variables:
+
+- SITE_URL: Official HTTPS origin of the production website.
+- SITE_INDEXING_ENABLED: Set to true only on approved production deployments.
+
+Configure these variables before running the production build.
+
+Development and preview deployments should keep indexing disabled.
+
+When the production origin is missing, canonical URLs are omitted
+and search indexing is disabled.
+
+The sitemap includes only pages approved for indexing.
+
+Individual treatment pages and Insights currently remain noindex
+until their content has been reviewed and approved.
+
+Never deploy with example.com as the production SITE_URL.

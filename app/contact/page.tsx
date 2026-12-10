@@ -1,3 +1,4 @@
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Visit from "@/components/visit";
 import { PageIntro, PageLinks } from "@/components/inner-page";
@@ -6,16 +7,12 @@ import { CLINIC } from "@/lib/clinic";
 const title = `Contact Us | ${CLINIC.name}`;
 const description = `Find the address, opening hours and contact information for ${CLINIC.name} in Bharuch, Gujarat. Contact our clinic directly for enquiries.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title,
     description,
-    openGraph: {
-        title,
-        description,
-        type: "website",
-        locale: "en_IN",
-    },
-};
+    pathname: "/contact",
+    indexable: true,
+});
 
 export default function ContactPage() {
     return (

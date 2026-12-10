@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,20 +33,13 @@ export async function generateMetadata({
 
     const title = `${article.title} | ${CLINIC.name}`;
 
-    return {
+    return createPageMetadata({
         title,
         description: article.excerpt,
-        robots: {
-            index: false,
-            follow: true,
-        },
-        openGraph: {
-            title,
-            description: article.excerpt,
-            type: "article",
-            locale: "en_IN",
-        },
-    };
+        pathname: `/insights/${article.slug}`,
+        type: "article",
+        indexable: false,
+    });
 }
 
 export default async function InsightPage({
@@ -58,6 +54,13 @@ export default async function InsightPage({
 
     return (
         <div className="relative bg-porcelain">
+            <JsonLd
+                data={getBreadcrumbSchema([
+                    { name: "Home", pathname: "/" },
+                    { name: "Insights", pathname: "/insights" },
+                    { name: article.title, pathname: `/insights/${article.slug}` },
+                ])}
+            />
             <article>
                 <header className="mx-auto max-w-5xl px-5 pb-14 pt-32 sm:px-8 sm:pt-40 lg:pt-48">
                     <nav

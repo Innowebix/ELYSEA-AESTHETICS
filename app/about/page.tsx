@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { getDoctorSchema } from "@/lib/schema";
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Story from "@/components/story";
 import { PageIntro, PageLinks } from "@/components/inner-page";
@@ -6,16 +9,12 @@ import { CLINIC } from "@/lib/clinic";
 const title = `About Us | ${CLINIC.name}`;
 const description = `Meet the doctor and discover the approach to skin, hair and aesthetic care at ${CLINIC.name} in Bharuch, Gujarat.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
     title,
     description,
-    openGraph: {
-        title,
-        description,
-        type: "website",
-        locale: "en_IN",
-    },
-};
+    pathname: "/about",
+    indexable: true,
+});
 
 export default function AboutPage() {
     return (
@@ -28,6 +27,7 @@ export default function AboutPage() {
                 description="Get to know our clinic, our doctor and our approach to skin, hair and aesthetic care."
             />
 
+            <JsonLd data={getDoctorSchema()} />
             <Story />
 
             <PageLinks

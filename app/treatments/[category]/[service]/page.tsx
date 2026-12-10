@@ -1,3 +1,6 @@
+import JsonLd from "@/components/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
+import { createPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,20 +35,12 @@ export async function generateMetadata({
     const title = `${treatment.name} in Bharuch | ${CLINIC.name}`;
     const description = `Enquire about ${treatment.name} at ${CLINIC.name} in Bharuch, Gujarat. Contact our clinic for information and availability.`;
 
-    return {
+    return createPageMetadata({
         title,
         description,
-        robots: {
-            index: false,
-            follow: true,
-        },
-        openGraph: {
-            title,
-            description,
-            type: "website",
-            locale: "en_IN",
-        },
-    };
+        pathname: treatment.href,
+        indexable: false,
+    });
 }
 
 export default async function TreatmentPage({
@@ -62,6 +57,14 @@ export default async function TreatmentPage({
 
     return (
         <div className="relative bg-porcelain">
+            <JsonLd
+                data={getBreadcrumbSchema([
+                    { name: "Home", pathname: "/" },
+                    { name: "Treatments", pathname: "/treatments" },
+                    { name: category.name, pathname: category.href },
+                    { name: treatment.name, pathname: treatment.href },
+                ])}
+            />
             <header className="mx-auto max-w-7xl px-5 pb-16 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pt-48">
                 <nav
                     aria-label="Breadcrumb"
