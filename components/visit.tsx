@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 import {
     ArrowUpRight,
@@ -90,17 +90,36 @@ function ClinicMap() {
     );
 }
 
-export default function Visit() {
-    const [today, setToday] = useState("");
+const clinicWeekdayFormatter = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    timeZone: CLINIC.timezone,
+});
 
-    useEffect(() => {
-        setToday(
-            new Intl.DateTimeFormat("en-US", {
-                weekday: "long",
-                timeZone: CLINIC.timezone,
-            }).format(new Date())
-        );
-    }, []);
+function getClinicWeekday() {
+    return clinicWeekdayFormatter.format(new Date());
+}
+
+function getServerClinicWeekday() {
+    return "";
+}
+
+function subscribeToClinicWeekday(callback: () => void) {
+    const timer = window.setInterval(callback, 60_000);
+
+    document.addEventListener("visibilitychange", callback);
+
+    return () => {
+        window.clearInterval(timer);
+        document.removeEventListener("visibilitychange", callback);
+    };
+}
+
+export default function Visit() {
+    const today = useSyncExternalStore(
+        subscribeToClinicWeekday,
+        getClinicWeekday,
+        getServerClinicWeekday
+    );
 
     return (
         <section

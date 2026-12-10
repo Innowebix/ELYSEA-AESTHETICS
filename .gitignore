@@ -7,3 +7,19 @@ out
 
 # Next.js generated type declarations
 /next-env.d.ts
+
+# Private environment configuration
+.env
+.env.*
+!.env.example
+
+# Test and quality assurance output
+coverage/
+playwright-report/
+test-results/
+eslint-report.json
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

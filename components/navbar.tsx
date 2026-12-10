@@ -40,6 +40,12 @@ export default function Navbar() {
     const pathname = usePathname();
     const router = useRouter();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [previousPathname, setPreviousPathname] = useState(pathname);
+
+    if (previousPathname !== pathname) {
+        setPreviousPathname(pathname);
+        setMenuOpen(false);
+    }
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
     const menuRef = useRef<HTMLDivElement>(null);
@@ -54,10 +60,6 @@ export default function Navbar() {
         window.addEventListener("scroll", onScroll, { passive: true });
         return () => window.removeEventListener("scroll", onScroll);
     }, []);
-
-    useEffect(() => {
-        setMenuOpen(false);
-    }, [pathname]);
 
     useEffect(() => {
         const media = window.matchMedia("(min-width: 1280px)");

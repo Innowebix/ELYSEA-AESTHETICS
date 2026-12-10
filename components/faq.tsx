@@ -167,7 +167,7 @@ export default function Faq() {
             </p>
 
             <h3 className="mt-3 font-display text-2xl text-plum">
-              Let's talk.
+              Let&apos;s talk.
             </h3>
 
             <a
