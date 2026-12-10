@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysea Aesthetic Clinic, I would like to know more about your services."
+  "Hello Elysèa Aesthetic Clinic, I would like to know more about your services."
 );
 
 export default function Story() {
@@ -55,7 +55,7 @@ export default function Story() {
 
                 <Image
                   src="/images/doctor/dr-vrujal-mistry.jpg"
-                  alt="Dr. Vrujal Mistry of Elysea Aesthetic Clinic"
+                  alt="Dr. Vrujal Mistry of Elysèa Aesthetic Clinic"
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"
                   className="object-cover object-top"
@@ -67,7 +67,7 @@ export default function Story() {
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-5 sm:px-3 sm:pt-6">
                 <div>
                   <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper">
-                    Elysea Aesthetic Clinic
+                    Elysèa Aesthetic Clinic
                   </p>
                   <p className="mt-1 font-display text-lg italic text-plum">
                     Professional care, personal attention.
@@ -102,7 +102,7 @@ export default function Story() {
               </div>
 
               <p className="font-display text-lg italic text-copper/80 sm:text-xl">
-                The person behind Elysea
+                The person behind Elysèa
               </p>
 
               <h2
@@ -133,12 +133,12 @@ export default function Story() {
               <p className="mt-7 max-w-xl text-[14px] leading-[2] text-plum/70 sm:text-[15px]">
                 Dr. Vrujal Mistry brings over eight years of experience
                 in the medical field. Her qualifications and professional
-                background form an important part of Elysea Aesthetic
+                background form an important part of Elysèa Aesthetic
                 Clinic&apos;s identity.
               </p>
 
               <p className="mt-4 max-w-xl text-[14px] leading-[2] text-plum/70 sm:text-[15px]">
-                At Elysea, the range of clinic services includes skin
+                At Elysèa, the range of clinic services includes skin
                 concerns, cosmetic procedures, medical facials, hair,
                 laser and minor procedures.
               </p>
@@ -225,7 +225,7 @@ export default function Story() {
 
             <div>
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-copper">
-                Elysea Aesthetic Clinic
+                Elysèa Aesthetic Clinic
               </p>
 
               <p className="mt-2 font-display text-xl italic text-plum sm:text-2xl">

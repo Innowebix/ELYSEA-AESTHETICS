@@ -1,6 +1,6 @@
-# ELYSEA AESTHETIC CLINIC
+# ELYSÈA AESTHETIC CLINIC
 
-A one-page clinic information site for Elysea Aesthetic Clinic in Bharuch, Gujarat. Service enquiries open WhatsApp with a prefilled message. The website does not create, confirm, or store appointments.
+A one-page clinic information site for Elysèa Aesthetic Clinic in Bharuch, Gujarat. Service enquiries open WhatsApp with a prefilled message. The website does not create, confirm, or store appointments.
 
 ## Stack
 

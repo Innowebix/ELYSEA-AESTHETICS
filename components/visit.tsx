@@ -26,7 +26,7 @@ function ClinicMap() {
 
             {mapLoaded ? (
                 <iframe
-                    title="Elysea Aesthetic Clinic Location on Google Maps"
+                    title="Elysèa Aesthetic Clinic Location on Google Maps"
                     src={CLINIC.mapsEmbedUrl}
                     width="100%"
                     height="100%"
@@ -39,7 +39,7 @@ function ClinicMap() {
             ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-blush via-porcelain to-sand p-6 text-center">
                     <MapPin className="h-8 w-8 text-copper" aria-hidden="true" />
-                    <p className="mt-3 font-display text-xl text-plum">View Elysea on Google Maps</p>
+                    <p className="mt-3 font-display text-xl text-plum">View Elysèa on Google Maps</p>
                     <p className="mt-2 max-w-sm text-xs leading-relaxed text-plum/60">
                         Loading the embedded map connects to Google Maps.
                     </p>
@@ -77,7 +77,7 @@ function ClinicMap() {
                     </span>
 
                     <span className="font-display text-base font-medium leading-tight text-plum">
-                        Elysea Aesthetic Clinic
+                        Elysèa Aesthetic Clinic
                     </span>
                 </span>
             </div>
@@ -116,7 +116,7 @@ export default function Visit() {
                             Find your way to <Em>calm.</Em>
                         </>
                     }
-                    description="Find Elysea Aesthetic Clinic at the exact location below. Open directions for your route and enjoy a smoother arrival."
+                    description="Find Elysèa Aesthetic Clinic at the exact location below. Open directions for your route and enjoy a smoother arrival."
                 />
 
                 <div className="mt-12 grid gap-8 lg:grid-cols-2">
@@ -137,7 +137,7 @@ export default function Visit() {
 
                                     <div>
                                         <p className="text-sm font-bold text-plum">
-                                            Elysea Aesthetic Clinic
+                                            Elysèa Aesthetic Clinic
                                         </p>
 
                                         <p className="text-sm text-plum/55">
@@ -291,7 +291,7 @@ export default function Visit() {
                                     </h3>
 
                                     <p className="mt-2 max-w-md text-sm leading-relaxed text-cream/65">
-                                        Contact Elysea directly to ask which services are available and plan a visit.
+                                        Contact Elysèa directly to ask which services are available and plan a visit.
                                     </p>
 
                                     <Button
@@ -301,7 +301,7 @@ export default function Visit() {
                                         asChild
                                     >
                                         <a
-                                            href={createWhatsAppUrl("Hello Elysea Aesthetic Clinic, I would like to enquire about your services and visit availability.")}
+                                            href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to enquire about your services and visit availability.")}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >

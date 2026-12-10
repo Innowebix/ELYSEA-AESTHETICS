@@ -1,6 +1,6 @@
-# Elysea image asset placement
+# Elysèa image asset placement
 
-Extract this archive at the root of the `elysea` Next.js project (the same directory as `package.json`).
+Extract this archive at the root of the `elysèa` Next.js project (the same directory as `package.json`).
 
 ## Public website images
 

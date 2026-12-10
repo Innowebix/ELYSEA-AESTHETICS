@@ -40,7 +40,7 @@ export default function Treatments() {
             <span className="h-px w-10 bg-copper/70" />
 
             <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper sm:text-[11px]">
-              Discover Elysea
+              Discover Elysèa
             </span>
 
             <span className="h-px w-10 bg-copper/70" />
@@ -59,7 +59,7 @@ export default function Treatments() {
 
           <p className="mx-auto mt-6 max-w-2xl text-sm leading-[1.9] text-plum/65 sm:text-base">
             Explore the range of skin, hair, laser and aesthetic
-            services offered at Elysea Aesthetic Clinic.
+            services offered at Elysèa Aesthetic Clinic.
           </p>
 
           <div className="mt-7 flex items-center justify-center gap-2">
@@ -147,7 +147,7 @@ export default function Treatments() {
                 {/* WhatsApp enquiry */}
                 <div className="relative mt-7 border-t border-sand/70 pt-5">
                   <a
-                    href={createWhatsAppUrl(`Hello Elysea Aesthetic Clinic, I would like to enquire about ${category.name} services.`)}
+                    href={createWhatsAppUrl(`Hello Elysèa Aesthetic Clinic, I would like to enquire about ${category.name} services.`)}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Enquire about ${category.name} services on WhatsApp`}
@@ -176,16 +176,16 @@ export default function Treatments() {
           className="mt-14 flex flex-col items-center gap-4 border-t border-sand/80 pt-9 text-center"
         >
           <p className="font-display text-xl italic text-plum/80 sm:text-2xl">
-            Discover the services available at Elysea.
+            Discover the services available at Elysèa.
           </p>
 
           <a
-            href={createWhatsAppUrl("Hello Elysea Aesthetic Clinic, I would like to enquire about your services.")}
+            href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to enquire about your services.")}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-xs font-semibold tracking-wide text-cream transition-all duration-300 hover:-translate-y-1 hover:bg-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
           >
-            Enquire with Elysea
+            Enquire with Elysèa
 
             <ArrowUpRight className="h-4 w-4" />
           </a>

@@ -18,7 +18,7 @@ import {
 import { CLINIC, HOURS, SERVICE_CATEGORIES, createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysea Aesthetic Clinic, I would like to enquire about your services."
+  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
 );
 const HOURS_SUMMARY = HOURS.map((row) => `${row.label}: ${row.time}`).join("; ");
 const HOURS_GROUPS = HOURS.reduce<Array<{ days: string[]; time: string }>>(
@@ -40,19 +40,19 @@ const CATEGORY_SUMMARY = SERVICE_CATEGORIES.map((category) => category.name).joi
 
 const FAQS = [
   {
-    question: "What services are available at Elysea?",
+    question: "What services are available at Elysèa?",
     answer:
-      `Elysea Aesthetic Clinic offers these service categories: ${CATEGORY_SUMMARY}. Please explore our Treatments section for the listed services.`,
+      `Elysèa Aesthetic Clinic offers these service categories: ${CATEGORY_SUMMARY}. Please explore our Treatments section for the listed services.`,
   },
   {
-    question: "Who is the doctor at Elysea?",
+    question: "Who is the doctor at Elysèa?",
     answer:
-      `Dr. Vrujal Mistry is Elysea Aesthetic Clinic's Consultant Aesthetic Physician, Cosmetologist and Trichologist. Her qualifications are ${CLINIC.doctor.qualifications}, and she has ${CLINIC.doctor.experience}.`,
+      `Dr. Vrujal Mistry is Elysèa Aesthetic Clinic's Consultant Aesthetic Physician, Cosmetologist and Trichologist. Her qualifications are ${CLINIC.doctor.qualifications}, and she has ${CLINIC.doctor.experience}.`,
   },
   {
-    question: "Where is Elysea Aesthetic Clinic located?",
+    question: "Where is Elysèa Aesthetic Clinic located?",
     answer:
-      `Elysea Aesthetic Clinic is located at ${CLINIC.fullAddress}. Please use the Visit section for directions.`,
+      `Elysèa Aesthetic Clinic is located at ${CLINIC.fullAddress}. Please use the Visit section for directions.`,
   },
   {
     question: "What are the clinic opening hours?",
@@ -62,12 +62,12 @@ const FAQS = [
   {
     question: "How can I enquire about treatments?",
     answer:
-      `Contact Elysea Aesthetic Clinic by phone or WhatsApp at ${CLINIC.phone} to ask about a service or visit availability.`,
+      `Contact Elysèa Aesthetic Clinic by phone or WhatsApp at ${CLINIC.phone} to ask about a service or visit availability.`,
   },
   {
     question: "Where can I find treatment prices?",
     answer:
-      `Prices are not listed on this website. Contact Elysea directly at ${CLINIC.phone} to ask about current pricing.`,
+      `Prices are not listed on this website. Contact Elysèa directly at ${CLINIC.phone} to ask about current pricing.`,
   },
 ];
 
@@ -134,7 +134,7 @@ export default function Faq() {
             target="_blank"
             rel="noopener noreferrer"
             className="mt-9 flex items-center gap-4 border-y border-sand/80 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
-            aria-label={`Read Elysea's ${CLINIC.rating} out of 5 Google rating and reviews`}
+            aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
           >
             <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush/60 text-copper">
               <Star className="h-5 w-5 fill-current" />
@@ -272,7 +272,7 @@ export default function Faq() {
                 </p>
 
                 <p className="mt-1 text-xs leading-6 text-plum/60">
-                  Reach out to Elysea Aesthetic Clinic directly.
+                  Reach out to Elysèa Aesthetic Clinic directly.
                   Our contact details are available above.
                 </p>
               </div>

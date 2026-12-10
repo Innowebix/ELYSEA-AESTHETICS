@@ -25,7 +25,7 @@ import { useSmoothScroll } from "@/components/smooth-scroll";
 import { CLINIC, SERVICE_CATEGORIES, createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysea Aesthetic Clinic, I would like to enquire about your services."
+  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
 );
 
 const NAVIGATION = [
@@ -59,13 +59,13 @@ export default function Footer() {
 
       <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 animate-aurora-b rounded-full bg-gild/10 blur-3xl" />
 
-      {/* Oversized ELYSEA branding - intentionally preserved */}
+      {/* Oversized ELYSÈA branding - intentionally preserved */}
       <div
         aria-hidden="true"
         className="pointer-events-none relative select-none overflow-hidden leading-none"
       >
         <span className="-mb-[4vw] block text-center font-display text-[24vw] font-semibold tracking-tight text-stroke-cream lg:-mb-14 lg:text-[19rem]">
-          ELYSEA
+          ELYSÈA
         </span>
       </div>
 
@@ -77,7 +77,7 @@ export default function Footer() {
           <div>
             <p className="font-display text-2xl text-cream sm:text-3xl">
               Your journey begins at
-              <span className="ml-2 italic text-petal">Elysea.</span>
+              <span className="ml-2 italic text-petal">Elysèa.</span>
             </p>
 
             <p className="mt-2 text-xs leading-6 text-cream/50 sm:text-sm">
@@ -112,7 +112,7 @@ export default function Footer() {
             />
 
             <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/55">
-              Elysea Aesthetic Clinic offers a range of skin,
+              Elysèa Aesthetic Clinic offers a range of skin,
               hair, cosmetic, facial and laser services in
               Bharuch, Gujarat.
             </p>
@@ -127,7 +127,7 @@ export default function Footer() {
                     href={item.href!}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Visit Elysea on ${item.label}`}
+                    aria-label={`Visit Elysèa on ${item.label}`}
                     className="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream/65 transition-all duration-300 hover:-translate-y-1 hover:border-gild hover:text-gild"
                   >
                     <item.icon className="h-4 w-4" />
@@ -148,7 +148,7 @@ export default function Footer() {
           </div>
 
           {/* Explore */}
-          <nav aria-label="Explore Elysea">
+          <nav aria-label="Explore Elysèa">
 
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-gild">
               Explore
@@ -176,7 +176,7 @@ export default function Footer() {
           </nav>
 
           {/* Treatments */}
-          <nav aria-label="Elysea treatment categories">
+          <nav aria-label="Elysèa treatment categories">
 
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-gild">
               Treatments
@@ -259,7 +259,7 @@ export default function Footer() {
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-xs text-cream/40 sm:flex-row">
 
           <p>
-            © Elysea Aesthetic Clinic.
+            © Elysèa Aesthetic Clinic.
             All rights reserved.
           </p>
 
@@ -302,7 +302,7 @@ export default function Footer() {
 
           <DialogDescription>
             Information on this website describes the services
-            available at Elysea Aesthetic Clinic and is intended
+            available at Elysèa Aesthetic Clinic and is intended
             for general informational purposes.
           </DialogDescription>
 

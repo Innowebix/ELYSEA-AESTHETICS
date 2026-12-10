@@ -21,7 +21,7 @@ export default function Page() {
                     <Story />
                     <ServiceNavigation />
                     <Treatments />
-                    <Ritual />
+                    {/* <Ritual /> */}
                     <Results />
                     <Faq />
                     <Visit />

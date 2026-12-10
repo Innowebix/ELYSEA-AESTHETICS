@@ -18,20 +18,20 @@ const sans = Manrope({
 });
 
 export const metadata: Metadata = {
-	title: "Elysea Aesthetic Clinic | Skin, Hair & Laser Care in Bharuch",
+	title: "Elysèa Aesthetic Clinic | Skin, Hair & Laser Care in Bharuch",
 	description:
-		"Explore skin, cosmetic, facial, hair, laser and minor-procedure services at Elysea Aesthetic Clinic in Bharuch, Gujarat. Contact the clinic directly for service details and availability.",
+		"Explore skin, cosmetic, facial, hair, laser and minor-procedure services at Elysèa Aesthetic Clinic in Bharuch, Gujarat. Contact the clinic directly for service details and availability.",
     keywords: [
-		"Elysea Aesthetic Clinic",
+		"Elysèa Aesthetic Clinic",
 		"skin clinic Bharuch",
 		"hair clinic Bharuch",
 		"laser clinic Bharuch",
 		"aesthetic clinic Gujarat",
     ],
     openGraph: {
-		title: "Elysea Aesthetic Clinic | Bharuch",
+		title: "Elysèa Aesthetic Clinic | Bharuch",
         description:
-			"Skin, cosmetic, facial, hair, laser and minor-procedure services in Bharuch, Gujarat. Contact Elysea Aesthetic Clinic for enquiries.",
+			"Skin, cosmetic, facial, hair, laser and minor-procedure services in Bharuch, Gujarat. Contact Elysèa Aesthetic Clinic for enquiries.",
         type: "website",
         locale: "en_IN",
     },

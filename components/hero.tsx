@@ -11,7 +11,7 @@ import {
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysea Aesthetic Clinic, I would like to enquire about your services."
+  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
 );
 
 export default function Hero() {
@@ -63,7 +63,7 @@ export default function Hero() {
               <span className="h-px w-10 bg-copper" />
 
               <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-copper sm:text-[11px]">
-                Elysea Aesthetic Clinic · Bharuch
+                Elysèa Aesthetic Clinic · Bharuch
               </span>
             </motion.div>
 
@@ -84,7 +84,7 @@ export default function Hero() {
             >
               <p className="text-[15px] leading-[1.95] text-plum/70 sm:text-base">
                 Discover personalised skin, hair and aesthetic care
-                at Elysea. Explore our range of skin treatments,
+                at Elysèa. Explore our range of skin treatments,
                 cosmetic procedures, medical facials, hair care,
                 laser treatments and minor procedures.
               </p>
@@ -147,7 +147,7 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
-                  aria-label={`Read Elysea's ${CLINIC.rating} out of 5 Google rating and reviews`}
+                  aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
                 >
                   <div className="flex items-center gap-0.5 text-gild">
                     {[1, 2, 3, 4, 5].map((star) => (
@@ -186,7 +186,7 @@ export default function Hero() {
 
           </div>
 
-          {/* RIGHT: Actual Elysea clinic photograph */}
+          {/* RIGHT: Actual Elysèa clinic photograph */}
           <motion.div
             initial={
               reducedMotion
@@ -214,7 +214,7 @@ export default function Hero() {
 
                 <Image
                   src="/images/clinic/elysea-reception-wide.jpg"
-                  alt="Reception and interior of Elysea Aesthetic Clinic, Bharuch"
+                  alt="Reception and interior of Elysèa Aesthetic Clinic, Bharuch"
                   fill
                   priority
                   sizes="(max-width: 1024px) 100vw, 54vw"
@@ -234,7 +234,7 @@ export default function Hero() {
                       </p>
 
                       <p className="mt-1 font-display text-3xl italic text-white sm:text-4xl">
-                        Elysea
+                        Elysèa
                       </p>
 
                       <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/75">

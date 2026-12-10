@@ -13,7 +13,7 @@ const METHOD_STEPS = [
     {
         n: "01",
         title: "Start with your questions",
-        desc: "Tell Elysea which service or concern you would like to ask about. The clinic can explain what information would help with your enquiry.",
+        desc: "Tell Elysèa which service or concern you would like to ask about. The clinic can explain what information would help with your enquiry.",
         meta: ["Your priorities", "Direct conversation"],
         icon: MessageCircle,
     },
@@ -34,7 +34,7 @@ const METHOD_STEPS = [
     {
         n: "04",
         title: "Choose your next step",
-        desc: "Take the time you need to consider your options. If you have more questions, continue the conversation with Elysea on WhatsApp.",
+        desc: "Take the time you need to consider your options. If you have more questions, continue the conversation with Elysèa on WhatsApp.",
         meta: ["At your pace", "WhatsApp enquiry"],
         icon: Sparkles,
     },
@@ -82,7 +82,7 @@ export default function Ritual() {
     return (
         <section
             id="philosophy"
-            aria-label="The Elysea method"
+            aria-label="The Elysèa method"
             className="relative scroll-mt-24 bg-plum py-24 sm:py-32"
         >
             <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -96,9 +96,9 @@ export default function Ritual() {
                     <div className="lg:sticky lg:top-24 lg:self-start">
                         <SectionHeading
                             tone="light"
-                            eyebrow="The Elysea method"
+                            eyebrow="The Elysèa method"
                             title={<>Four steps to skin that <Em bright>remembers.</Em></>}
-                            description="Every concern is different. Use these four steps to learn about Elysea's services, ask questions, and decide what you would like to explore."
+                            description="Every concern is different. Use these four steps to learn about Elysèa's services, ask questions, and decide what you would like to explore."
                         />
 
                         <Reveal delay={0.15}>
@@ -170,7 +170,7 @@ export default function Ritual() {
                                     {CLINIC.city}
                                 </p>
                                 <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.15em] text-cream/55 sm:text-[10px]">
-                                    Elysea's location
+                                    Elysèa's location
                                 </p>
                             </div>
                         </div>
@@ -179,11 +179,11 @@ export default function Ritual() {
                             <div className="mt-9">
                                 <Button variant="accent" size="lg" asChild>
                                     <a
-                                        href={createWhatsAppUrl("Hello Elysea Aesthetic Clinic, I would like to ask about your services.")}
+                                        href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to ask about your services.")}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        Ask Elysea on WhatsApp
+                                        Ask Elysèa on WhatsApp
                                         <ArrowUpRight className="h-5 w-5" />
                                     </a>
                                 </Button>

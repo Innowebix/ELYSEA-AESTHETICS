@@ -44,7 +44,7 @@ export default function Results() {
               <span className="h-px w-10 bg-copper" />
 
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper sm:text-[11px]">
-                A glimpse inside Elysea
+                A glimpse inside Elysèa
               </span>
             </div>
 
@@ -55,13 +55,13 @@ export default function Results() {
               A space that feels
 
               <span className="mt-2 block italic text-copper">
-                like Elysea.
+                like Elysèa.
               </span>
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-[1.95] text-plum/65 sm:text-base">
-            Take a closer look at Elysea Aesthetic Clinic.
+            Take a closer look at Elysèa Aesthetic Clinic.
             Explore our reception, discover our identity
             and find us in Zadeshwar, Bharuch.
           </p>
@@ -78,7 +78,7 @@ export default function Results() {
 
             <Image
               src="/images/clinic/elysea-reception-portrait.jpg"
-              alt="Reception area at Elysea Aesthetic Clinic in Bharuch"
+              alt="Reception area at Elysèa Aesthetic Clinic in Bharuch"
               fill
               sizes="(max-width: 1024px) 100vw, 52vw"
               className="object-cover object-center transition-transform duration-1000 group-hover:scale-[1.025]"
@@ -89,7 +89,7 @@ export default function Results() {
             <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-9">
 
               <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/75">
-                Welcome to Elysea
+                Welcome to Elysèa
               </p>
 
               <p className="mt-2 font-display text-3xl italic text-white sm:text-4xl">
@@ -108,7 +108,7 @@ export default function Results() {
           {/* Supporting content */}
           <div className="grid gap-5 lg:grid-rows-[1.05fr_0.95fr] lg:gap-6">
 
-            {/* Elysea branding photograph */}
+            {/* Elysèa branding photograph */}
             <motion.figure
               {...reveal(0.2)}
               className="group relative min-h-[270px] overflow-hidden rounded-[2rem] border border-white/70 bg-sand shadow-[0_20px_55px_-35px_rgba(58,36,48,0.35)] sm:min-h-[340px] lg:min-h-0"
@@ -116,7 +116,7 @@ export default function Results() {
 
               <Image
                 src="/images/clinic/elysea-logo-wall.jpg"
-                alt="Elysea butterfly and face logo displayed on the clinic wall"
+                alt="Elysèa butterfly and face logo displayed on the clinic wall"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover object-center transition-transform duration-1000 group-hover:scale-[1.035]"
@@ -129,7 +129,7 @@ export default function Results() {
                 </p>
 
                 <p className="mt-2 font-display text-2xl italic text-white sm:text-3xl">
-                  The Elysea experience
+                  The Elysèa experience
                 </p>
 
               </div>
@@ -161,7 +161,7 @@ export default function Results() {
                 <h3 className="mt-5 font-display text-2xl font-medium leading-tight text-cream sm:text-3xl">
                   Your visit to
                   <span className="block italic text-gild">
-                    Elysea.
+                    Elysèa.
                   </span>
                 </h3>
 
@@ -198,7 +198,7 @@ export default function Results() {
           className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-sand pt-7 sm:flex-row sm:pt-9"
         >
           <p className="font-display text-xl italic text-plum/80 sm:text-2xl">
-            Elysea Aesthetic Clinic
+            Elysèa Aesthetic Clinic
           </p>
 
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper">
