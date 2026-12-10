@@ -1,15 +1,96 @@
 import type { Metadata } from "next";
-import Treatments from "@/components/treatments";
+import Link from "next/link";
+import TreatmentDirectory from "@/components/treatment-directory";
+import { CLINIC } from "@/lib/clinic";
+import { TREATMENT_STATS } from "@/lib/treatments";
 
 export const metadata: Metadata = {
-    title: "Treatments & Services | Elysèa Aesthetic Clinic",
+    title: `Treatments & Services | ${CLINIC.name}`,
+    description:
+        `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in Bharuch, Gujarat.`,
 };
 
-export default function Page() {
+export default function TreatmentsPage() {
     return (
-        <div className="pt-20">
-            <h1 className="sr-only">Treatments & Services</h1>
-            <Treatments />
+        <div className="relative bg-porcelain">
+            <header className="mx-auto max-w-7xl px-5 pb-12 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pb-16 lg:pt-48">
+                <nav
+                    aria-label="Breadcrumb"
+                    className="mb-10 flex items-center justify-center gap-3 text-xs font-medium text-plum/70"
+                >
+                    <Link
+                        href="/"
+                        className="hover:underline"
+                    >
+                        Home
+                    </Link>
+                    <span aria-hidden="true">/</span>
+                    <span aria-current="page">Treatments</span>
+                </nav>
+
+                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-plum/75">
+                    The Treatment Collection
+                </p>
+
+                <h1 className="font-display text-5xl leading-[1.08] tracking-tight text-plum sm:text-6xl lg:text-8xl">
+                    Care, curated
+                    <br />
+                    <span className="italic text-copper">
+                        around you.
+                    </span>
+                </h1>
+
+                <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-plum/75 sm:text-lg">
+                    Discover our collection of skin, hair, laser,
+                    medical facial and aesthetic services.
+                    Connect with our clinic to learn more about
+                    the treatments available.
+                </p>
+
+                <div className="mx-auto mt-10 flex max-w-sm items-center justify-center divide-x divide-plum/15">
+                    <div className="flex-1 px-4">
+                        <p className="font-display text-4xl text-plum">
+                            {TREATMENT_STATS.categoryCount}
+                        </p>
+                        <p className="mt-1 text-xs uppercase tracking-widest text-plum/70">
+                            Categories
+                        </p>
+                    </div>
+
+                    <div className="flex-1 px-4">
+                        <p className="font-display text-4xl text-plum">
+                            {TREATMENT_STATS.serviceCount}
+                        </p>
+                        <p className="mt-1 text-xs uppercase tracking-widest text-plum/70">
+                            Treatments
+                        </p>
+                    </div>
+                </div>
+            </header>
+
+            <TreatmentDirectory />
+
+            <section className="border-t border-plum/10 bg-cream px-6 py-20 text-center">
+                <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-plum/70">
+                    We are here to help
+                </p>
+
+                <h2 className="font-display text-4xl text-plum sm:text-5xl">
+                    Have a question?
+                </h2>
+
+                <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-plum/75 sm:text-base">
+                    Contact our clinic for information about treatment
+                    options, availability and consultations.
+                </p>
+
+                <Link
+                    href="/contact"
+                    className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full bg-plum px-8 py-4 text-sm font-semibold text-cream hover:bg-ink"
+                >
+                    Contact our clinic
+                </Link>
+            </section>
         </div>
     );
 }
