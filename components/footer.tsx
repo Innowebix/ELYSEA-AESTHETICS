@@ -25,7 +25,8 @@ import {
 
 import { Logo } from "@/components/primitives";
 import { useSmoothScroll } from "@/components/smooth-scroll";
-import { CLINIC, SERVICE_CATEGORIES, createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
+import { TREATMENT_CATEGORIES } from "@/lib/treatments";
 
 const WHATSAPP_URL = createWhatsAppUrl(
   "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
@@ -179,9 +180,9 @@ export default function Footer() {
 
             <ul className="mt-5 space-y-3.5">
 
-              {SERVICE_CATEGORIES.map((category) => (
+              {TREATMENT_CATEGORIES.map((category) => (
                 <li key={category.number}>
-                  <Link href="/treatments"
+                  <Link href={category.href}
                     className="group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors duration-300 hover:text-gild"
                   >
                     <span className="text-[9px] tracking-wider text-gild/65">
