@@ -125,9 +125,7 @@ html.lenis body {
 	color: transparent;
 }
 
-.marquee:hover .marquee-track {
-	animation-play-state: paused;
-}
+
 
 /* ---- Shimmering gradient type ---- */
 .shimmer-text {
@@ -449,5 +447,93 @@ html.lenis body {
         outline: 2px solid Highlight;
         outline-offset: 3px;
         box-shadow: none;
+    }
+}
+
+/* =========================================
+   ELYSEA - ACCESSIBLE TREATMENT MARQUEE
+========================================= */
+
+.marquee-track {
+    width: 100%;
+}
+
+.marquee-copy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 2.5rem;
+    padding-inline: 1.5rem;
+}
+
+.marquee-copy-repeat {
+    display: none;
+}
+
+@keyframes treatment-marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .marquee-toggle:checked ~ .marquee-viewport {
+        overflow: hidden;
+    }
+
+    .marquee-toggle:checked
+        ~ .marquee-viewport .marquee-track {
+        display: flex;
+        width: max-content;
+        animation:
+            treatment-marquee-scroll 32s linear infinite;
+    }
+
+    .marquee-toggle:checked
+        ~ .marquee-viewport .marquee-copy {
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        justify-content: space-around;
+        min-width: 100vw;
+        width: max-content;
+        padding-inline: 1.25rem;
+    }
+
+    .marquee-viewport:hover .marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-toggle,
+    .marquee-toggle-label {
+        display: none;
+    }
+
+    .marquee-track {
+        animation: none !important;
+        transform: none !important;
+    }
+}
+
+/* =========================================
+   ELYSEA - NATIVE NAVIGATION
+========================================= */
+
+#main-content {
+    scroll-margin-top: 88px;
+}
+
+@media (forced-colors: active) {
+    .shimmer-text {
+        background: none !important;
+        color: CanvasText !important;
+        -webkit-text-fill-color: CanvasText !important;
     }
 }

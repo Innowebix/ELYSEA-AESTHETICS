@@ -4,7 +4,6 @@ import Link from "next/link";
 
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -18,23 +17,6 @@ const WHATSAPP_URL = createWhatsAppUrl(
 );
 
 export default function Hero() {
-  const reducedMotion = useReducedMotion();
-
-  const entrance = (
-    delay: number,
-    distance = 24
-  ) => ({
-    initial: reducedMotion
-      ? false
-      : { opacity: 0, y: distance },
-    animate: { opacity: 1, y: 0 },
-    transition: {
-      duration: 0.85,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
   return (
     <section
       id="home"
@@ -59,8 +41,8 @@ export default function Hero() {
           {/* LEFT: Brand and introduction */}
           <div className="relative z-10">
 
-            <motion.div
-              {...entrance(0.1, 16)}
+            <div
+
               className="mb-7 flex items-center gap-3"
             >
               <span className="h-px w-10 bg-copper" />
@@ -68,10 +50,10 @@ export default function Hero() {
               <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-copper-text sm:text-[11px]">
                 Elysèa Aesthetic Clinic · Bharuch
               </span>
-            </motion.div>
+            </div>
 
-            <motion.h1
-              {...entrance(0.2, 30)}
+            <h1
+
               className="max-w-[680px] font-display text-[clamp(3.2rem,6.5vw,5.8rem)] font-medium leading-[1.02] tracking-[-0.045em] text-plum"
             >
               Aesthetic care,
@@ -79,10 +61,10 @@ export default function Hero() {
               <span className="mt-1 block font-display italic text-copper">
                 centred on you.
               </span>
-            </motion.h1>
+            </h1>
 
-            <motion.div
-              {...entrance(0.35)}
+            <div
+
               className="mt-7 max-w-xl"
             >
               <p className="text-[15px] leading-[1.95] text-plum/70 sm:text-base">
@@ -91,11 +73,11 @@ export default function Hero() {
                 cosmetic procedures, medical facials, hair care,
                 laser treatments and minor procedures.
               </p>
-            </motion.div>
+            </div>
 
             {/* Doctor information */}
-            <motion.div
-              {...entrance(0.45)}
+            <div
+
               className="mt-8 flex items-start gap-4 border-l-2 border-copper/50 pl-5"
             >
               <div className="min-w-0">
@@ -111,11 +93,11 @@ export default function Hero() {
                   8+ years of experience in the medical field
                 </p>
               </div>
-            </motion.div>
+            </div>
 
             {/* Primary actions */}
-            <motion.div
-              {...entrance(0.55)}
+            <div
+
               className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
             >
               <a
@@ -137,11 +119,11 @@ export default function Hero() {
 
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1" />
               </Link>
-            </motion.div>
+            </div>
 
             {/* Rating and location */}
-            <motion.div
-              {...entrance(0.65)}
+            <div
+
               className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 border-t border-sand/90 pt-7"
             >
               <div>
@@ -185,23 +167,12 @@ export default function Hero() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
 
           </div>
 
           {/* RIGHT: Actual Elysèa clinic photograph */}
-          <motion.div
-            initial={
-              reducedMotion
-                ? false
-                : { opacity: 0, scale: 0.97, y: 25 }
-            }
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{
-              duration: 1.1,
-              delay: 0.25,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             className="relative mx-auto w-full max-w-[650px]"
           >
 
@@ -255,7 +226,7 @@ export default function Hero() {
             </div>
 
 
-          </motion.div>
+          </div>
 
         </div>
 

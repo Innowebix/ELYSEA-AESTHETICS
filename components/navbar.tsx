@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { ArrowUp, ArrowUpRight, Menu, Phone, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/primitives";
@@ -12,8 +14,6 @@ import { useSmoothScroll } from "@/components/smooth-scroll";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import { STORY_LINKS } from "@/lib/story";
 import { cn } from "@/lib/utils";
-
-const MotionLink = motion.create(Link);
 
 function ScrollProgress() {
     const { scrollYProgress } = useScroll();
@@ -38,7 +38,6 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [showTop, setShowTop] = useState(false);
     const pathname = usePathname();
-    const router = useRouter();
     const [menuOpen, setMenuOpen] = useState(false);
     const [previousPathname, setPreviousPathname] = useState(pathname);
 
@@ -46,10 +45,6 @@ export default function Navbar() {
         setPreviousPathname(pathname);
         setMenuOpen(false);
     }
-    const menuButtonRef = useRef<HTMLButtonElement>(null);
-    const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
-    const menuRef = useRef<HTMLDivElement>(null);
-    const wasMenuOpenRef = useRef(false);
 
     useEffect(() => {
         const onScroll = () => {
@@ -70,73 +65,27 @@ export default function Navbar() {
         return () => media.removeEventListener("change", closeOnDesktop);
     }, []);
 
+    // Radix manages modal focus and browser scroll locking.
+    // Lenis is paused independently while the menu is open.
     useEffect(() => {
-        const pageContent = document.getElementById("page-content");
-        if (menuOpen) {
-            stop();
-            document.body.style.overflow = "hidden";
-            pageContent?.setAttribute("inert", "");
-            pageContent?.setAttribute("aria-hidden", "true");
-            wasMenuOpenRef.current = true;
-            firstMenuLinkRef.current?.focus();
-        } else {
-            start();
-            document.body.style.overflow = "";
-            pageContent?.removeAttribute("inert");
-            pageContent?.removeAttribute("aria-hidden");
-            if (wasMenuOpenRef.current) menuButtonRef.current?.focus();
-            wasMenuOpenRef.current = false;
-        }
-        const onKey = (e: KeyboardEvent) => {
-            if (e.key === "Escape") {
-                setMenuOpen(false);
-                return;
-            }
-            if (e.key !== "Tab" || !menuOpen) return;
+        if (!menuOpen) return;
 
-            const menuItems = Array.from(
-                menuRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []
-            );
-            const focusable = menuItems.filter(
-                (item): item is HTMLElement => item !== null
-            );
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (!first || !last) return;
-            if (!menuRef.current?.contains(document.activeElement)) {
-                e.preventDefault();
-                (e.shiftKey ? last : first).focus();
-            } else if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        };
-        if (menuOpen) window.addEventListener("keydown", onKey);
+        stop();
+
         return () => {
-            window.removeEventListener("keydown", onKey);
-            pageContent?.removeAttribute("inert");
-            pageContent?.removeAttribute("aria-hidden");
             start();
-            document.body.style.overflow = "";
         };
     }, [menuOpen, stop, start]);
-
-    const goHome = () => {
-        setMenuOpen(false);
-        if (pathname === "/") {
-            window.setTimeout(() => scrollTo("#main-content"), 0);
-        } else {
-            router.push("/");
-        }
-    };
 
     return (
         <>
             <ScrollProgress />
-            <header inert={menuOpen} className="fixed inset-x-0 top-0 z-50">
+            <DialogPrimitive.Root
+                open={menuOpen}
+                onOpenChange={setMenuOpen}
+                modal
+            >
+            <header className="fixed inset-x-0 top-0 z-50">
                 <div
                     className={cn(
                         "transition-all duration-700",
@@ -153,7 +102,7 @@ export default function Navbar() {
                             scrolled && !menuOpen ? "h-16" : "h-20"
                         )}
                     >
-                        <Logo tone={menuOpen ? "light" : "dark"} onClick={() => goHome()} />
+                        <Logo tone="dark" />
 
                         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
                             {STORY_LINKS.map((link) => {
@@ -206,122 +155,171 @@ export default function Navbar() {
                                     </a>
                                 </Button>
                             </Magnetic>
-                            <button
-                                ref={menuButtonRef}
-                                type="button"
-                                onClick={() => setMenuOpen((o) => !o)}
-                                aria-expanded={menuOpen}
-                                aria-controls="mobile-menu"
-                                aria-label={menuOpen ? "Close menu" : "Open menu"}
-                                className={cn(
-                                    "grid h-11 w-11 place-items-center rounded-full border transition-colors xl:hidden",
-                                    menuOpen ? "border-cream/25 text-cream" : "border-plum/20 text-plum"
-                                )}
-                            >
-                                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                            </button>
+                            <DialogPrimitive.Trigger asChild>
+                                <button
+                                    type="button"
+                                    aria-label="Open navigation menu"
+                                    className="js-only-menu-trigger grid h-11 w-11 place-items-center rounded-full border border-plum/20 text-plum transition-colors xl:hidden"
+                                >
+                                    <Menu
+                                        aria-hidden="true"
+                                        className="h-5 w-5"
+                                    />
+                                </button>
+                            </DialogPrimitive.Trigger>
                         </div>
                     </div>
                 </div>
             </header>
 
-            <>
-                {menuOpen && (
-                    <motion.div
-                        ref={menuRef}
-                        id="mobile-menu"
-                        role="dialog"
+            <DialogPrimitive.Portal>
+                <DialogPrimitive.Overlay
+                    className="fixed inset-0 z-[110] overflow-y-auto overscroll-contain bg-plum"
+                    data-lenis-prevent
+                >
+                    <DialogPrimitive.Content
                         aria-modal="true"
-                        aria-label="Mobile navigation"
-                        initial={reducedMotion ? false : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-                        animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
-                        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
-                        transition={{ duration: reducedMotion ? 0 : 0.65, ease: EASE_OUT }}
-                        className="fixed inset-0 z-[70] overflow-y-auto bg-plum xl:hidden"
-                        data-lenis-prevent
+                        aria-describedby={undefined}
+                        className="relative flex min-h-full flex-col overflow-x-clip bg-plum"
+                        onCloseAutoFocus={(event) => {
+                            if (
+                                window.matchMedia(
+                                    "(min-width: 1280px)"
+                                ).matches
+                            ) {
+                                event.preventDefault();
+
+                                const target =
+                                    document.querySelector<HTMLElement>(
+                                        'nav[aria-label="Primary"] a[aria-current="page"]'
+                                    ) ??
+                                    document.querySelector<HTMLElement>(
+                                        'nav[aria-label="Primary"] a'
+                                    ) ??
+                                    document.getElementById("main-content");
+
+                                target?.focus({ preventScroll: true });
+                            }
+                        }}
                     >
-                        <button
-                            type="button"
-                            aria-label="Close menu"
-                            onClick={() => setMenuOpen(false)}
-                            className="absolute right-6 top-6 z-10 grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-cream"
-                        >
-                            <X aria-hidden="true" className="h-5 w-5" />
-                        </button>
-                        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 animate-aurora-a rounded-full bg-rose/25 blur-3xl" />
-                        <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 animate-aurora-b rounded-full bg-gild/15 blur-3xl" />
-                        <motion.nav
-                            className="relative flex min-h-full flex-col px-8 pb-10 pt-28"
-                            initial={reducedMotion ? false : "closed"}
-                            animate="open"
-                            variants={{
-                                open: { transition: { staggerChildren: reducedMotion ? 0 : 0.07, delayChildren: reducedMotion ? 0 : 0.2 } },
-                            }}
+                        <DialogPrimitive.Title className="sr-only">
+                            Mobile navigation
+                        </DialogPrimitive.Title>
+
+                        <DialogPrimitive.Close asChild>
+                            <button
+                                type="button"
+                                aria-label="Close navigation menu"
+                                className="absolute right-6 top-6 z-10 grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-cream"
+                            >
+                                <X
+                                    aria-hidden="true"
+                                    className="h-5 w-5"
+                                />
+                            </button>
+                        </DialogPrimitive.Close>
+
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 animate-aurora-a rounded-full bg-rose/25 blur-3xl"
+                        />
+
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 animate-aurora-b rounded-full bg-gild/15 blur-3xl"
+                        />
+
+                        <nav
+                            className="relative flex flex-1 flex-col px-6 pb-10 pt-28 sm:px-8"
                             aria-label="Mobile"
                         >
                             {STORY_LINKS.map((link, i) => (
-                                <MotionLink
+                                <Link
                                     key={link.href}
-                                    onClick={() => setMenuOpen(false)}
-                                    aria-current={pathname === link.href ? "page" : undefined}
-                                    ref={i === 0 ? firstMenuLinkRef : undefined}
                                     href={link.href}
-                                    variants={{
-                                        closed: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
-                                        open: {
-                                            opacity: 1,
-                                            y: 0,
-                                            transition: { duration: reducedMotion ? 0 : 0.7, ease: EASE_OUT },
-                                        },
+                                    aria-current={
+                                        pathname === link.href
+                                            ? "page"
+                                            : undefined
+                                    }
+                                    onClick={(event) => {
+                                        if (
+                                            !event.defaultPrevented &&
+                                            event.button === 0 &&
+                                            !event.metaKey &&
+                                            !event.ctrlKey &&
+                                            !event.shiftKey &&
+                                            !event.altKey
+                                        ) {
+                                            setMenuOpen(false);
+                                        }
                                     }}
                                     className="group flex items-baseline gap-4 border-b border-cream/10 py-4"
                                 >
-                                    <span className="font-display text-sm italic text-gild">
+                                    <span
+                                        aria-hidden="true"
+                                        className="font-display text-sm italic text-gild"
+                                    >
                                         0{i + 1}
                                     </span>
-                                    <span className="font-display text-4xl font-medium text-cream transition-colors group-hover:text-petal">
+
+                                    <span className="min-w-0 font-display text-3xl font-medium text-cream transition-colors group-hover:text-petal sm:text-4xl">
                                         {link.label}
                                     </span>
-                                    <ArrowUpRight className="ml-auto h-5 w-5 text-cream/65 transition-all group-hover:text-gild" />
-                                </MotionLink>
+
+                                    <ArrowUpRight
+                                        aria-hidden="true"
+                                        className="ml-auto h-5 w-5 shrink-0 text-cream/65 transition-colors group-hover:text-gild"
+                                    />
+                                </Link>
                             ))}
-                            <motion.div
-                                variants={{
-                                    closed: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 },
-                                    open: {
-                                        opacity: 1,
-                                        y: 0,
-                                        transition: { duration: reducedMotion ? 0 : 0.7, ease: EASE_OUT },
-                                    },
-                                }}
-                                className="mt-auto pt-10"
-                            >
+
+                            <div className="mt-auto pt-10">
                                 <p className="font-display text-xl italic text-petal">
                                     You are not a before photo.
                                 </p>
-                                <p className="mt-4 text-sm text-cream/75">{CLINIC.address1}</p>
-                                <p className="text-sm text-cream/75">{CLINIC.address2}</p>
+
+                                <p className="mt-4 text-sm text-cream/75">
+                                    {CLINIC.address1}
+                                </p>
+
+                                <p className="text-sm text-cream/75">
+                                    {CLINIC.address2}
+                                </p>
+
                                 <a
                                     href={CLINIC.phoneHref}
-                                    className="mt-2 block font-display text-xl text-gild"
+                                    className="mt-2 inline-flex min-h-11 items-center font-display text-xl text-gild"
                                 >
                                     {CLINIC.phone}
                                 </a>
-                                <Button variant="accent" size="lg" className="mt-6 w-full" asChild>
+
+                                <Button
+                                    variant="accent"
+                                    size="lg"
+                                    className="mt-6 w-full"
+                                    asChild
+                                >
                                     <a
-                                        href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to enquire about your services.")}
+                                        href={createWhatsAppUrl(
+                                            "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
+                                        )}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
-                                        <MessageCircle className="h-4 w-4" />
+                                        <MessageCircle
+                                            aria-hidden="true"
+                                            className="h-4 w-4"
+                                        />
                                         Enquire on WhatsApp
                                     </a>
                                 </Button>
-                            </motion.div>
-                        </motion.nav>
-                    </motion.div>
-                )}
-            </>
+                            </div>
+                        </nav>
+                    </DialogPrimitive.Content>
+                </DialogPrimitive.Overlay>
+            </DialogPrimitive.Portal>
+            </DialogPrimitive.Root>
 
             <AnimatePresence>
                 {showTop && !menuOpen && (

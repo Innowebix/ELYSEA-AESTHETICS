@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { useEffect, useRef, type ReactNode } from "react";
 import {
@@ -8,9 +9,9 @@ import {
     motion,
     useInView,
     useMotionValue,
-    useReducedMotion,
     useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { SplitText, EASE_OUT } from "@/components/motion";
 import { cn } from "@/lib/utils";
 
@@ -44,25 +45,16 @@ export function Em({
 export function Reveal({
     children,
     className,
-    delay = 0,
-    y = 30,
 }: {
     children: ReactNode;
     className?: string;
     delay?: number;
     y?: number;
 }) {
-    const reduced = useReducedMotion();
     return (
-        <motion.div
-            className={className}
-            initial={reduced ? false : { opacity: 0, y, filter: "blur(7px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.95, delay, ease: EASE_OUT }}
-        >
+        <div className={className}>
             {children}
-        </motion.div>
+        </div>
     );
 }
 
@@ -81,7 +73,6 @@ export function SectionHeading({
     tone?: "dark" | "light";
     className?: string;
 }) {
-    const reduced = useReducedMotion();
     return (
         <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
             <Reveal>
@@ -91,44 +82,33 @@ export function SectionHeading({
                         tone === "dark" ? "text-copper-text" : "text-[#D8B27C]"
                     )}
                 >
-                    <motion.span
-                        className="h-px bg-current"
-                        initial={reduced ? false : { width: 0 }}
-                        whileInView={{ width: 32 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.9, ease: EASE_OUT }}
+                    <span
+                        aria-hidden="true"
+                        className="h-px w-8 bg-current"
                     />
                     {eyebrow}
                     {align === "center" && <span className="h-px w-8 bg-current" />}
                 </span>
             </Reveal>
 
-            <motion.h2
-                initial={reduced ? false : { opacity: 0, y: 34, filter: "blur(8px)" }}
-                whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 1.05, delay: 0.08, ease: EASE_OUT }}
+            <h2
                 className={cn(
                     "mt-4 font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem]",
                     tone === "light" ? "text-cream" : "text-plum"
                 )}
             >
                 {title}
-            </motion.h2>
+            </h2>
 
             {description && (
-                <motion.p
-                    initial={reduced ? false : { opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.9, delay: 0.2, ease: EASE_OUT }}
+                <p
                     className={cn(
                         "mt-5 text-base leading-relaxed sm:text-lg",
                         tone === "dark" ? "text-plum/80" : "text-cream/75"
                     )}
                 >
                     {description}
-                </motion.p>
+                </p>
             )}
         </div>
     );
@@ -222,18 +202,15 @@ export function Monogram({
 
 export function Logo({
     tone = "dark",
-    onClick,
     className,
 }: {
     tone?: "dark" | "light";
-    onClick?: () => void;
     className?: string;
 }) {
     return (
-        <button
-            type="button"
-            onClick={onClick}
-            className={cn("group flex items-center gap-2.5 text-left", className)}
+        <Link
+            href="/"
+            className={cn("group inline-flex items-center gap-2.5 text-left", className)}
             aria-label="Elysèa Aesthetics — go to homepage"
         >
             <span className={cn("relative grid h-12 w-12 shrink-0 place-items-center transition-all duration-500 group-hover:-translate-y-0.5",tone==="light"?"overflow-hidden rounded-[14px] border border-white/70 bg-[#FFF9F0] p-1 shadow-[0_5px_18px_rgba(0,0,0,0.32)]":"rounded-full")}>
@@ -266,7 +243,7 @@ export function Logo({
                     AESTHETICS
                 </span>
             </span>
-        </button>
+        </Link>
     );
 }
 

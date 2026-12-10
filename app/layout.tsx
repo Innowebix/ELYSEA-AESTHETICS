@@ -1,5 +1,6 @@
 import { SITE_URL } from "@/lib/seo";
 import Navbar from "@/components/navbar";
+import { STORY_LINKS } from "@/lib/story";
 import Footer from "@/components/footer";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
@@ -60,6 +61,37 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <SmoothScroll>
 					<div className="relative">
                         <Navbar />
+                        <noscript>
+                            <style>{`
+                                .js-only-menu-trigger,
+                                .js-only-faq,
+                                .js-only-disclaimer {
+                                    display: none !important;
+                                }
+                            `}</style>
+
+                            <nav
+                                aria-label="Fallback mobile navigation"
+                                className="border-b border-sand bg-cream px-6 pb-6 pt-24 xl:hidden"
+                            >
+                                <p className="mb-4 text-xs font-bold uppercase tracking-widest text-copper-text">
+                                    Explore Elysèa
+                                </p>
+
+                                <ul className="grid grid-cols-2 gap-2">
+                                    {STORY_LINKS.map((link) => (
+                                        <li key={link.href}>
+                                            <a
+                                                href={link.href}
+                                                className="flex min-h-11 items-center rounded-xl border border-plum/15 px-3 py-2 text-sm font-semibold text-plum"
+                                            >
+                                                {link.label}
+                                            </a>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </nav>
+                        </noscript>
                         <div id="page-content">
                             <main id="main-content" tabIndex={-1} className="relative">
                                 {children}

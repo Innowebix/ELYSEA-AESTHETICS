@@ -4,7 +4,6 @@ import Link from "next/link";
 
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { createWhatsAppUrl } from "@/lib/clinic";
 
@@ -13,19 +12,6 @@ const WHATSAPP_URL = createWhatsAppUrl(
 );
 
 export default function Story({ eagerImage = false }: { eagerImage?: boolean }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = (delay: number) => ({
-    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
   return (
     <section
       id="story"
@@ -48,8 +34,8 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
         <div className="grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20">
 
           {/* LEFT: Doctor portrait */}
-          <motion.div
-            {...reveal(0)}
+          <div
+
             className="relative mx-auto w-full max-w-[510px]"
           >
             <div className="relative rounded-[2rem] border border-sand/80 bg-porcelain p-3 shadow-lift sm:rounded-[2.5rem] sm:p-4">
@@ -91,12 +77,12 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
               className="pointer-events-none absolute -bottom-5 -right-5 -z-10 h-36 w-36 rounded-br-[3rem] border-b border-r border-copper/30"
             />
 
-          </motion.div>
+          </div>
 
           {/* RIGHT: Doctor introduction */}
           <div className="flex flex-col">
 
-            <motion.div {...reveal(0.1)}>
+            <div >
 
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-px w-10 bg-copper" />
@@ -122,9 +108,9 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
 
               <div className="mt-7 h-px w-full max-w-[420px] bg-gradient-to-r from-copper/60 via-sand to-transparent" />
 
-            </motion.div>
+            </div>
 
-            <motion.div {...reveal(0.2)}>
+            <div >
 
               <p className="mt-7 text-sm font-semibold tracking-wide text-plum sm:text-base">
                 Consultant Aesthetic Physician
@@ -147,11 +133,11 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 laser and minor procedures.
               </p>
 
-            </motion.div>
+            </div>
 
             {/* Professional credentials */}
-            <motion.div
-              {...reveal(0.3)}
+            <div
+
               className="mt-9 grid grid-cols-2 gap-3 sm:gap-4"
             >
 
@@ -189,11 +175,11 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 </p>
               </div>
 
-            </motion.div>
+            </div>
 
             {/* CTA */}
-            <motion.div
-              {...reveal(0.4)}
+            <div
+
               className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
             >
               <a
@@ -214,15 +200,15 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 Explore our services
               </Link>
 
-            </motion.div>
+            </div>
 
           </div>
 
         </div>
 
         {/* Professional designation */}
-        <motion.div
-          {...reveal(0.2)}
+        <div
+
           className="mt-24 border-t border-sand pt-7 sm:mt-28 sm:pt-9"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -243,7 +229,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
             </p>
 
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>

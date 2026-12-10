@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import {
   Accordion,
   AccordionContent,
@@ -72,19 +71,6 @@ const FAQS = [
 ];
 
 export default function Faq() {
-  const reducedMotion = useReducedMotion();
-
-  const reveal = (delay: number) => ({
-    initial: reducedMotion ? false : { opacity: 0, y: 22 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: {
-      duration: 0.75,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
   return (
     <section
       id="faq"
@@ -99,8 +85,8 @@ export default function Faq() {
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
 
         {/* Left: Introduction and contact */}
-        <motion.div
-          {...reveal(0)}
+        <div
+
           className="lg:sticky lg:top-28 lg:self-start"
         >
           <div className="mb-6 flex items-center gap-3">
@@ -222,11 +208,11 @@ export default function Faq() {
             </div>
           </div>
 
-        </motion.div>
+        </div>
 
         {/* Right: FAQ accordion */}
-        <motion.div
-          {...reveal(0.15)}
+        <div
+
           className="min-w-0"
         >
           <div className="mb-7 flex items-center justify-between gap-4 border-b border-sand pb-5">
@@ -239,7 +225,7 @@ export default function Faq() {
             </span>
           </div>
 
-          <Accordion type="single" collapsible defaultValue="faq-0">
+          <Accordion type="single" collapsible defaultValue="faq-0" className="js-only-faq">
             {FAQS.map((item, index) => (
               <AccordionItem
                 key={item.question}
@@ -261,6 +247,25 @@ export default function Faq() {
             ))}
           </Accordion>
 
+          <noscript>
+            <div className="divide-y divide-sand">
+              {FAQS.map((item) => (
+                <details
+                  key={item.question}
+                  className="py-4"
+                >
+                  <summary className="min-h-11 cursor-pointer font-display text-lg font-medium text-plum">
+                    {item.question}
+                  </summary>
+
+                  <p className="pb-4 pt-2 text-sm leading-relaxed text-plum/80">
+                    {item.answer}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </noscript>
+
           {/* Closing prompt */}
           <div className="mt-9 rounded-2xl border border-copper/20 bg-porcelain/70 p-5 sm:p-6">
             <div className="flex items-start gap-4">
@@ -279,7 +284,7 @@ export default function Faq() {
             </div>
           </div>
 
-        </motion.div>
+        </div>
 
       </div>
     </section>

@@ -4,11 +4,11 @@ import { useEffect, useSyncExternalStore } from "react";
 import {
     motion,
     useMotionValue,
-    useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 const FINE_POINTER_QUERY = "(pointer: fine)";
 

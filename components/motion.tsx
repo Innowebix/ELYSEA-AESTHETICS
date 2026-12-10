@@ -4,11 +4,11 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import {
     motion,
     useMotionValue,
-    useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { cn } from "@/lib/utils";
 
 export const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];

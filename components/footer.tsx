@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 import { STORY_LINKS } from "@/lib/story";
 import {
   ArrowUp,
@@ -21,6 +20,7 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 
 import { Logo } from "@/components/primitives";
@@ -35,9 +35,7 @@ const WHATSAPP_URL = createWhatsAppUrl(
 const NAVIGATION = STORY_LINKS;
 
 export default function Footer() {
-  const { scrollTo } = useSmoothScroll();
-  const pathname = usePathname();
-  const router = useRouter();
+  const { scrollTo, stop, start } = useSmoothScroll();
   const [disclaimer, setDisclaimer] = useState(false);
 
   const socialLinks = [
@@ -46,12 +44,18 @@ export default function Footer() {
     { icon: Youtube, href: CLINIC.youtube, label: "YouTube" },
   ].filter((item) => Boolean(item.href));
 
-  const goHome = () => {
-    if (pathname === "/") scrollTo("#main-content");
-    else router.push("/");
-  };
+  useEffect(() => {
+    if (!disclaimer) return;
+
+    stop();
+
+    return () => {
+      start();
+    };
+  }, [disclaimer, stop, start]);
 
   return (
+    <Dialog open={disclaimer} onOpenChange={setDisclaimer}>
     <footer className="relative overflow-hidden bg-ink pb-8 pt-16 text-cream/75">
 
       {/* Existing atmospheric background */}
@@ -106,10 +110,7 @@ export default function Footer() {
           {/* Brand column */}
           <div>
 
-            <Logo
-              tone="light"
-              onClick={goHome}
-            />
+            <Logo tone="light" />
 
             <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/75">
               Elysèa Aesthetic Clinic offers a range of skin,
@@ -256,13 +257,31 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-5">
 
-            <button
-              type="button"
-              onClick={() => setDisclaimer(true)}
-              className="transition-colors hover:text-gild"
-            >
-              Medical disclaimer
-            </button>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                className="js-only-disclaimer inline-flex min-h-11 items-center transition-colors hover:text-gild"
+              >
+                Medical disclaimer
+              </button>
+            </DialogTrigger>
+
+            <noscript>
+              <details className="max-w-md">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-gild">
+                  Medical disclaimer
+                </summary>
+                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Information on this website describes the services
+            available at Elysèa Aesthetic Clinic and is intended
+            for general informational purposes.</p>
+                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Website content is not a substitute for personalised
+            medical advice, diagnosis or treatment. Individual
+            requirements may differ. Please contact the clinic
+            directly for information about a particular service.</p>
+                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Treatment suitability and relevant details should
+            be discussed with the clinic before proceeding.</p>
+              </details>
+            </noscript>
 
             <button
               type="button"
@@ -283,7 +302,7 @@ export default function Footer() {
       </div>
 
       {/* Medical disclaimer dialog */}
-      <Dialog open={disclaimer} onOpenChange={setDisclaimer}>
+
 
         <DialogContent className="max-w-md">
 
@@ -311,8 +330,7 @@ export default function Footer() {
 
         </DialogContent>
 
-      </Dialog>
-
     </footer>
+    </Dialog>
   );
 }

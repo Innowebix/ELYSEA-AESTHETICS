@@ -4,24 +4,10 @@ import Link from "next/link";
 
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { CLINIC } from "@/lib/clinic";
 
 export default function Results() {
-  const reducedMotion = useReducedMotion();
-
-  const reveal = (delay: number) => ({
-    initial: reducedMotion ? false : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.15 },
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
   return (
     <section
       id="results"
@@ -37,8 +23,8 @@ export default function Results() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
 
         {/* Heading */}
-        <motion.div
-          {...reveal(0)}
+        <div
+
           className="mb-12 flex flex-col justify-between gap-5 lg:mb-16 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
@@ -68,14 +54,14 @@ export default function Results() {
             Explore our reception, discover our identity
             and find us in Zadeshwar, Bharuch.
           </p>
-        </motion.div>
+        </div>
 
         {/* Photography layout */}
         <div className="grid items-stretch gap-5 lg:grid-cols-[1.05fr_0.95fr] lg:gap-6">
 
           {/* Main reception photograph */}
-          <motion.figure
-            {...reveal(0.1)}
+          <figure
+
             className="group relative min-h-[440px] overflow-hidden rounded-[2rem] border border-white/70 bg-sand shadow-[0_24px_65px_-35px_rgba(58,36,48,0.4)] sm:min-h-[560px] lg:min-h-[660px]"
           >
 
@@ -106,14 +92,14 @@ export default function Results() {
 
             </figcaption>
 
-          </motion.figure>
+          </figure>
 
           {/* Supporting content */}
           <div className="grid gap-5 lg:grid-rows-[1.05fr_0.95fr] lg:gap-6">
 
             {/* Elysèa branding photograph */}
-            <motion.figure
-              {...reveal(0.2)}
+            <figure
+
               className="group relative min-h-[270px] overflow-hidden rounded-[2rem] border border-white/70 bg-sand shadow-[0_20px_55px_-35px_rgba(58,36,48,0.35)] sm:min-h-[340px] lg:min-h-0"
             >
 
@@ -137,11 +123,11 @@ export default function Results() {
 
               </div>
 
-            </motion.figure>
+            </figure>
 
             {/* Clinic address card */}
-            <motion.div
-              {...reveal(0.3)}
+            <div
+
               className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-plum p-7 text-cream shadow-[0_20px_55px_-30px_rgba(58,36,48,0.5)] sm:p-9"
             >
 
@@ -189,15 +175,15 @@ export default function Results() {
 
               </div>
 
-            </motion.div>
+            </div>
 
           </div>
 
         </div>
 
         {/* Closing statement */}
-        <motion.div
-          {...reveal(0.35)}
+        <div
+
           className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-sand pt-7 sm:flex-row sm:pt-9"
         >
           <p className="font-display text-xl italic text-plum/80 sm:text-2xl">
@@ -207,7 +193,7 @@ export default function Results() {
           <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-text">
             Skin · Hair · Laser
           </p>
-        </motion.div>
+        </div>
 
       </div>
     </section>
