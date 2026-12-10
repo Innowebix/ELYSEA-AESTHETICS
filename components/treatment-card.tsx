@@ -21,7 +21,7 @@ export default function TreatmentCard({
             </div>
 
             <h2 className="mb-4 font-display text-2xl leading-tight text-plum sm:text-3xl">
-                <Link href={treatment.href} className="hover:text-copper">
+                <Link href={treatment.href} className="hover:text-copper-text">
                     {treatment.name}
                 </Link>
             </h2>

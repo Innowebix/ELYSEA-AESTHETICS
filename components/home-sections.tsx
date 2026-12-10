@@ -90,7 +90,7 @@ export function HomeCategories() {
                                         <div className="grid h-14 w-14 place-items-center rounded-full bg-blush/60 text-plum">
                                             <Icon aria-hidden="true" className="h-6 w-6" />
                                         </div>
-                                        <span className="font-display text-xl text-plum/50">
+                                        <span className="font-display text-xl text-plum/80">
                                             {category.number}
                                         </span>
                                     </div>
@@ -139,7 +139,7 @@ export function HomeDoctor() {
                         />
                     </div>
 
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/90 to-transparent p-7 pt-20 text-cream">
+                    <div className="absolute inset-x-0 bottom-0 bg-plum/90 p-7 text-cream">
                         <p className="font-display text-3xl">
                             {doctor.name}
                         </p>
@@ -269,7 +269,7 @@ export function HomeClinic() {
 
                         <div className="absolute inset-0 bg-gradient-to-t from-plum/75 via-transparent to-transparent" />
 
-                        <figcaption className="absolute inset-x-0 bottom-0 p-7 text-cream">
+                        <figcaption className="absolute inset-x-0 bottom-0 bg-plum/90 p-7 text-cream">
                             <p className="font-display text-3xl">
                                 Our reception
                             </p>
@@ -333,7 +333,7 @@ export function HomeFaq() {
                 <div className="divide-y divide-plum/10 overflow-hidden rounded-[28px] border border-plum/10 bg-cream">
                     {questions.map((item) => (
                         <details key={item.question} className="group p-6 sm:p-8">
-                            <summary className="flex cursor-pointer list-none items-center justify-between gap-5 font-display text-xl text-plum [&::-webkit-details-marker]:hidden">
+                            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-5 font-display text-xl text-plum [&::-webkit-details-marker]:hidden">
                                 {item.question}
                                 <span aria-hidden="true" className="shrink-0 text-2xl text-copper group-open:rotate-45">
                                     +

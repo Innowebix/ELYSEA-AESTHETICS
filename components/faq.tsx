@@ -106,7 +106,7 @@ export default function Faq() {
           <div className="mb-6 flex items-center gap-3">
             <span className="h-px w-10 bg-copper" />
 
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper">
+            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper-text">
               Here to help
             </span>
           </div>
@@ -117,12 +117,12 @@ export default function Faq() {
           >
             Before you
 
-            <span className="mt-2 block italic text-copper">
+            <span className="mt-2 block italic text-copper-text">
               visit.
             </span>
           </h2>
 
-          <p className="mt-6 max-w-md text-sm leading-[1.95] text-plum/65 sm:text-base">
+          <p className="mt-6 max-w-md text-sm leading-[1.95] text-plum/80 sm:text-base">
             Have questions about our clinic or services?
             Find the essential information here, or get
             in touch with our team directly.
@@ -133,10 +133,10 @@ export default function Faq() {
             href={CLINIC.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-9 flex items-center gap-4 border-y border-sand/80 py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+            className="mt-9 flex items-center gap-4 border-y border-sand/80 py-5"
             aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
           >
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush/60 text-copper">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush/60 text-copper-text">
               <Star className="h-5 w-5 fill-current" />
             </div>
 
@@ -153,7 +153,7 @@ export default function Faq() {
                 </div>
               </div>
 
-              <p className="mt-1 text-xs text-plum/55">
+              <p className="mt-1 text-xs text-plum/80">
                 Google rating · {CLINIC.googleReviewCount} reviews
               </p>
             </div>
@@ -162,7 +162,7 @@ export default function Faq() {
           {/* Contact card */}
           <div className="mt-7 rounded-[1.8rem] border border-sand/80 bg-porcelain p-6 sm:p-7">
 
-            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper">
+            <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper-text">
               Need personal assistance?
             </p>
 
@@ -172,9 +172,9 @@ export default function Faq() {
 
             <a
               href={CLINIC.phoneHref}
-              className="mt-4 flex items-center gap-3 text-base font-semibold text-plum transition-colors hover:text-copper"
+              className="mt-4 flex items-center gap-3 text-base font-semibold text-plum transition-colors hover:text-copper-text"
             >
-              <Phone className="h-4 w-4 text-copper" />
+              <Phone className="h-4 w-4 text-copper-text" />
               {CLINIC.phone}
             </a>
 
@@ -184,7 +184,7 @@ export default function Faq() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-plum px-5 py-3 text-xs font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-copper"
+                className="group flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-plum px-5 py-3 text-xs font-semibold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-copper-text"
               >
                 <MessageCircle className="h-4 w-4" />
                 Enquire on WhatsApp
@@ -193,7 +193,7 @@ export default function Faq() {
 
               <a
                 href={CLINIC.phoneHref}
-                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-sand px-5 py-3 text-xs font-semibold text-plum transition-colors hover:border-copper hover:text-copper"
+                className="flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-sand px-5 py-3 text-xs font-semibold text-plum transition-colors hover:border-copper hover:text-copper-text"
               >
                 <Phone className="h-3.5 w-3.5" />
                 Call the clinic
@@ -204,14 +204,14 @@ export default function Faq() {
 
           {/* Hours */}
           <div className="mt-6 flex gap-4 px-2">
-            <Clock3 className="mt-1 h-5 w-5 shrink-0 text-copper" />
+            <Clock3 className="mt-1 h-5 w-5 shrink-0 text-copper-text" />
 
             <div className="flex-1">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-plum">
                 Opening hours
               </p>
 
-              <div className="mt-3 space-y-2 text-xs text-plum/65">
+              <div className="mt-3 space-y-2 text-xs text-plum/80">
                 {HOURS_GROUPS.map((group) => (
                   <div key={group.label} className="flex justify-between gap-3">
                     <span>{group.label}</span>
@@ -230,11 +230,11 @@ export default function Faq() {
           className="min-w-0"
         >
           <div className="mb-7 flex items-center justify-between gap-4 border-b border-sand pb-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.23em] text-copper">
+            <p className="text-[10px] font-bold uppercase tracking-[0.23em] text-copper-text">
               Frequently asked questions
             </p>
 
-            <span className="text-[10px] tracking-widest text-plum/40">
+            <span className="text-[10px] tracking-widest text-plum/80">
               06 QUESTIONS
             </span>
           </div>
@@ -247,14 +247,14 @@ export default function Faq() {
                 className="border-b border-sand/90"
               >
                 <AccordionTrigger className="gap-5 py-6 font-display text-base leading-snug sm:text-xl">
-                  <span className="mr-1 shrink-0 font-sans text-[10px] font-semibold tracking-widest text-copper/70">
+                  <span className="mr-1 shrink-0 font-sans text-[10px] font-semibold tracking-widest text-copper-text">
                     0{index + 1}
                   </span>
 
                   <span>{item.question}</span>
                 </AccordionTrigger>
 
-                <AccordionContent className="pb-7 pl-8 text-[13px] leading-[1.95] text-plum/65 sm:pl-9 sm:text-sm">
+                <AccordionContent className="pb-7 pl-8 text-[13px] leading-[1.95] text-plum/80 sm:pl-9 sm:text-sm">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
@@ -264,14 +264,14 @@ export default function Faq() {
           {/* Closing prompt */}
           <div className="mt-9 rounded-2xl border border-copper/20 bg-porcelain/70 p-5 sm:p-6">
             <div className="flex items-start gap-4">
-              <MapPin className="mt-1 h-5 w-5 shrink-0 text-copper" />
+              <MapPin className="mt-1 h-5 w-5 shrink-0 text-copper-text" />
 
               <div>
                 <p className="font-display text-lg text-plum">
                   Still have a question?
                 </p>
 
-                <p className="mt-1 text-xs leading-6 text-plum/60">
+                <p className="mt-1 text-xs leading-6 text-plum/80">
                   Reach out to Elysèa Aesthetic Clinic directly.
                   Our contact details are available above.
                 </p>

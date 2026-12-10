@@ -33,7 +33,7 @@ export function Em({
         <em
             className={cn(
                 "shimmer-text bg-gradient-to-r bg-clip-text pr-[0.06em] italic text-transparent",
-                bright ? "from-petal via-[#E58BA0] to-gild" : "from-copper via-rose to-gild"
+                bright ? "from-petal via-[#E58BA0] to-gild" : "from-copper-text via-rose-text to-gild-text"
             )}
         >
             {children}
@@ -88,7 +88,7 @@ export function SectionHeading({
                 <span
                     className={cn(
                         "inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.3em]",
-                        tone === "dark" ? "text-copper" : "text-[#D8B27C]"
+                        tone === "dark" ? "text-copper-text" : "text-[#D8B27C]"
                     )}
                 >
                     <motion.span
@@ -124,7 +124,7 @@ export function SectionHeading({
                     transition={{ duration: 0.9, delay: 0.2, ease: EASE_OUT }}
                     className={cn(
                         "mt-5 text-base leading-relaxed sm:text-lg",
-                        tone === "dark" ? "text-plum/65" : "text-cream/65"
+                        tone === "dark" ? "text-plum/80" : "text-cream/75"
                     )}
                 >
                     {description}
@@ -260,7 +260,7 @@ export function Logo({
                 <span
                     className={cn(
                         "mt-1 text-[8.5px] font-bold leading-none tracking-[0.5em] transition-all duration-500 group-hover:tracking-[0.62em]",
-                        tone === "dark" ? "text-copper" : "text-gild"
+                        tone === "dark" ? "text-copper-text" : "text-gild"
                     )}
                 >
                     AESTHETICS

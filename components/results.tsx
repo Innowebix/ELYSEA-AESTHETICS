@@ -46,7 +46,7 @@ export default function Results() {
             <div className="mb-6 flex items-center gap-3">
               <span className="h-px w-10 bg-copper" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper sm:text-[11px]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper-text sm:text-[11px]">
                 A glimpse inside Elysèa
               </span>
             </div>
@@ -57,13 +57,13 @@ export default function Results() {
             >
               A space that feels
 
-              <span className="mt-2 block italic text-copper">
+              <span className="mt-2 block italic text-copper-text">
                 like Elysèa.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm leading-[1.95] text-plum/65 sm:text-base">
+          <p className="max-w-md text-sm leading-[1.95] text-plum/80 sm:text-base">
             Take a closer look at Elysèa Aesthetic Clinic.
             Explore our reception, discover our identity
             and find us in Zadeshwar, Bharuch.
@@ -89,9 +89,9 @@ export default function Results() {
 
             <div className="absolute inset-0 bg-gradient-to-t from-plum/70 via-transparent to-plum/5" />
 
-            <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-9">
+            <figcaption className="absolute inset-x-0 bottom-0 bg-plum/90 p-6 sm:p-9">
 
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/75">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/90">
                 Welcome to Elysèa
               </p>
 
@@ -99,7 +99,7 @@ export default function Results() {
                 Our reception
               </p>
 
-              <p className="mt-2 max-w-sm text-xs leading-6 text-white/75 sm:text-sm">
+              <p className="mt-2 max-w-sm text-xs leading-6 text-white/90 sm:text-sm">
                 Visit us at our clinic in Sharnam Sky,
                 Zadeshwar, Bharuch.
               </p>
@@ -125,9 +125,9 @@ export default function Results() {
                 className="object-cover object-center transition-transform duration-1000 group-hover:scale-[1.035]"
               />
 
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/65 to-transparent p-6 sm:p-7">
+              <div className="absolute inset-x-0 bottom-0 bg-plum/90 p-6 sm:p-7">
 
-                <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-white/75">
+                <p className="text-[9px] font-bold uppercase tracking-[0.28em] text-white/90">
                   Our identity
                 </p>
 
@@ -168,7 +168,7 @@ export default function Results() {
                   </span>
                 </h3>
 
-                <p className="mt-5 max-w-md text-sm leading-[1.9] text-cream/70">
+                <p className="mt-5 max-w-md text-sm leading-[1.9] text-cream/80">
                   {CLINIC.fullAddress}
                 </p>
 
@@ -204,7 +204,7 @@ export default function Results() {
             Elysèa Aesthetic Clinic
           </p>
 
-          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-copper-text">
             Skin · Hair · Laser
           </p>
         </motion.div>

@@ -165,7 +165,7 @@ export default function Navbar() {
                                         href={link.href}
                                         className={cn(
                                             "relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
-                                            isActive ? "text-plum" : "text-plum/55 hover:text-copper"
+                                            isActive ? "text-plum" : "text-plum/80 hover:text-copper-text"
                                         )}
                                     >
                                         {link.label}
@@ -185,10 +185,10 @@ export default function Navbar() {
                             <a
                                 href={CLINIC.phoneHref}
                                 className={cn(
-                                    "hidden h-10 w-10 place-items-center rounded-full border transition-colors 2xl:grid",
+                                    "hidden h-11 w-11 place-items-center rounded-full border transition-colors 2xl:grid",
                                     menuOpen
                                         ? "border-cream/25 text-cream hover:border-gild hover:text-gild"
-                                        : "border-plum/20 text-plum hover:border-copper hover:text-copper"
+                                        : "border-plum/20 text-plum hover:border-copper hover:text-copper-text"
                                 )}
                                 aria-label={`Call us at ${CLINIC.phone}`}
                             >
@@ -214,7 +214,7 @@ export default function Navbar() {
                                 aria-controls="mobile-menu"
                                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                                 className={cn(
-                                    "grid h-10 w-10 place-items-center rounded-full border transition-colors xl:hidden",
+                                    "grid h-11 w-11 place-items-center rounded-full border transition-colors xl:hidden",
                                     menuOpen ? "border-cream/25 text-cream" : "border-plum/20 text-plum"
                                 )}
                             >
@@ -244,7 +244,7 @@ export default function Navbar() {
                             type="button"
                             aria-label="Close menu"
                             onClick={() => setMenuOpen(false)}
-                            className="absolute right-6 top-6 z-10 grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-gild"
+                            className="absolute right-6 top-6 z-10 grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-cream"
                         >
                             <X aria-hidden="true" className="h-5 w-5" />
                         </button>
@@ -282,7 +282,7 @@ export default function Navbar() {
                                     <span className="font-display text-4xl font-medium text-cream transition-colors group-hover:text-petal">
                                         {link.label}
                                     </span>
-                                    <ArrowUpRight className="ml-auto h-5 w-5 text-cream/30 transition-all group-hover:text-gild" />
+                                    <ArrowUpRight className="ml-auto h-5 w-5 text-cream/65 transition-all group-hover:text-gild" />
                                 </MotionLink>
                             ))}
                             <motion.div
@@ -299,8 +299,8 @@ export default function Navbar() {
                                 <p className="font-display text-xl italic text-petal">
                                     You are not a before photo.
                                 </p>
-                                <p className="mt-4 text-sm text-cream/55">{CLINIC.address1}</p>
-                                <p className="text-sm text-cream/55">{CLINIC.address2}</p>
+                                <p className="mt-4 text-sm text-cream/75">{CLINIC.address1}</p>
+                                <p className="text-sm text-cream/75">{CLINIC.address2}</p>
                                 <a
                                     href={CLINIC.phoneHref}
                                     className="mt-2 block font-display text-xl text-gild"
@@ -333,7 +333,7 @@ export default function Navbar() {
                         transition={{ ease: EASE_OUT, duration: reducedMotion ? 0 : 0.4 }}
                         onClick={() => scrollTo("#main-content")}
                         aria-label="Back to top"
-                        className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-gild/40 bg-plum text-cream shadow-lift transition-colors hover:bg-copper"
+                        className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-gild/40 bg-plum text-cream shadow-lift transition-colors hover:bg-copper-text"
                     >
                         <ArrowUp className="h-5 w-5" />
                     </motion.button>

@@ -70,7 +70,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
               {/* Image caption - outside the photograph */}
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-5 sm:px-3 sm:pt-6">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper-text">
                     Elysèa Aesthetic Clinic
                   </p>
                   <p className="mt-1 font-display text-lg italic text-plum">
@@ -78,7 +78,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                   </p>
                 </div>
 
-                <span className="shrink-0 text-[10px] font-semibold tracking-widest text-plum/40">
+                <span className="shrink-0 text-[10px] font-semibold tracking-widest text-plum/80">
                   BHARUCH
                 </span>
               </div>
@@ -100,12 +100,12 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
 
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-px w-10 bg-copper" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper sm:text-[11px]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper-text sm:text-[11px]">
                   Meet your doctor
                 </span>
               </div>
 
-              <p className="font-display text-lg italic text-copper/80 sm:text-xl">
+              <p className="font-display text-lg italic text-copper-text sm:text-xl">
                 The person behind Elysèa
               </p>
 
@@ -115,7 +115,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
               >
                 Dr. Vrujal
 
-                <span className="mt-1 block italic text-copper">
+                <span className="mt-1 block italic text-copper-text">
                   Mistry
                 </span>
               </h2>
@@ -130,7 +130,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 Consultant Aesthetic Physician
               </p>
 
-              <p className="mt-2 text-sm leading-7 text-plum/65">
+              <p className="mt-2 text-sm leading-7 text-plum/80">
                 Cosmetologist &amp; Trichologist
               </p>
 
@@ -156,7 +156,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
             >
 
               <div className="rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Qualifications
                 </p>
 
@@ -166,7 +166,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
               </div>
 
               <div className="rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Experience
                 </p>
 
@@ -174,13 +174,13 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                   8+ Years
                 </p>
 
-                <p className="mt-1 text-[10px] text-plum/55">
+                <p className="mt-1 text-[10px] text-plum/80">
                   Medical field
                 </p>
               </div>
 
               <div className="col-span-2 rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Professional Registration
                 </p>
 
@@ -200,7 +200,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-1 hover:bg-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
+                className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-1 hover:bg-copper-text"
               >
                 Enquire on WhatsApp
 
@@ -209,7 +209,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
 
               <Link
                 href="/treatments"
-                className="inline-flex min-h-[52px] items-center justify-center text-sm font-semibold text-plum/65 transition-colors hover:text-copper"
+                className="inline-flex min-h-[52px] items-center justify-center text-sm font-semibold text-plum/80 transition-colors hover:text-copper-text"
               >
                 Explore our services
               </Link>
@@ -228,7 +228,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-copper">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-copper-text">
                 Elysèa Aesthetic Clinic
               </p>
 
@@ -237,7 +237,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
               </p>
             </div>
 
-            <p className="max-w-md text-xs leading-6 text-plum/55 sm:text-right">
+            <p className="max-w-md text-xs leading-6 text-plum/80 sm:text-right">
               An aesthetic clinic offering a range of skin, hair,
               laser and cosmetic services in Zadeshwar, Bharuch.
             </p>

@@ -65,7 +65,7 @@ export default function Hero() {
             >
               <span className="h-px w-10 bg-copper" />
 
-              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-copper sm:text-[11px]">
+              <span className="text-[10px] font-bold uppercase tracking-[0.28em] text-copper-text sm:text-[11px]">
                 Elysèa Aesthetic Clinic · Bharuch
               </span>
             </motion.div>
@@ -103,11 +103,11 @@ export default function Hero() {
                   Dr. Vrujal Mistry
                 </p>
 
-                <p className="mt-1 text-xs tracking-wide text-plum/60">
+                <p className="mt-1 text-xs tracking-wide text-plum/80">
                   BHMS · PGDAM
                 </p>
 
-                <p className="mt-1.5 text-xs text-plum/55">
+                <p className="mt-1.5 text-xs text-plum/80">
                   8+ years of experience in the medical field
                 </p>
               </div>
@@ -122,7 +122,7 @@ export default function Hero() {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream shadow-[0_14px_35px_-15px_rgba(58,36,48,0.55)] transition-all duration-300 hover:-translate-y-1 hover:bg-copper hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
+                className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream shadow-[0_14px_35px_-15px_rgba(58,36,48,0.55)] transition-all duration-300 hover:-translate-y-1 hover:bg-copper-text hover:shadow-xl"
               >
                 Enquire on WhatsApp
 
@@ -131,7 +131,7 @@ export default function Hero() {
 
               <Link
                 href="/treatments"
-                className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-plum/20 px-7 py-4 text-sm font-semibold text-plum transition-all duration-300 hover:border-copper hover:bg-white/60 hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
+                className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-plum/20 px-7 py-4 text-sm font-semibold text-plum transition-all duration-300 hover:border-copper hover:bg-white/60 hover:text-copper-text"
               >
                 Explore treatments
 
@@ -149,7 +149,7 @@ export default function Hero() {
                   href={CLINIC.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper"
+                  className="inline-flex items-center gap-2 rounded-sm"
                   aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
                 >
                   <div className="flex items-center gap-0.5 text-gild">
@@ -166,7 +166,7 @@ export default function Hero() {
                   </span>
                 </a>
 
-                <p className="mt-1 text-xs text-plum/55">
+                <p className="mt-1 text-xs text-plum/80">
                   Google rating · {CLINIC.googleReviewCount} reviews
                 </p>
               </div>
@@ -180,7 +180,7 @@ export default function Hero() {
                   <p className="text-sm font-semibold text-plum">
                     Bharuch
                   </p>
-                  <p className="mt-0.5 text-xs text-plum/55">
+                  <p className="mt-0.5 text-xs text-plum/80">
                     Gujarat, India
                   </p>
                 </div>
@@ -228,11 +228,11 @@ export default function Hero() {
                 <div className="absolute inset-0 bg-gradient-to-t from-plum/65 via-transparent to-plum/5" />
 
                 {/* Image label */}
-                <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                <div className="absolute inset-x-0 bottom-0 bg-plum/90 p-5 sm:p-7">
                   <div className="flex items-end justify-between gap-4">
 
                     <div>
-                      <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/75 sm:text-[10px]">
+                      <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-white/90 sm:text-[10px]">
                         Welcome to
                       </p>
 
@@ -240,7 +240,7 @@ export default function Hero() {
                         Elysèa
                       </p>
 
-                      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/75">
+                      <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-white/90">
                         Aesthetic Clinic
                       </p>
                     </div>

@@ -48,7 +48,7 @@ export default function TreatmentDirectory() {
                 <div className="relative">
                     <Search
                         aria-hidden="true"
-                        className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-plum/60"
+                        className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-plum/80"
                     />
 
                     <input
@@ -57,7 +57,7 @@ export default function TreatmentDirectory() {
                         value={query}
                         onChange={(event) => setQuery(event.target.value)}
                         placeholder="Search skin, hair, laser and more..."
-                        className="h-14 w-full rounded-full border border-plum/15 bg-porcelain pl-14 pr-14 text-base text-plum outline-none placeholder:text-plum/50 focus:border-copper focus:ring-2 focus:ring-copper/30"
+                        className="h-14 w-full rounded-full border border-plum/60 bg-porcelain pl-14 pr-14 text-base text-plum placeholder:text-plum/80 focus:border-copper-text"
                     />
 
                     {query && (

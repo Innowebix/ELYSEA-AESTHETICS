@@ -42,14 +42,11 @@
 	}
 
 	::selection {
-		background: #c4526a;
+		background: #a83d54;
 		color: #fbf7f1;
 	}
 
-	:focus-visible {
-		outline: 2px solid hsl(var(--ring));
-		outline-offset: 3px;
-	}
+
 
 	::-webkit-scrollbar {
 		width: 10px;
@@ -371,22 +368,6 @@ html.lenis body {
 	}
 }
 
-/* ---- Ambience equaliser ---- */
-.sound-bar {
-	height: 6px;
-	animation: sound-bar 1.4s ease-in-out infinite;
-}
-
-@keyframes sound-bar {
-	0%,
-	100% {
-		height: 4px;
-	}
-	50% {
-		height: 15px;
-	}
-}
-
 @media (prefers-reduced-motion: reduce) {
 	*,
 	*::before,
@@ -415,8 +396,7 @@ html.lenis body {
 	.story-ripple,
 	.story-wave,
 	.story-bloom,
-	.story-twinkle,
-	.sound-bar {
+	.story-twinkle {
 		animation: none !important;
 	}
 	.face-draw {
@@ -447,4 +427,27 @@ html.lenis body {
 	.clinic-map-frame {
 		transition: none;
 	}
+}
+
+/* =========================================
+   ELYSEA - ACCESSIBLE KEYBOARD FOCUS
+========================================= */
+
+/*
+ * Two-colour focus treatment for light and dark surfaces.
+ * Preserve native high-contrast behaviour in forced-colour mode.
+ */
+
+:root :focus-visible {
+    outline: 2px solid #3a2430;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px #fbf7f1;
+}
+
+@media (forced-colors: active) {
+    :root :focus-visible {
+        outline: 2px solid Highlight;
+        outline-offset: 3px;
+        box-shadow: none;
+    }
 }

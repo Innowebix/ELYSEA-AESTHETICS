@@ -80,7 +80,7 @@ export default function Footer() {
               <span className="ml-2 italic text-petal">Elysèa.</span>
             </p>
 
-            <p className="mt-2 text-xs leading-6 text-cream/50 sm:text-sm">
+            <p className="mt-2 text-xs leading-6 text-cream/75 sm:text-sm">
               Skin · Hair · Laser · Aesthetic Care
             </p>
           </div>
@@ -89,7 +89,7 @@ export default function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#B4643C] to-[#C4526A] px-6 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gild focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+            className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-copper-text to-rose-text px-6 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <MessageCircle className="h-4 w-4" />
 
@@ -111,7 +111,7 @@ export default function Footer() {
               onClick={goHome}
             />
 
-            <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/55">
+            <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/75">
               Elysèa Aesthetic Clinic offers a range of skin,
               hair, cosmetic, facial and laser services in
               Bharuch, Gujarat.
@@ -128,7 +128,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit Elysèa on ${item.label}`}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream/65 transition-all duration-300 hover:-translate-y-1 hover:border-gild hover:text-gild"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-cream/65 transition-all duration-300 hover:-translate-y-1 hover:border-gild hover:text-gild"
                   >
                     <item.icon className="h-4 w-4" />
                   </a>
@@ -160,7 +160,7 @@ export default function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex text-sm text-cream/60 transition-all duration-300 hover:translate-x-1 hover:text-gild"
+                    className="inline-flex text-sm text-cream/75 transition-all duration-300 hover:translate-x-1 hover:text-gild"
                   >
                     {item.label}
                   </Link>
@@ -183,9 +183,9 @@ export default function Footer() {
               {TREATMENT_CATEGORIES.map((category) => (
                 <li key={category.number}>
                   <Link href={category.href}
-                    className="group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors duration-300 hover:text-gild"
+                    className="group inline-flex items-center gap-2 text-sm text-cream/75 transition-colors duration-300 hover:text-gild"
                   >
-                    <span className="text-[9px] tracking-wider text-gild/65">
+                    <span className="text-[9px] tracking-wider text-gild">
                       {category.number}
                     </span>
 
@@ -212,7 +212,7 @@ export default function Footer() {
 
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-gild" />
 
-                <p className="text-sm leading-[1.85] text-cream/60">
+                <p className="text-sm leading-[1.85] text-cream/75">
                   {CLINIC.fullAddress}
                 </p>
 
@@ -221,7 +221,7 @@ export default function Footer() {
               {/* Phone */}
               <a
                 href={CLINIC.phoneHref}
-                className="flex items-center gap-3 text-sm text-cream/60 transition-colors hover:text-gild"
+                className="flex items-center gap-3 text-sm text-cream/75 transition-colors hover:text-gild"
               >
                 <Phone className="h-4 w-4 shrink-0 text-gild" />
 
@@ -231,7 +231,7 @@ export default function Footer() {
               {/* Email */}
               <a
                 href={CLINIC.emailHref}
-                className="flex items-start gap-3 break-all text-sm text-cream/60 transition-colors hover:text-gild"
+                className="flex items-start gap-3 break-all text-sm text-cream/75 transition-colors hover:text-gild"
               >
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gild" />
 
@@ -247,7 +247,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-xs text-cream/40 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-xs text-cream/75 sm:flex-row">
 
           <p>
             © Elysèa Aesthetic Clinic.
@@ -297,14 +297,14 @@ export default function Footer() {
             for general informational purposes.
           </DialogDescription>
 
-          <p className="text-sm leading-relaxed text-plum/60">
+          <p className="text-sm leading-relaxed text-plum/80">
             Website content is not a substitute for personalised
             medical advice, diagnosis or treatment. Individual
             requirements may differ. Please contact the clinic
             directly for information about a particular service.
           </p>
 
-          <p className="text-sm leading-relaxed text-plum/60">
+          <p className="text-sm leading-relaxed text-plum/80">
             Treatment suitability and relevant details should
             be discussed with the clinic before proceeding.
           </p>

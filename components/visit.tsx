@@ -38,15 +38,15 @@ function ClinicMap() {
                 />
             ) : (
                 <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-blush via-porcelain to-sand p-6 text-center">
-                    <MapPin className="h-8 w-8 text-copper" aria-hidden="true" />
+                    <MapPin className="h-8 w-8 text-copper-text" aria-hidden="true" />
                     <p className="mt-3 font-display text-xl text-plum">View Elysèa on Google Maps</p>
-                    <p className="mt-2 max-w-sm text-xs leading-relaxed text-plum/60">
+                    <p className="mt-2 max-w-sm text-xs leading-relaxed text-plum/80">
                         Loading the embedded map connects to Google Maps.
                     </p>
                     <button
                         type="button"
                         onClick={() => setMapLoaded(true)}
-                        className="mt-4 rounded-full bg-plum px-5 py-3 text-xs font-semibold text-cream transition-colors hover:bg-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2"
+                        className="mt-4 min-h-11 rounded-full bg-plum px-5 py-3 text-xs font-semibold text-cream transition-colors hover:bg-copper-text"
                     >
                         Load Google Map
                     </button>
@@ -54,7 +54,7 @@ function ClinicMap() {
                         href={CLINIC.mapsUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 text-xs font-semibold text-plum underline underline-offset-4 hover:text-copper"
+                        className="mt-3 text-xs font-semibold text-plum underline underline-offset-4 hover:text-copper-text"
                     >
                         Open Google Maps directly
                     </a>
@@ -72,7 +72,7 @@ function ClinicMap() {
                 </span>
 
                 <span className="flex flex-col">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-copper">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-copper-text">
                         Find us
                     </span>
 
@@ -152,14 +152,14 @@ export default function Visit() {
 
                                 <div className="flex items-start gap-3">
 
-                                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-copper" />
+                                    <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-copper-text" />
 
                                     <div>
                                         <p className="text-sm font-bold text-plum">
                                             Elysèa Aesthetic Clinic
                                         </p>
 
-                                        <p className="text-sm text-plum/55">
+                                        <p className="text-sm text-plum/80">
                                             21.726098° N · 73.031653° E
                                         </p>
                                     </div>
@@ -222,7 +222,7 @@ export default function Visit() {
                                                     className={cn(
                                                         "flex items-center gap-2 font-semibold",
                                                         row.closed
-                                                            ? "text-plum/40"
+                                                            ? "text-plum/80"
                                                             : "text-plum/75"
                                                     )}
                                                 >
@@ -240,7 +240,7 @@ export default function Visit() {
                                                     className={cn(
                                                         "font-semibold",
                                                         row.closed
-                                                            ? "text-rose/70"
+                                                            ? "text-rose-text"
                                                             : "text-plum"
                                                     )}
                                                 >
@@ -258,17 +258,17 @@ export default function Visit() {
 
                                     <a
                                         href={CLINIC.phoneHref}
-                                        className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper"
+                                        className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper-text"
                                     >
-                                        <Phone className="h-4 w-4 text-copper" />
+                                        <Phone className="h-4 w-4 text-copper-text" />
                                         {CLINIC.phone}
                                     </a>
 
                                     <a
                                         href={CLINIC.emailHref}
-                                        className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper"
+                                        className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper-text"
                                     >
-                                        <Mail className="h-4 w-4 text-copper" />
+                                        <Mail className="h-4 w-4 text-copper-text" />
                                         {CLINIC.email}
                                     </a>
 
@@ -277,9 +277,9 @@ export default function Visit() {
                                             href={CLINIC.instagram}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper"
+                                            className="flex items-center gap-2 font-semibold text-plum transition-colors hover:text-copper-text"
                                         >
-                                            <Instagram className="h-4 w-4 text-copper" />
+                                            <Instagram className="h-4 w-4 text-copper-text" />
                                             @elysea.aesthetics
                                         </a>
                                     ) : null}
@@ -309,7 +309,7 @@ export default function Visit() {
                                         </em>
                                     </h3>
 
-                                    <p className="mt-2 max-w-md text-sm leading-relaxed text-cream/65">
+                                    <p className="mt-2 max-w-md text-sm leading-relaxed text-cream/85">
                                         Contact Elysèa directly to ask which services are available and plan a visit.
                                     </p>
 
@@ -331,7 +331,7 @@ export default function Visit() {
 
                                 </div>
 
-                                <p className="relative mt-7 text-xs leading-relaxed text-cream/60">
+                                <p className="relative mt-7 text-xs leading-relaxed text-cream/85">
                                     Contact the clinic directly before travelling.
                                 </p>
 
