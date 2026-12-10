@@ -28,7 +28,7 @@ export default function AboutPage() {
             />
 
             <JsonLd data={getDoctorSchema()} />
-            <Story />
+            <Story eagerImage />
 
             <PageLinks
                 eyebrow="Your next step"

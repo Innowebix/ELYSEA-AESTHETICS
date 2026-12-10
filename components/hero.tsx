@@ -219,9 +219,9 @@ export default function Hero() {
                   src="/images/clinic/elysea-reception-wide.jpg"
                   alt="Reception and interior of Elysèa Aesthetic Clinic, Bharuch"
                   fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 54vw"
-                  className="object-cover object-center transition-transform duration-[1200ms] hover:scale-[1.035]"
+                  preload
+                  sizes="(min-width: 1280px) 615px, (min-width: 1024px) calc(53vw - 64px), (min-width: 714px) 650px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+                  className="object-cover object-center transition-transform [transition-duration:1200ms] hover:scale-[1.035]"
                 />
 
                 {/* Cinematic image treatment */}

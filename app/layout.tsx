@@ -61,7 +61,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 					<div className="relative">
                         <Navbar />
                         <div id="page-content">
-                            <main id="main-content" className="relative">
+                            <main id="main-content" tabIndex={-1} className="relative">
                                 {children}
                             </main>
                             <Footer />

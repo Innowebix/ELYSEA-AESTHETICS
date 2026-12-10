@@ -60,7 +60,7 @@ export default function Navbar() {
     }, [pathname]);
 
     useEffect(() => {
-        const media = window.matchMedia("(min-width: 1024px)");
+        const media = window.matchMedia("(min-width: 1280px)");
         const closeOnDesktop = () => {
             if (media.matches) setMenuOpen(false);
         };
@@ -76,7 +76,7 @@ export default function Navbar() {
             pageContent?.setAttribute("inert", "");
             pageContent?.setAttribute("aria-hidden", "true");
             wasMenuOpenRef.current = true;
-            requestAnimationFrame(() => firstMenuLinkRef.current?.focus());
+            firstMenuLinkRef.current?.focus();
         } else {
             start();
             document.body.style.overflow = "";
@@ -95,13 +95,16 @@ export default function Navbar() {
             const menuItems = Array.from(
                 menuRef.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])") ?? []
             );
-            const focusable = [menuButtonRef.current, ...menuItems].filter(
+            const focusable = menuItems.filter(
                 (item): item is HTMLElement => item !== null
             );
             const first = focusable[0];
             const last = focusable[focusable.length - 1];
             if (!first || !last) return;
-            if (e.shiftKey && document.activeElement === first) {
+            if (!menuRef.current?.contains(document.activeElement)) {
+                e.preventDefault();
+                (e.shiftKey ? last : first).focus();
+            } else if (e.shiftKey && document.activeElement === first) {
                 e.preventDefault();
                 last.focus();
             } else if (!e.shiftKey && document.activeElement === last) {
@@ -131,7 +134,7 @@ export default function Navbar() {
     return (
         <>
             <ScrollProgress />
-            <header className="fixed inset-x-0 top-0 z-50">
+            <header inert={menuOpen} className="fixed inset-x-0 top-0 z-50">
                 <div
                     className={cn(
                         "transition-all duration-700",
@@ -150,7 +153,7 @@ export default function Navbar() {
                     >
                         <Logo tone={menuOpen ? "light" : "dark"} onClick={() => goHome()} />
 
-                        <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+                        <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
                             {STORY_LINKS.map((link) => {
                                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
                                 return (
@@ -159,7 +162,7 @@ export default function Navbar() {
                                         aria-current={pathname === link.href ? "page" : undefined}
                                         href={link.href}
                                         className={cn(
-                                            "relative px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
+                                            "relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
                                             isActive ? "text-plum" : "text-plum/55 hover:text-copper"
                                         )}
                                     >
@@ -180,7 +183,7 @@ export default function Navbar() {
                             <a
                                 href={CLINIC.phoneHref}
                                 className={cn(
-                                    "hidden h-10 w-10 place-items-center rounded-full border transition-colors xl:grid",
+                                    "hidden h-10 w-10 place-items-center rounded-full border transition-colors 2xl:grid",
                                     menuOpen
                                         ? "border-cream/25 text-cream hover:border-gild hover:text-gild"
                                         : "border-plum/20 text-plum hover:border-copper hover:text-copper"
@@ -209,7 +212,7 @@ export default function Navbar() {
                                 aria-controls="mobile-menu"
                                 aria-label={menuOpen ? "Close menu" : "Open menu"}
                                 className={cn(
-                                    "grid h-10 w-10 place-items-center rounded-full border transition-colors lg:hidden",
+                                    "grid h-10 w-10 place-items-center rounded-full border transition-colors xl:hidden",
                                     menuOpen ? "border-cream/25 text-cream" : "border-plum/20 text-plum"
                                 )}
                             >
@@ -220,7 +223,7 @@ export default function Navbar() {
                 </div>
             </header>
 
-            <AnimatePresence>
+            <>
                 {menuOpen && (
                     <motion.div
                         ref={menuRef}
@@ -232,9 +235,17 @@ export default function Navbar() {
                         animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
                         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0 0 100% 0)" }}
                         transition={{ duration: reducedMotion ? 0 : 0.65, ease: EASE_OUT }}
-                        className="fixed inset-0 z-40 overflow-y-auto bg-plum lg:hidden"
+                        className="fixed inset-0 z-[70] overflow-y-auto bg-plum xl:hidden"
                         data-lenis-prevent
                     >
+                        <button
+                            type="button"
+                            aria-label="Close menu"
+                            onClick={() => setMenuOpen(false)}
+                            className="absolute right-6 top-6 z-10 grid h-11 w-11 place-items-center rounded-full border border-cream/30 text-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-gild"
+                        >
+                            <X aria-hidden="true" className="h-5 w-5" />
+                        </button>
                         <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 animate-aurora-a rounded-full bg-rose/25 blur-3xl" />
                         <div className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 animate-aurora-b rounded-full bg-gild/15 blur-3xl" />
                         <motion.nav
@@ -308,7 +319,7 @@ export default function Navbar() {
                         </motion.nav>
                     </motion.div>
                 )}
-            </AnimatePresence>
+            </>
 
             <AnimatePresence>
                 {showTop && !menuOpen && (

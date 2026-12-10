@@ -12,7 +12,7 @@ const WHATSAPP_URL = createWhatsAppUrl(
   "Hello Elysèa Aesthetic Clinic, I would like to know more about your services."
 );
 
-export default function Story() {
+export default function Story({ eagerImage = false }: { eagerImage?: boolean }) {
   const shouldReduceMotion = useReducedMotion();
 
   const reveal = (delay: number) => ({
@@ -57,6 +57,7 @@ export default function Story() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-sand sm:rounded-[2rem]">
 
                 <Image
+                            loading={eagerImage ? "eager" : "lazy"}
                   src="/images/doctor/dr-vrujal-mistry.jpg"
                   alt="Dr. Vrujal Mistry of Elysèa Aesthetic Clinic"
                   fill
