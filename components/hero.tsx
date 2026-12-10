@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import {
@@ -126,14 +129,14 @@ export default function Hero() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
-              <a
-                href="#treatments"
+              <Link
+                href="/treatments"
                 className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-plum/20 px-7 py-4 text-sm font-semibold text-plum transition-all duration-300 hover:border-copper hover:bg-white/60 hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
               >
                 Explore treatments
 
                 <ArrowDownRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1" />
-              </a>
+              </Link>
             </motion.div>
 
             {/* Rating and location */}

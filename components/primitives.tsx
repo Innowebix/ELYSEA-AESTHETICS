@@ -234,7 +234,7 @@ export function Logo({
             type="button"
             onClick={onClick}
             className={cn("group flex items-center gap-2.5 text-left", className)}
-            aria-label="Elysèa Aesthetics — back to top"
+            aria-label="Elysèa Aesthetics — go to homepage"
         >
             <span className={cn("relative grid h-12 w-12 shrink-0 place-items-center transition-all duration-500 group-hover:-translate-y-0.5",tone==="light"?"overflow-hidden rounded-[14px] border border-white/70 bg-[#FFF9F0] p-1 shadow-[0_5px_18px_rgba(0,0,0,0.32)]":"rounded-full")}>
                 {tone==="dark"&&<span className="logo-halo absolute inset-1 rounded-full bg-gild/20 blur-md"/>}

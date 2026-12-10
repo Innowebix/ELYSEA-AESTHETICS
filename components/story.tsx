@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -203,12 +206,12 @@ export default function Story() {
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
-              <a
-                href="#treatments"
+              <Link
+                href="/treatments"
                 className="inline-flex min-h-[52px] items-center justify-center text-sm font-semibold text-plum/65 transition-colors hover:text-copper"
               >
                 Explore our services
-              </a>
+              </Link>
 
             </motion.div>
 

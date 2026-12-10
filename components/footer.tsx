@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { STORY_LINKS } from "@/lib/story";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -28,17 +31,12 @@ const WHATSAPP_URL = createWhatsAppUrl(
   "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
 );
 
-const NAVIGATION = [
-  { label: "Meet the Doctor", href: "#story" },
-  { label: "Treatments & Services", href: "#treatments" },
-  { label: "The Method", href: "#philosophy" },
-  { label: "Our Clinic", href: "#results" },
-  { label: "FAQs", href: "#faq" },
-  { label: "Visit Us", href: "#visit" },
-];
+const NAVIGATION = STORY_LINKS;
 
 export default function Footer() {
   const { scrollTo } = useSmoothScroll();
+  const pathname = usePathname();
+  const router = useRouter();
   const [disclaimer, setDisclaimer] = useState(false);
 
   const socialLinks = [
@@ -47,8 +45,9 @@ export default function Footer() {
     { icon: Youtube, href: CLINIC.youtube, label: "YouTube" },
   ].filter((item) => Boolean(item.href));
 
-  const navigateTo = (href: string) => {
-    scrollTo(href);
+  const goHome = () => {
+    if (pathname === "/") scrollTo("#main-content");
+    else router.push("/");
   };
 
   return (
@@ -108,7 +107,7 @@ export default function Footer() {
 
             <Logo
               tone="light"
-              onClick={() => navigateTo("#home")}
+              onClick={goHome}
             />
 
             <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/55">
@@ -158,16 +157,12 @@ export default function Footer() {
 
               {NAVIGATION.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateTo(item.href);
-                    }}
                     className="inline-flex text-sm text-cream/60 transition-all duration-300 hover:translate-x-1 hover:text-gild"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
 
@@ -186,12 +181,7 @@ export default function Footer() {
 
               {SERVICE_CATEGORIES.map((category) => (
                 <li key={category.number}>
-                  <a
-                    href="#treatments"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateTo("#treatments");
-                    }}
+                  <Link href="/treatments"
                     className="group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors duration-300 hover:text-gild"
                   >
                     <span className="text-[9px] tracking-wider text-gild/65">
@@ -199,7 +189,7 @@ export default function Footer() {
                     </span>
 
                     <span>{category.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
 
@@ -275,7 +265,7 @@ export default function Footer() {
 
             <button
               type="button"
-              onClick={() => navigateTo("#home")}
+              onClick={() => scrollTo("#main-content")}
               className="group flex items-center gap-2 transition-colors hover:text-gild"
             >
               Back to top

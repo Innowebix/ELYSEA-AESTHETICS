@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
+
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
@@ -173,8 +176,8 @@ export default function Results() {
 
               <div className="relative mt-8 border-t border-white/15 pt-5">
 
-                <a
-                  href="#visit"
+                <Link
+                  href="/contact"
                   className="group inline-flex items-center gap-3 text-xs font-semibold tracking-wide text-cream transition-colors duration-300 hover:text-gild"
                 >
                   Explore location and timings
@@ -182,7 +185,7 @@ export default function Results() {
                   <span className="grid h-9 w-9 place-items-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-gild group-hover:bg-gild group-hover:text-plum">
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
-                </a>
+                </Link>
 
               </div>
 

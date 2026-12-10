@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { SERVICE_CATEGORIES } from "@/lib/clinic";
 
 export default function ServiceNavigation() {
@@ -18,16 +19,16 @@ export default function ServiceNavigation() {
 
         <div className="grid grid-cols-2 gap-x-5 gap-y-4 sm:grid-cols-3 lg:grid-cols-6 lg:gap-4">
           {SERVICE_CATEGORIES.map((category) => (
-            <a
+            <Link
               key={category.number}
-              href="#treatments"
+              href="/treatments"
               className="group flex items-center gap-2 border-b border-sand/70 pb-3 text-xs font-medium text-plum/70 transition-colors duration-300 hover:border-copper hover:text-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper sm:text-[13px]"
             >
               <span className="font-display text-sm italic text-copper/70">
                 {category.number}
               </span>
               <span>{category.name}</span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

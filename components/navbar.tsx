@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Menu, Phone, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,8 @@ import { useSmoothScroll } from "@/components/smooth-scroll";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import { STORY_LINKS } from "@/lib/story";
 import { cn } from "@/lib/utils";
+
+const MotionLink = motion.create(Link);
 
 function ScrollProgress() {
     const { scrollYProgress } = useScroll();
@@ -33,7 +37,8 @@ export default function Navbar() {
     const reducedMotion = useReducedMotion();
     const [scrolled, setScrolled] = useState(false);
     const [showTop, setShowTop] = useState(false);
-    const [active, setActive] = useState("home");
+    const pathname = usePathname();
+    const router = useRouter();
     const [menuOpen, setMenuOpen] = useState(false);
     const menuButtonRef = useRef<HTMLButtonElement>(null);
     const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
@@ -51,20 +56,16 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        const ids = ["home", ...STORY_LINKS.map((l) => l.href.slice(1)), "faq"];
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) setActive(entry.target.id);
-                });
-            },
-            { rootMargin: "-38% 0px -55% 0px", threshold: 0 }
-        );
-        ids.forEach((id) => {
-            const el = document.getElementById(id);
-            if (el) observer.observe(el);
-        });
-        return () => observer.disconnect();
+        setMenuOpen(false);
+    }, [pathname]);
+
+    useEffect(() => {
+        const media = window.matchMedia("(min-width: 1024px)");
+        const closeOnDesktop = () => {
+            if (media.matches) setMenuOpen(false);
+        };
+        media.addEventListener("change", closeOnDesktop);
+        return () => media.removeEventListener("change", closeOnDesktop);
     }, []);
 
     useEffect(() => {
@@ -118,9 +119,13 @@ export default function Navbar() {
         };
     }, [menuOpen, stop, start]);
 
-    const go = (href: string) => {
+    const goHome = () => {
         setMenuOpen(false);
-        window.setTimeout(() => scrollTo(href), menuOpen && !reducedMotion ? 380 : 0);
+        if (pathname === "/") {
+            window.setTimeout(() => scrollTo("#main-content"), 0);
+        } else {
+            router.push("/");
+        }
     };
 
     return (
@@ -132,7 +137,7 @@ export default function Navbar() {
                         "transition-all duration-700",
                         menuOpen
                             ? "border-b border-transparent bg-transparent"
-                            : scrolled
+                            : scrolled || pathname !== "/"
                                 ? "border-b border-sand bg-porcelain/80 shadow-[0_8px_30px_-18px_rgba(58,36,48,.35)] backdrop-blur-xl"
                                 : "border-b border-transparent bg-transparent"
                     )}
@@ -143,19 +148,16 @@ export default function Navbar() {
                             scrolled && !menuOpen ? "h-16" : "h-20"
                         )}
                     >
-                        <Logo tone={menuOpen ? "light" : "dark"} onClick={() => go("#home")} />
+                        <Logo tone={menuOpen ? "light" : "dark"} onClick={() => goHome()} />
 
                         <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
                             {STORY_LINKS.map((link) => {
-                                const isActive = active === link.href.slice(1);
+                                const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
                                 return (
-                                    <a
+                                    <Link
                                         key={link.href}
+                                        aria-current={pathname === link.href ? "page" : undefined}
                                         href={link.href}
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            go(link.href);
-                                        }}
                                         className={cn(
                                             "relative px-3.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
                                             isActive ? "text-plum" : "text-plum/55 hover:text-copper"
@@ -169,7 +171,7 @@ export default function Navbar() {
                                                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                             />
                                         )}
-                                    </a>
+                                    </Link>
                                 );
                             })}
                         </nav>
@@ -245,8 +247,10 @@ export default function Navbar() {
                             aria-label="Mobile"
                         >
                             {STORY_LINKS.map((link, i) => (
-                                <motion.a
+                                <MotionLink
                                     key={link.href}
+                                    onClick={() => setMenuOpen(false)}
+                                    aria-current={pathname === link.href ? "page" : undefined}
                                     ref={i === 0 ? firstMenuLinkRef : undefined}
                                     href={link.href}
                                     variants={{
@@ -257,10 +261,6 @@ export default function Navbar() {
                                             transition: { duration: reducedMotion ? 0 : 0.7, ease: EASE_OUT },
                                         },
                                     }}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        go(link.href);
-                                    }}
                                     className="group flex items-baseline gap-4 border-b border-cream/10 py-4"
                                 >
                                     <span className="font-display text-sm italic text-gild">
@@ -270,7 +270,7 @@ export default function Navbar() {
                                         {link.label}
                                     </span>
                                     <ArrowUpRight className="ml-auto h-5 w-5 text-cream/30 transition-all group-hover:text-gild" />
-                                </motion.a>
+                                </MotionLink>
                             ))}
                             <motion.div
                                 variants={{
@@ -318,7 +318,7 @@ export default function Navbar() {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.9 }}
                         transition={{ ease: EASE_OUT, duration: reducedMotion ? 0 : 0.4 }}
-                        onClick={() => scrollTo("#home")}
+                        onClick={() => scrollTo("#main-content")}
                         aria-label="Back to top"
                         className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-gild/40 bg-plum text-cream shadow-lift transition-colors hover:bg-copper"
                     >
