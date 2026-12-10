@@ -1,3 +1,5 @@
+import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
@@ -54,7 +56,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 					Skip to main content
                 </a>
                 <SmoothScroll>
-					{children}
+					<div className="relative">
+                        <Navbar />
+                        <div id="page-content">
+                            <main id="main-content" className="relative">
+                                {children}
+                            </main>
+                            <Footer />
+                        </div>
+                    </div>
 					<Atmosphere />
                 </SmoothScroll>
                 <div className="grain" aria-hidden="true" />
