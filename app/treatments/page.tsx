@@ -1,3 +1,4 @@
+import TreatmentCategoryNavigation from "@/components/treatment-category-navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import TreatmentDirectory from "@/components/treatment-directory";
@@ -67,6 +68,10 @@ export default function TreatmentsPage() {
                     </div>
                 </div>
             </header>
+
+            <div className="mx-auto mb-8 max-w-7xl px-5 sm:px-8 lg:px-12">
+                <TreatmentCategoryNavigation />
+            </div>
 
             <TreatmentDirectory />
 
