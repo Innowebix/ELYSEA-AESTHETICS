@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/seo";
+import { CLINIC } from "@/lib/clinic";
 import Navbar from "@/components/navbar";
 import { STORY_LINKS } from "@/lib/story";
 import Footer from "@/components/footer";
@@ -23,20 +24,20 @@ const sans = Manrope({
 
 export const metadata: Metadata = {
     metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-	title: "Elysèa Aesthetic Clinic | Skin, Hair & Laser Care in Bharuch",
+	title: `${CLINIC.name} | Skin, Hair & Laser Care in ${CLINIC.city}`,
 	description:
-		"Explore skin, cosmetic, facial, hair, laser and minor-procedure services at Elysèa Aesthetic Clinic in Bharuch, Gujarat. Contact the clinic directly for service details and availability.",
+		`Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact the clinic directly for service details and availability.`,
     keywords: [
-		"Elysèa Aesthetic Clinic",
-		"skin clinic Bharuch",
-		"hair clinic Bharuch",
-		"laser clinic Bharuch",
-		"aesthetic clinic Gujarat",
+		CLINIC.name,
+		`skin clinic ${CLINIC.city}`,
+		`hair clinic ${CLINIC.city}`,
+		`laser clinic ${CLINIC.city}`,
+		`aesthetic clinic ${CLINIC.region}`,
     ],
     openGraph: {
-		title: "Elysèa Aesthetic Clinic | Bharuch",
+		title: `${CLINIC.name} | ${CLINIC.city}`,
         description:
-			"Skin, cosmetic, facial, hair, laser and minor-procedure services in Bharuch, Gujarat. Contact Elysèa Aesthetic Clinic for enquiries.",
+			`Skin, cosmetic, facial, hair, laser and minor-procedure services in ${CLINIC.cityRegion}. Contact ${CLINIC.name} for enquiries.`,
         type: "website",
         locale: "en_IN",
     },

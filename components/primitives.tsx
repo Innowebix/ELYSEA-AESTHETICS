@@ -1,5 +1,6 @@
 "use client";
 
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -216,7 +217,7 @@ export function Logo({
             <span className={cn("relative grid h-12 w-12 shrink-0 place-items-center transition-all duration-500 group-hover:-translate-y-0.5",tone==="light"?"overflow-hidden rounded-[14px] border border-white/70 bg-[#FFF9F0] p-1 shadow-[0_5px_18px_rgba(0,0,0,0.32)]":"rounded-full")}>
                 {tone==="dark"&&<span className="logo-halo absolute inset-1 rounded-full bg-gild/20 blur-md"/>}
                 <Image
-                    src="/images/brand/elysea-emblem.png"
+                    src={CLINIC_MEDIA.brandEmblem}
                     alt=""
                     width={48}
                     height={48}

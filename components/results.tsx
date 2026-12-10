@@ -1,5 +1,6 @@
 "use client";
 
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Link from "next/link";
 
 
@@ -66,7 +67,7 @@ export default function Results() {
           >
 
             <Image
-              src="/images/clinic/elysea-reception-portrait.jpg"
+              src={CLINIC_MEDIA.receptionPortrait}
               alt="Reception area at Elysèa Aesthetic Clinic in Bharuch"
               fill
               sizes="(max-width: 1024px) 100vw, 52vw"
@@ -104,7 +105,7 @@ export default function Results() {
             >
 
               <Image
-                src="/images/clinic/elysea-logo-wall.jpg"
+                src={CLINIC_MEDIA.logoWall}
                 alt="Elysèa butterfly and face logo displayed on the clinic wall"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"

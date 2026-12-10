@@ -1,5 +1,6 @@
 "use client";
 
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Link from "next/link";
 
 
@@ -12,9 +13,7 @@ import {
 } from "lucide-react";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 
-const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
-);
+const WHATSAPP_URL = createWhatsAppUrl();
 
 export default function Hero() {
   return (
@@ -82,15 +81,15 @@ export default function Hero() {
             >
               <div className="min-w-0">
                 <p className="text-sm font-semibold tracking-wide text-plum">
-                  Dr. Vrujal Mistry
+                  {CLINIC.doctor.name}
                 </p>
 
                 <p className="mt-1 text-xs tracking-wide text-plum/80">
-                  BHMS · PGDAM
+                  {CLINIC.doctor.qualifications}
                 </p>
 
                 <p className="mt-1.5 text-xs text-plum/80">
-                  8+ years of experience in the medical field
+                  {CLINIC.doctor.experience}
                 </p>
               </div>
             </div>
@@ -187,7 +186,7 @@ export default function Hero() {
               <div className="relative aspect-[5/4] overflow-hidden">
 
                 <Image
-                  src="/images/clinic/elysea-reception-wide.jpg"
+                  src={CLINIC_MEDIA.receptionWide}
                   alt="Reception and interior of Elysèa Aesthetic Clinic, Bharuch"
                   fill
                   preload

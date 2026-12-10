@@ -7,7 +7,7 @@ import { PageIntro, PageLinks } from "@/components/inner-page";
 import { CLINIC } from "@/lib/clinic";
 
 const title = `About Us | ${CLINIC.name}`;
-const description = `Meet the doctor and discover the approach to skin, hair and aesthetic care at ${CLINIC.name} in Bharuch, Gujarat.`;
+const description = `Meet the doctor and discover the approach to skin, hair and aesthetic care at ${CLINIC.name} in ${CLINIC.cityRegion}.`;
 
 export const metadata: Metadata = createPageMetadata({
     title,

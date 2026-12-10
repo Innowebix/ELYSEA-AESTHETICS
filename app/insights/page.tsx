@@ -8,7 +8,7 @@ import { CLINIC } from "@/lib/clinic";
 const title = `Insights | ${CLINIC.name}`;
 
 const description =
-    `Explore clinic guides and informational articles from ${CLINIC.name} in Bharuch, Gujarat.`;
+    `Explore clinic guides and informational articles from ${CLINIC.name} in ${CLINIC.cityRegion}.`;
 
 export const metadata: Metadata = createPageMetadata({
     title,

@@ -35,10 +35,10 @@ export async function generateMetadata({
         notFound();
     }
 
-    const title = `${category.name} Treatments in Bharuch | ${CLINIC.name}`;
+    const title = `${category.name} Treatments in ${CLINIC.city} | ${CLINIC.name}`;
 
     const description =
-        `Explore ${category.name.toLowerCase()} services at ${CLINIC.name} in Bharuch. Contact our clinic for treatment information and availability.`;
+        `Explore ${category.name.toLowerCase()} services at ${CLINIC.name} in ${CLINIC.city}. Contact our clinic for treatment information and availability.`;
 
     return createPageMetadata({
         title,

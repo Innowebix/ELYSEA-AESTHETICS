@@ -1,3 +1,4 @@
+import { CLINIC_MEDIA } from "./clinic-media";
 import type { Metadata } from "next";
 import { CLINIC } from "./clinic";
 
@@ -33,10 +34,10 @@ export const SITE_INDEXING_ENABLED =
 export const SITE_NAME = CLINIC.name;
 
 export const SITE_DESCRIPTION =
-    `Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${SITE_NAME} in Bharuch, Gujarat.`;
+    `Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${SITE_NAME} in ${CLINIC.cityRegion}.`;
 
 export const SOCIAL_IMAGE =
-    "/images/clinic/elysea-reception-wide.jpg";
+    CLINIC_MEDIA.receptionWide;
 
 export function absoluteUrl(
     pathname: string

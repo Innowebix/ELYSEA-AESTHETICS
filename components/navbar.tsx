@@ -146,7 +146,7 @@ export default function Navbar() {
                             <Magnetic strength={0.22} className="hidden md:inline-block">
                                 <Button variant="accent" size="sm" asChild className={cn(menuOpen && "invisible")}>
                                     <a
-                                        href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to enquire about your services.")}
+                                        href={createWhatsAppUrl()}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >
@@ -301,9 +301,7 @@ export default function Navbar() {
                                     asChild
                                 >
                                     <a
-                                        href={createWhatsAppUrl(
-                                            "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
-                                        )}
+                                        href={createWhatsAppUrl()}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                     >

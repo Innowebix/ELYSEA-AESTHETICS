@@ -32,8 +32,8 @@ export async function generateMetadata({
 
     if (!treatment) notFound();
 
-    const title = `${treatment.name} in Bharuch | ${CLINIC.name}`;
-    const description = `Enquire about ${treatment.name} at ${CLINIC.name} in Bharuch, Gujarat. Contact our clinic for information and availability.`;
+    const title = `${treatment.name} in ${CLINIC.city} | ${CLINIC.name}`;
+    const description = `Enquire about ${treatment.name} at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact our clinic for information and availability.`;
 
     return createPageMetadata({
         title,
@@ -92,7 +92,7 @@ export default async function TreatmentPage({
 
                 <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-plum/75 sm:text-lg">
                     Explore treatment information and availability
-                    at {CLINIC.name} in Bharuch, Gujarat.
+                    at {CLINIC.name} in {CLINIC.cityRegion}.
                 </p>
 
                 <a

@@ -26,11 +26,10 @@ import {
 import { Logo } from "@/components/primitives";
 import { useSmoothScroll } from "@/components/smooth-scroll";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
+import { MEDICAL_DISCLAIMER } from "@/lib/clinic-content";
 import { TREATMENT_CATEGORIES } from "@/lib/treatments";
 
-const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
-);
+const WHATSAPP_URL = createWhatsAppUrl();
 
 const NAVIGATION = STORY_LINKS;
 
@@ -271,15 +270,19 @@ export default function Footer() {
                 <summary className="min-h-11 cursor-pointer py-3 font-semibold text-gild">
                   Medical disclaimer
                 </summary>
-                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Information on this website describes the services
-            available at Elysèa Aesthetic Clinic and is intended
-            for general informational purposes.</p>
-                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Website content is not a substitute for personalised
-            medical advice, diagnosis or treatment. Individual
-            requirements may differ. Please contact the clinic
-            directly for information about a particular service.</p>
-                  <p className="mt-3 text-sm leading-relaxed text-cream/85">Treatment suitability and relevant details should
-            be discussed with the clinic before proceeding.</p>
+
+                <p className="mt-3 text-sm leading-relaxed text-cream/85">
+                  {MEDICAL_DISCLAIMER.description}
+                </p>
+
+                {MEDICAL_DISCLAIMER.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-3 text-sm leading-relaxed text-cream/85"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
               </details>
             </noscript>
 
@@ -311,22 +314,19 @@ export default function Footer() {
           </DialogTitle>
 
           <DialogDescription>
-            Information on this website describes the services
-            available at Elysèa Aesthetic Clinic and is intended
-            for general informational purposes.
+            {MEDICAL_DISCLAIMER.description}
           </DialogDescription>
 
-          <p className="text-sm leading-relaxed text-plum/80">
-            Website content is not a substitute for personalised
-            medical advice, diagnosis or treatment. Individual
-            requirements may differ. Please contact the clinic
-            directly for information about a particular service.
-          </p>
+          {MEDICAL_DISCLAIMER.paragraphs.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="text-sm leading-relaxed text-plum/80"
+            >
+              {paragraph}
+            </p>
+          ))}
 
-          <p className="text-sm leading-relaxed text-plum/80">
-            Treatment suitability and relevant details should
-            be discussed with the clinic before proceeding.
-          </p>
+
 
         </DialogContent>
 

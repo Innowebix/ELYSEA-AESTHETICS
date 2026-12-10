@@ -15,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Em, Reveal, SectionHeading } from "@/components/primitives";
-import { CLINIC, HOURS, createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, HOURS, getClinicWeekday, createWhatsAppUrl } from "@/lib/clinic";
 import { cn } from "@/lib/utils";
 
 function ClinicMap() {
@@ -88,15 +88,6 @@ function ClinicMap() {
             </span>
         </div>
     );
-}
-
-const clinicWeekdayFormatter = new Intl.DateTimeFormat("en-US", {
-    weekday: "long",
-    timeZone: CLINIC.timezone,
-});
-
-function getClinicWeekday() {
-    return clinicWeekdayFormatter.format(new Date());
 }
 
 function getServerClinicWeekday() {
@@ -320,7 +311,7 @@ export default function Visit() {
                                         asChild
                                     >
                                         <a
-                                            href={createWhatsAppUrl("Hello Elysèa Aesthetic Clinic, I would like to enquire about your services and visit availability.")}
+                                            href={createWhatsAppUrl(`Hello ${CLINIC.name}, I would like to enquire about your services and visit availability.`)}
                                             target="_blank"
                                             rel="noopener noreferrer"
                                         >

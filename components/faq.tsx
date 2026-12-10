@@ -14,62 +14,10 @@ import {
   Phone,
   Star,
 } from "lucide-react";
-import { CLINIC, HOURS, SERVICE_CATEGORIES, createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, HOURS_GROUPS, createWhatsAppUrl } from "@/lib/clinic";
+import { FAQS } from "@/lib/clinic-content";
 
-const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
-);
-const HOURS_SUMMARY = HOURS.map((row) => `${row.label}: ${row.time}`).join("; ");
-const HOURS_GROUPS = HOURS.reduce<Array<{ days: string[]; time: string }>>(
-  (groups, row) => {
-    const lastGroup = groups[groups.length - 1];
-    if (lastGroup?.time === row.time) {
-      lastGroup.days.push(row.label);
-    } else {
-      groups.push({ days: [row.label], time: row.time });
-    }
-    return groups;
-  },
-  []
-).map(({ days, time }) => ({
-  label: days.length === 1 ? days[0] : `${days[0]} – ${days[days.length - 1]}`,
-  time,
-}));
-const CATEGORY_SUMMARY = SERVICE_CATEGORIES.map((category) => category.name).join(", ");
-
-const FAQS = [
-  {
-    question: "What services are available at Elysèa?",
-    answer:
-      `Elysèa Aesthetic Clinic offers these service categories: ${CATEGORY_SUMMARY}. Please explore our Treatments section for the listed services.`,
-  },
-  {
-    question: "Who is the doctor at Elysèa?",
-    answer:
-      `Dr. Vrujal Mistry is Elysèa Aesthetic Clinic's Consultant Aesthetic Physician, Cosmetologist and Trichologist. Her qualifications are ${CLINIC.doctor.qualifications}, and she has ${CLINIC.doctor.experience}.`,
-  },
-  {
-    question: "Where is Elysèa Aesthetic Clinic located?",
-    answer:
-      `Elysèa Aesthetic Clinic is located at ${CLINIC.fullAddress}. Please use the Visit section for directions.`,
-  },
-  {
-    question: "What are the clinic opening hours?",
-    answer:
-      HOURS_SUMMARY,
-  },
-  {
-    question: "How can I enquire about treatments?",
-    answer:
-      `Contact Elysèa Aesthetic Clinic by phone or WhatsApp at ${CLINIC.phone} to ask about a service or visit availability.`,
-  },
-  {
-    question: "Where can I find treatment prices?",
-    answer:
-      `Prices are not listed on this website. Contact Elysèa directly at ${CLINIC.phone} to ask about current pricing.`,
-  },
-];
-
+const WHATSAPP_URL = createWhatsAppUrl();
 export default function Faq() {
   return (
     <section
@@ -221,7 +169,7 @@ export default function Faq() {
             </p>
 
             <span className="text-[10px] tracking-widest text-plum/80">
-              06 QUESTIONS
+              {String(FAQS.length).padStart(2, "0")} QUESTIONS
             </span>
           </div>
 

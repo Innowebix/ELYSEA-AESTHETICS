@@ -1,4 +1,5 @@
-import { CLINIC } from "./clinic";
+import { CLINIC_MEDIA } from "./clinic-media";
+import { CLINIC, HOURS } from "./clinic";
 import {
     absoluteUrl,
     SITE_URL,
@@ -21,13 +22,28 @@ export function getClinicSchema() {
                 url: absoluteUrl("/"),
                 description: SITE_DESCRIPTION,
                 telephone: CLINIC.phone,
-                address: CLINIC.fullAddress,
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: CLINIC.streetAddress,
+                    addressLocality: CLINIC.city,
+                    addressRegion: CLINIC.region,
+                    postalCode: CLINIC.pinCode,
+                    addressCountry: CLINIC.country,
+                },
+                openingHoursSpecification: HOURS
+                    .filter((row) => !row.closed)
+                    .map((row) => ({
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: `https://schema.org/${row.label}`,
+                        opens: row.opens,
+                        closes: row.closes,
+                    })),
                 hasMap: CLINIC.mapsDirectionsUrl,
                 image: absoluteUrl(
-                    "/images/clinic/elysea-reception-wide.jpg"
+                    CLINIC_MEDIA.receptionWide
                 ),
                 logo: absoluteUrl(
-                    "/images/brand/elysea-emblem.png"
+                    CLINIC_MEDIA.brandEmblem
                 ),
             },
             {
@@ -57,7 +73,7 @@ export function getDoctorSchema() {
         jobTitle: doctor.designation,
         url: absoluteUrl("/about"),
         image: absoluteUrl(
-            "/images/doctor/dr-vrujal-mistry.jpg"
+            CLINIC_MEDIA.doctorPortrait
         ),
         worksFor: {
             "@id": `${SITE_URL}/#clinic`,

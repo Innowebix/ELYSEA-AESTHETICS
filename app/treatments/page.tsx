@@ -8,7 +8,7 @@ import { TREATMENT_STATS } from "@/lib/treatments";
 
 export const metadata: Metadata = createPageMetadata({
     title: `Treatments & Services | ${CLINIC.name}`,
-    description: `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in Bharuch, Gujarat.`,
+    description: `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in ${CLINIC.cityRegion}.`,
     pathname: "/treatments",
 });
 

@@ -1,14 +1,15 @@
 "use client";
 
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Link from "next/link";
 
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to know more about your services."
+  `Hello ${CLINIC.name}, I would like to know more about your services.`
 );
 
 export default function Story({ eagerImage = false }: { eagerImage?: boolean }) {
@@ -44,8 +45,8 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
 
                 <Image
                             loading={eagerImage ? "eager" : "lazy"}
-                  src="/images/doctor/dr-vrujal-mistry.jpg"
-                  alt="Dr. Vrujal Mistry of Elysèa Aesthetic Clinic"
+                  src={CLINIC_MEDIA.doctorPortrait}
+                  alt={`${CLINIC.doctor.name} of ${CLINIC.name}`}
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"
                   className="object-cover object-top"
@@ -99,10 +100,10 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 id="doctor-heading"
                 className="mt-3 font-display text-[clamp(2.7rem,5vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.035em] text-plum"
               >
-                Dr. Vrujal
+                {CLINIC.doctor.nameParts.prefix}
 
                 <span className="mt-1 block italic text-copper-text">
-                  Mistry
+                  {CLINIC.doctor.nameParts.suffix}
                 </span>
               </h2>
 
@@ -113,15 +114,15 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
             <div >
 
               <p className="mt-7 text-sm font-semibold tracking-wide text-plum sm:text-base">
-                Consultant Aesthetic Physician
+                {CLINIC.doctor.designation}
               </p>
 
               <p className="mt-2 text-sm leading-7 text-plum/80">
-                Cosmetologist &amp; Trichologist
+                {CLINIC.doctor.additionalDesignations.replace(" and ", " & ")}
               </p>
 
               <p className="mt-7 max-w-xl text-[14px] leading-[2] text-plum/70 sm:text-[15px]">
-                Dr. Vrujal Mistry brings over eight years of experience
+                {CLINIC.doctor.name} brings {CLINIC.doctor.experienceYears}+ years of experience
                 in the medical field. Her qualifications and professional
                 background form an important part of Elysèa Aesthetic
                 Clinic&apos;s identity.
@@ -147,7 +148,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 </p>
 
                 <p className="mt-2 font-display text-xl text-plum sm:text-2xl">
-                  BHMS · PGDAM
+                  {CLINIC.doctor.qualifications}
                 </p>
               </div>
 
@@ -157,7 +158,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 </p>
 
                 <p className="mt-2 font-display text-xl text-plum sm:text-2xl">
-                  8+ Years
+                  {CLINIC.doctor.experienceYears}+ Years
                 </p>
 
                 <p className="mt-1 text-[10px] text-plum/80">
@@ -171,7 +172,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
                 </p>
 
                 <p className="mt-2 text-sm font-semibold tracking-wide text-plum">
-                  Registration No. G-25110
+                  Registration No. {CLINIC.doctor.registrationNumber}
                 </p>
               </div>
 

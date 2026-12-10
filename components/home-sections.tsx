@@ -1,3 +1,4 @@
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -131,7 +132,7 @@ export function HomeDoctor() {
                 <div className="relative mx-auto w-full max-w-lg overflow-hidden rounded-[32px] bg-sand">
                     <div className="relative aspect-[4/5]">
                         <Image
-                            src="/images/doctor/dr-vrujal-mistry.jpg"
+                            src={CLINIC_MEDIA.doctorPortrait}
                             alt={`${doctor.name} at ${CLINIC.name}`}
                             fill
                             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 512px, 45vw"
@@ -260,7 +261,7 @@ export function HomeClinic() {
                 <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
                     <figure className="relative min-h-[320px] overflow-hidden rounded-[28px] bg-sand sm:min-h-[420px] lg:min-h-[500px]">
                         <Image
-                            src="/images/clinic/elysea-reception-wide.jpg"
+                            src={CLINIC_MEDIA.receptionWide}
                             alt={`Reception area of ${CLINIC.name}`}
                             fill
                             sizes="(max-width: 1024px) 100vw, 60vw"
@@ -281,7 +282,7 @@ export function HomeClinic() {
 
                     <figure className="relative min-h-[300px] overflow-hidden rounded-[28px] bg-sand">
                         <Image
-                            src="/images/clinic/elysea-logo-wall.jpg"
+                            src={CLINIC_MEDIA.logoWall}
                             alt={`Brand emblem displayed inside ${CLINIC.name}`}
                             fill
                             sizes="(max-width: 1024px) 100vw, 40vw"
