@@ -1,14 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import {
     motion,
     useMotionValue,
-    useReducedMotion,
     useScroll,
     useSpring,
     useTransform,
 } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
+const FINE_POINTER_QUERY = "(pointer: fine)";
+
+function subscribeToFinePointer(callback: () => void) {
+    const media = window.matchMedia(FINE_POINTER_QUERY);
+
+    media.addEventListener("change", callback);
+
+    return () => {
+        media.removeEventListener("change", callback);
+    };
+}
+
+function getFinePointerSnapshot() {
+    return window.matchMedia(FINE_POINTER_QUERY).matches;
+}
+
+function getServerFinePointerSnapshot() {
+    return false;
+}
 
 export default function Atmosphere() {
     const reduced = useReducedMotion();
@@ -30,20 +50,21 @@ export default function Atmosphere() {
     const my = useMotionValue(-400);
     const gx = useSpring(mx, { stiffness: 90, damping: 22, mass: 0.7 });
     const gy = useSpring(my, { stiffness: 90, damping: 22, mass: 0.7 });
-    const [fine, setFine] = useState(false);
+    const fine = useSyncExternalStore(
+        subscribeToFinePointer,
+        getFinePointerSnapshot,
+        getServerFinePointerSnapshot
+    );
 
     useEffect(() => {
-        if (reduced) return;
-        const mq = window.matchMedia("(pointer: fine)");
-        setFine(mq.matches);
-        if (!mq.matches) return;
+        if (reduced || !fine) return;
         const move = (e: PointerEvent) => {
             mx.set(e.clientX - 260);
             my.set(e.clientY - 260);
         };
         window.addEventListener("pointermove", move, { passive: true });
         return () => window.removeEventListener("pointermove", move);
-    }, [reduced, mx, my]);
+    }, [reduced, fine, mx, my]);
 
     if (reduced) return null;
 

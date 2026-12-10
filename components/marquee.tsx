@@ -1,27 +1,63 @@
 import { Sparkle } from "@/components/primitives";
 import { SERVICE_CATEGORIES } from "@/lib/clinic";
 
-const ITEMS = SERVICE_CATEGORIES.map((category) => category.name);
+const ITEMS = SERVICE_CATEGORIES.map(
+    (category) => category.name
+);
 
 export default function Marquee() {
     return (
-        <div className="marquee relative overflow-hidden border-y border-sand bg-cream/70 py-5">
-            <div className="marquee-track flex w-max animate-marquee items-center gap-10">
-                {[0, 1].map((copy) => (
-                    <div key={copy} aria-hidden={copy === 1} className="flex items-center gap-10">
-                        {ITEMS.map((item) => (
-                            <span key={item} className="flex items-center gap-10">
-                                <span className="whitespace-nowrap font-display text-xl italic text-plum/75 sm:text-2xl">
-                                    {item}
+        <section
+            aria-label="Treatment collection"
+            className="marquee relative border-y border-sand bg-cream/70 py-5 text-center"
+        >
+            <input
+                id="treatment-marquee-motion"
+                type="checkbox"
+                className="marquee-toggle h-5 w-5 cursor-pointer align-middle accent-plum"
+                aria-controls="treatment-marquee-track"
+            />
+
+            <label
+                htmlFor="treatment-marquee-motion"
+                className="marquee-toggle-label inline-flex min-h-11 cursor-pointer items-center px-3 text-xs font-semibold text-plum"
+            >
+                Animate treatment list
+            </label>
+
+            <div className="marquee-viewport relative mt-2">
+                <div
+                    id="treatment-marquee-track"
+                    className="marquee-track"
+                >
+                    {[0, 1].map((copy) => (
+                        <div
+                            key={copy}
+                            aria-hidden={
+                                copy === 1 ? true : undefined
+                            }
+                            className={
+                                copy === 1
+                                    ? "marquee-copy marquee-copy-repeat"
+                                    : "marquee-copy"
+                            }
+                        >
+                            {ITEMS.map((item) => (
+                                <span
+                                    key={item}
+                                    className="inline-flex items-center gap-3"
+                                >
+                                    <span className="whitespace-nowrap font-display text-xl italic text-plum/80 sm:text-2xl">
+                                        {item}
+                                    </span>
+
+                                    <Sparkle className="h-3 w-3 shrink-0 text-gild" />
                                 </span>
-                                <Sparkle className="h-3.5 w-3.5 shrink-0 text-gild" />
-                            </span>
-                        ))}
-                    </div>
-                ))}
+                            ))}
+                        </div>
+                    ))}
+                </div>
             </div>
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-porcelain to-transparent" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-porcelain to-transparent" />
-        </div>
+        </section>
     );
 }

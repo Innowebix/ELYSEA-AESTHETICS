@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import tailwindcssAnimate from "tailwindcss-animate";
 
 const config: Config = {
 	darkMode: ["class"],
@@ -12,8 +13,11 @@ const config: Config = {
 				blush: "#F2D7CD",
 				petal: "#E4B3A4",
 				rose: "#C4526A",
+				"rose-text": "#923448",
 				copper: "#B4643C",
+				"copper-text": "#87452B",
 				gild: "#C9973F",
+				"gild-text": "#76531A",
 				plum: "#3A2430",
 				ink: "#211219",
 				sage: "#6F8560",
@@ -103,7 +107,7 @@ const config: Config = {
 			},
 		},
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [tailwindcssAnimate],
 };
 
 export default config;

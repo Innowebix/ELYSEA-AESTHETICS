@@ -1,0 +1,104 @@
+import { CLINIC_MEDIA } from "./clinic-media";
+import { CLINIC, HOURS } from "./clinic";
+import {
+    absoluteUrl,
+    SITE_URL,
+    SITE_NAME,
+    SITE_DESCRIPTION,
+} from "./seo";
+
+const context = "https://schema.org";
+
+export function getClinicSchema() {
+    if (!SITE_URL) return null;
+
+    return {
+        "@context": context,
+        "@graph": [
+            {
+                "@type": "MedicalClinic",
+                "@id": `${SITE_URL}/#clinic`,
+                name: SITE_NAME,
+                url: absoluteUrl("/"),
+                description: SITE_DESCRIPTION,
+                telephone: CLINIC.phone,
+                address: {
+                    "@type": "PostalAddress",
+                    streetAddress: CLINIC.streetAddress,
+                    addressLocality: CLINIC.city,
+                    addressRegion: CLINIC.region,
+                    postalCode: CLINIC.pinCode,
+                    addressCountry: CLINIC.country,
+                },
+                openingHoursSpecification: HOURS
+                    .filter((row) => !row.closed)
+                    .map((row) => ({
+                        "@type": "OpeningHoursSpecification",
+                        dayOfWeek: `https://schema.org/${row.label}`,
+                        opens: row.opens,
+                        closes: row.closes,
+                    })),
+                hasMap: CLINIC.mapsDirectionsUrl,
+                image: absoluteUrl(
+                    CLINIC_MEDIA.receptionWide
+                ),
+                logo: absoluteUrl(
+                    CLINIC_MEDIA.brandEmblem
+                ),
+            },
+            {
+                "@type": "WebSite",
+                "@id": `${SITE_URL}/#website`,
+                name: SITE_NAME,
+                url: absoluteUrl("/"),
+                inLanguage: "en-IN",
+                publisher: {
+                    "@id": `${SITE_URL}/#clinic`,
+                },
+            },
+        ],
+    };
+}
+
+export function getDoctorSchema() {
+    if (!SITE_URL) return null;
+
+    const doctor = CLINIC.doctor;
+
+    return {
+        "@context": context,
+        "@type": "Person",
+        "@id": `${SITE_URL}/about#doctor`,
+        name: doctor.name,
+        jobTitle: doctor.designation,
+        url: absoluteUrl("/about"),
+        image: absoluteUrl(
+            CLINIC_MEDIA.doctorPortrait
+        ),
+        worksFor: {
+            "@id": `${SITE_URL}/#clinic`,
+        },
+    };
+}
+
+interface Breadcrumb {
+    name: string;
+    pathname: string;
+}
+
+export function getBreadcrumbSchema(
+    breadcrumbs: readonly Breadcrumb[]
+) {
+    if (!SITE_URL) return null;
+
+    return {
+        "@context": context,
+        "@type": "BreadcrumbList",
+        itemListElement: breadcrumbs.map((item, index) => ({
+            "@type": "ListItem",
+            position: index + 1,
+            name: item.name,
+            item: absoluteUrl(item.pathname),
+        })),
+    };
+}

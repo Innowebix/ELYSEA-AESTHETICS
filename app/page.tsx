@@ -1,33 +1,36 @@
-import Navbar from "@/components/navbar";
+import JsonLd from "@/components/json-ld";
+import { getClinicSchema } from "@/lib/schema";
+import type { Metadata } from "next";
+import { createPageMetadata, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 import Hero from "@/components/hero";
 import Marquee from "@/components/marquee";
-import Story from "@/components/story";
-import ServiceNavigation from "@/components/service-navigation";
-import Treatments from "@/components/treatments";
-import Ritual from "@/components/ritual";
-import Results from "@/components/results";
-import Faq from "@/components/faq";
-import Visit from "@/components/visit";
-import Footer from "@/components/footer";
+import {
+    HomeCategories,
+    HomeDoctor,
+    HomeFeaturedTreatments,
+    HomeClinic,
+    HomeFaq,
+    HomeContact,
+} from "@/components/home-sections";
+
+export const metadata: Metadata = createPageMetadata({
+    title: `${SITE_NAME} | Skin, Hair & Laser Care in Bharuch`,
+    description: SITE_DESCRIPTION,
+    pathname: "/",
+});
 
 export default function Page() {
     return (
-        <div className="relative">
-            <Navbar />
-            <div id="page-content">
-                <main id="main-content" className="relative">
-                    <Hero />
-                    <Marquee />
-                    <Story />
-                    <ServiceNavigation />
-                    <Treatments />
-                    {/* <Ritual /> */}
-                    <Results />
-                    <Faq />
-                    <Visit />
-                </main>
-                <Footer />
-            </div>
-        </div>
+        <>
+            <JsonLd data={getClinicSchema()} />
+            <Hero />
+            <Marquee />
+            <HomeCategories />
+            <HomeDoctor />
+            <HomeFeaturedTreatments />
+            <HomeClinic />
+            <HomeFaq />
+            <HomeContact />
+        </>
     );
 }

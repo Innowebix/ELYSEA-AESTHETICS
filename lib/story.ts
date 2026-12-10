@@ -1,7 +1,9 @@
 export const STORY_LINKS = [
-	{ label: "Story", href: "#story" },
-	{ label: "Treatments", href: "#treatments" },
-	// { label: "The Method", href: "#philosophy" },
-	{ label: "Our Clinic", href: "#results" },
-	{ label: "Visit", href: "#visit" },
+    { label: "Home", href: "/" },
+    { label: "About Us", href: "/about" },
+    { label: "Treatments", href: "/treatments" },
+    { label: "Our Clinic", href: "/our-clinic" },
+    { label: "FAQs", href: "/faq" },
+    { label: "Insights", href: "/insights" },
+    { label: "Contact Us", href: "/contact" },
 ];

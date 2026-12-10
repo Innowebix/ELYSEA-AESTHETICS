@@ -1,28 +1,18 @@
 "use client";
 
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
+import Link from "next/link";
+
+
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 
 const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to know more about your services."
+  `Hello ${CLINIC.name}, I would like to know more about your services.`
 );
 
-export default function Story() {
-  const shouldReduceMotion = useReducedMotion();
-
-  const reveal = (delay: number) => ({
-    initial: shouldReduceMotion ? false : { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.2 },
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  });
-
+export default function Story({ eagerImage = false }: { eagerImage?: boolean }) {
   return (
     <section
       id="story"
@@ -45,8 +35,8 @@ export default function Story() {
         <div className="grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20">
 
           {/* LEFT: Doctor portrait */}
-          <motion.div
-            {...reveal(0)}
+          <div
+
             className="relative mx-auto w-full max-w-[510px]"
           >
             <div className="relative rounded-[2rem] border border-sand/80 bg-porcelain p-3 shadow-lift sm:rounded-[2.5rem] sm:p-4">
@@ -54,8 +44,9 @@ export default function Story() {
               <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-sand sm:rounded-[2rem]">
 
                 <Image
-                  src="/images/doctor/dr-vrujal-mistry.jpg"
-                  alt="Dr. Vrujal Mistry of Elysèa Aesthetic Clinic"
+                            loading={eagerImage ? "eager" : "lazy"}
+                  src={CLINIC_MEDIA.doctorPortrait}
+                  alt={`${CLINIC.doctor.name} of ${CLINIC.name}`}
                   fill
                   sizes="(max-width: 1024px) 90vw, 42vw"
                   className="object-cover object-top"
@@ -66,7 +57,7 @@ export default function Story() {
               {/* Image caption - outside the photograph */}
               <div className="flex items-center justify-between gap-3 px-2 pb-1 pt-5 sm:px-3 sm:pt-6">
                 <div>
-                  <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper">
+                  <p className="text-[9px] font-bold uppercase tracking-[0.25em] text-copper-text">
                     Elysèa Aesthetic Clinic
                   </p>
                   <p className="mt-1 font-display text-lg italic text-plum">
@@ -74,7 +65,7 @@ export default function Story() {
                   </p>
                 </div>
 
-                <span className="shrink-0 text-[10px] font-semibold tracking-widest text-plum/40">
+                <span className="shrink-0 text-[10px] font-semibold tracking-widest text-plum/80">
                   BHARUCH
                 </span>
               </div>
@@ -87,21 +78,21 @@ export default function Story() {
               className="pointer-events-none absolute -bottom-5 -right-5 -z-10 h-36 w-36 rounded-br-[3rem] border-b border-r border-copper/30"
             />
 
-          </motion.div>
+          </div>
 
           {/* RIGHT: Doctor introduction */}
           <div className="flex flex-col">
 
-            <motion.div {...reveal(0.1)}>
+            <div >
 
               <div className="mb-6 flex items-center gap-3">
                 <span className="h-px w-10 bg-copper" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper sm:text-[11px]">
+                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-copper-text sm:text-[11px]">
                   Meet your doctor
                 </span>
               </div>
 
-              <p className="font-display text-lg italic text-copper/80 sm:text-xl">
+              <p className="font-display text-lg italic text-copper-text sm:text-xl">
                 The person behind Elysèa
               </p>
 
@@ -109,29 +100,29 @@ export default function Story() {
                 id="doctor-heading"
                 className="mt-3 font-display text-[clamp(2.7rem,5vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.035em] text-plum"
               >
-                Dr. Vrujal
+                {CLINIC.doctor.nameParts.prefix}
 
-                <span className="mt-1 block italic text-copper">
-                  Mistry
+                <span className="mt-1 block italic text-copper-text">
+                  {CLINIC.doctor.nameParts.suffix}
                 </span>
               </h2>
 
               <div className="mt-7 h-px w-full max-w-[420px] bg-gradient-to-r from-copper/60 via-sand to-transparent" />
 
-            </motion.div>
+            </div>
 
-            <motion.div {...reveal(0.2)}>
+            <div >
 
               <p className="mt-7 text-sm font-semibold tracking-wide text-plum sm:text-base">
-                Consultant Aesthetic Physician
+                {CLINIC.doctor.designation}
               </p>
 
-              <p className="mt-2 text-sm leading-7 text-plum/65">
-                Cosmetologist &amp; Trichologist
+              <p className="mt-2 text-sm leading-7 text-plum/80">
+                {CLINIC.doctor.additionalDesignations.replace(" and ", " & ")}
               </p>
 
               <p className="mt-7 max-w-xl text-[14px] leading-[2] text-plum/70 sm:text-[15px]">
-                Dr. Vrujal Mistry brings over eight years of experience
+                {CLINIC.doctor.name} brings {CLINIC.doctor.experienceYears}+ years of experience
                 in the medical field. Her qualifications and professional
                 background form an important part of Elysèa Aesthetic
                 Clinic&apos;s identity.
@@ -143,88 +134,88 @@ export default function Story() {
                 laser and minor procedures.
               </p>
 
-            </motion.div>
+            </div>
 
             {/* Professional credentials */}
-            <motion.div
-              {...reveal(0.3)}
+            <div
+
               className="mt-9 grid grid-cols-2 gap-3 sm:gap-4"
             >
 
               <div className="rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Qualifications
                 </p>
 
                 <p className="mt-2 font-display text-xl text-plum sm:text-2xl">
-                  BHMS · PGDAM
+                  {CLINIC.doctor.qualifications}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Experience
                 </p>
 
                 <p className="mt-2 font-display text-xl text-plum sm:text-2xl">
-                  8+ Years
+                  {CLINIC.doctor.experienceYears}+ Years
                 </p>
 
-                <p className="mt-1 text-[10px] text-plum/55">
+                <p className="mt-1 text-[10px] text-plum/80">
                   Medical field
                 </p>
               </div>
 
               <div className="col-span-2 rounded-2xl border border-sand/80 bg-white/55 p-4 sm:p-5">
-                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper">
+                <p className="text-[9px] font-bold uppercase tracking-[0.2em] text-copper-text">
                   Professional Registration
                 </p>
 
                 <p className="mt-2 text-sm font-semibold tracking-wide text-plum">
-                  Registration No. G-25110
+                  Registration No. {CLINIC.doctor.registrationNumber}
                 </p>
               </div>
 
-            </motion.div>
+            </div>
 
             {/* CTA */}
-            <motion.div
-              {...reveal(0.4)}
+            <div
+
               className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center"
             >
               <a
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-1 hover:bg-copper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-4"
+                className="group inline-flex min-h-[52px] items-center justify-center gap-3 rounded-full bg-plum px-7 py-4 text-sm font-semibold text-cream transition-all duration-300 hover:-translate-y-1 hover:bg-copper-text"
               >
                 Enquire on WhatsApp
 
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
 
-              <a
-                href="#treatments"
-                className="inline-flex min-h-[52px] items-center justify-center text-sm font-semibold text-plum/65 transition-colors hover:text-copper"
+              <Link
+                href="/treatments"
+                className="inline-flex min-h-[52px] items-center justify-center text-sm font-semibold text-plum/80 transition-colors hover:text-copper-text"
               >
                 Explore our services
-              </a>
+              </Link>
 
-            </motion.div>
+            </div>
 
           </div>
 
         </div>
 
         {/* Professional designation */}
-        <motion.div
-          {...reveal(0.2)}
+        <div
+
           className="mt-24 border-t border-sand pt-7 sm:mt-28 sm:pt-9"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-copper">
+              <p className="text-[9px] font-bold uppercase tracking-[0.3em] text-copper-text">
                 Elysèa Aesthetic Clinic
               </p>
 
@@ -233,13 +224,13 @@ export default function Story() {
               </p>
             </div>
 
-            <p className="max-w-md text-xs leading-6 text-plum/55 sm:text-right">
+            <p className="max-w-md text-xs leading-6 text-plum/80 sm:text-right">
               An aesthetic clinic offering a range of skin, hair,
               laser and cosmetic services in Zadeshwar, Bharuch.
             </p>
 
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>

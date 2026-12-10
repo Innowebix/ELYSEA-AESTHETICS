@@ -10,7 +10,7 @@ const badgeVariants = cva(
                 default: "bg-plum text-cream",
                 soft: "bg-blush text-plum",
                 gild: "bg-gild/20 text-[#7d5a1c]",
-                rose: "bg-rose/10 text-rose",
+                rose: "bg-rose/10 text-rose-text",
                 sage: "bg-sage/15 text-[#44573a]",
                 outline: "border border-sand text-plum/70",
             },

@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { STORY_LINKS } from "@/lib/story";
 import {
   ArrowUp,
   ArrowUpRight,
@@ -18,27 +20,21 @@ import {
   DialogContent,
   DialogDescription,
   DialogTitle,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 
 import { Logo } from "@/components/primitives";
 import { useSmoothScroll } from "@/components/smooth-scroll";
-import { CLINIC, SERVICE_CATEGORIES, createWhatsAppUrl } from "@/lib/clinic";
+import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
+import { MEDICAL_DISCLAIMER } from "@/lib/clinic-content";
+import { TREATMENT_CATEGORIES } from "@/lib/treatments";
 
-const WHATSAPP_URL = createWhatsAppUrl(
-  "Hello Elysèa Aesthetic Clinic, I would like to enquire about your services."
-);
+const WHATSAPP_URL = createWhatsAppUrl();
 
-const NAVIGATION = [
-  { label: "Meet the Doctor", href: "#story" },
-  { label: "Treatments & Services", href: "#treatments" },
-  { label: "The Method", href: "#philosophy" },
-  { label: "Our Clinic", href: "#results" },
-  { label: "FAQs", href: "#faq" },
-  { label: "Visit Us", href: "#visit" },
-];
+const NAVIGATION = STORY_LINKS;
 
 export default function Footer() {
-  const { scrollTo } = useSmoothScroll();
+  const { scrollTo, stop, start } = useSmoothScroll();
   const [disclaimer, setDisclaimer] = useState(false);
 
   const socialLinks = [
@@ -47,11 +43,18 @@ export default function Footer() {
     { icon: Youtube, href: CLINIC.youtube, label: "YouTube" },
   ].filter((item) => Boolean(item.href));
 
-  const navigateTo = (href: string) => {
-    scrollTo(href);
-  };
+  useEffect(() => {
+    if (!disclaimer) return;
+
+    stop();
+
+    return () => {
+      start();
+    };
+  }, [disclaimer, stop, start]);
 
   return (
+    <Dialog open={disclaimer} onOpenChange={setDisclaimer}>
     <footer className="relative overflow-hidden bg-ink pb-8 pt-16 text-cream/75">
 
       {/* Existing atmospheric background */}
@@ -80,7 +83,7 @@ export default function Footer() {
               <span className="ml-2 italic text-petal">Elysèa.</span>
             </p>
 
-            <p className="mt-2 text-xs leading-6 text-cream/50 sm:text-sm">
+            <p className="mt-2 text-xs leading-6 text-cream/75 sm:text-sm">
               Skin · Hair · Laser · Aesthetic Care
             </p>
           </div>
@@ -89,7 +92,7 @@ export default function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-[#B4643C] to-[#C4526A] px-6 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gild focus-visible:ring-offset-4 focus-visible:ring-offset-ink"
+            className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-copper-text to-rose-text px-6 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
           >
             <MessageCircle className="h-4 w-4" />
 
@@ -106,12 +109,9 @@ export default function Footer() {
           {/* Brand column */}
           <div>
 
-            <Logo
-              tone="light"
-              onClick={() => navigateTo("#home")}
-            />
+            <Logo tone="light" />
 
-            <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/55">
+            <p className="mt-5 max-w-xs text-sm leading-[1.9] text-cream/75">
               Elysèa Aesthetic Clinic offers a range of skin,
               hair, cosmetic, facial and laser services in
               Bharuch, Gujarat.
@@ -128,7 +128,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Visit Elysèa on ${item.label}`}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-cream/15 text-cream/65 transition-all duration-300 hover:-translate-y-1 hover:border-gild hover:text-gild"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-cream/15 text-cream/65 transition-all duration-300 hover:-translate-y-1 hover:border-gild hover:text-gild"
                   >
                     <item.icon className="h-4 w-4" />
                   </a>
@@ -158,16 +158,12 @@ export default function Footer() {
 
               {NAVIGATION.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <Link
                     href={item.href}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateTo(item.href);
-                    }}
-                    className="inline-flex text-sm text-cream/60 transition-all duration-300 hover:translate-x-1 hover:text-gild"
+                    className="inline-flex text-sm text-cream/75 transition-all duration-300 hover:translate-x-1 hover:text-gild"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
 
@@ -184,22 +180,17 @@ export default function Footer() {
 
             <ul className="mt-5 space-y-3.5">
 
-              {SERVICE_CATEGORIES.map((category) => (
+              {TREATMENT_CATEGORIES.map((category) => (
                 <li key={category.number}>
-                  <a
-                    href="#treatments"
-                    onClick={(event) => {
-                      event.preventDefault();
-                      navigateTo("#treatments");
-                    }}
-                    className="group inline-flex items-center gap-2 text-sm text-cream/60 transition-colors duration-300 hover:text-gild"
+                  <Link href={category.href}
+                    className="group inline-flex items-center gap-2 text-sm text-cream/75 transition-colors duration-300 hover:text-gild"
                   >
-                    <span className="text-[9px] tracking-wider text-gild/65">
+                    <span className="text-[9px] tracking-wider text-gild">
                       {category.number}
                     </span>
 
                     <span>{category.name}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
 
@@ -221,7 +212,7 @@ export default function Footer() {
 
                 <MapPin className="mt-1 h-4 w-4 shrink-0 text-gild" />
 
-                <p className="text-sm leading-[1.85] text-cream/60">
+                <p className="text-sm leading-[1.85] text-cream/75">
                   {CLINIC.fullAddress}
                 </p>
 
@@ -230,7 +221,7 @@ export default function Footer() {
               {/* Phone */}
               <a
                 href={CLINIC.phoneHref}
-                className="flex items-center gap-3 text-sm text-cream/60 transition-colors hover:text-gild"
+                className="flex items-center gap-3 text-sm text-cream/75 transition-colors hover:text-gild"
               >
                 <Phone className="h-4 w-4 shrink-0 text-gild" />
 
@@ -240,7 +231,7 @@ export default function Footer() {
               {/* Email */}
               <a
                 href={CLINIC.emailHref}
-                className="flex items-start gap-3 break-all text-sm text-cream/60 transition-colors hover:text-gild"
+                className="flex items-start gap-3 break-all text-sm text-cream/75 transition-colors hover:text-gild"
               >
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gild" />
 
@@ -256,7 +247,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-xs text-cream/40 sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-cream/10 pt-7 text-xs text-cream/75 sm:flex-row">
 
           <p>
             © Elysèa Aesthetic Clinic.
@@ -265,17 +256,39 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center gap-5">
 
-            <button
-              type="button"
-              onClick={() => setDisclaimer(true)}
-              className="transition-colors hover:text-gild"
-            >
-              Medical disclaimer
-            </button>
+            <DialogTrigger asChild>
+              <button
+                type="button"
+                className="js-only-disclaimer inline-flex min-h-11 items-center transition-colors hover:text-gild"
+              >
+                Medical disclaimer
+              </button>
+            </DialogTrigger>
+
+            <noscript>
+              <details className="max-w-md">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-gild">
+                  Medical disclaimer
+                </summary>
+
+                <p className="mt-3 text-sm leading-relaxed text-cream/85">
+                  {MEDICAL_DISCLAIMER.description}
+                </p>
+
+                {MEDICAL_DISCLAIMER.paragraphs.map((paragraph) => (
+                  <p
+                    key={paragraph}
+                    className="mt-3 text-sm leading-relaxed text-cream/85"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </details>
+            </noscript>
 
             <button
               type="button"
-              onClick={() => navigateTo("#home")}
+              onClick={() => scrollTo("#main-content")}
               className="group flex items-center gap-2 transition-colors hover:text-gild"
             >
               Back to top
@@ -292,7 +305,7 @@ export default function Footer() {
       </div>
 
       {/* Medical disclaimer dialog */}
-      <Dialog open={disclaimer} onOpenChange={setDisclaimer}>
+
 
         <DialogContent className="max-w-md">
 
@@ -301,27 +314,23 @@ export default function Footer() {
           </DialogTitle>
 
           <DialogDescription>
-            Information on this website describes the services
-            available at Elysèa Aesthetic Clinic and is intended
-            for general informational purposes.
+            {MEDICAL_DISCLAIMER.description}
           </DialogDescription>
 
-          <p className="text-sm leading-relaxed text-plum/60">
-            Website content is not a substitute for personalised
-            medical advice, diagnosis or treatment. Individual
-            requirements may differ. Please contact the clinic
-            directly for information about a particular service.
-          </p>
+          {MEDICAL_DISCLAIMER.paragraphs.map((paragraph) => (
+            <p
+              key={paragraph}
+              className="text-sm leading-relaxed text-plum/80"
+            >
+              {paragraph}
+            </p>
+          ))}
 
-          <p className="text-sm leading-relaxed text-plum/60">
-            Treatment suitability and relevant details should
-            be discussed with the clinic before proceeding.
-          </p>
+
 
         </DialogContent>
 
-      </Dialog>
-
     </footer>
+    </Dialog>
   );
 }

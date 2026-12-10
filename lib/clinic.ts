@@ -2,54 +2,99 @@ import { Droplets, Flower2, Leaf, ScanFace, Sparkles, Zap, type LucideIcon } fro
 
 /**
  * Authoritative Elysèa clinic information.
- * Only confirmed clinic information belongs in this file.
+ * Existing clinic information; verification is required before release.
+ */
+const CITY = "Bharuch";
+const REGION = "Gujarat";
+const COUNTRY = "India";
+const PIN_CODE = "392011";
+
+const ADDRESS_LINE_1 =
+    "FF-52, Sharnam Sky, beside Jhulelal Hospital, Zadeshwar Chowkdi";
+
+const ADDRESS_LOCALITY = "Ganesh Shrishti, Zadeshwar";
+
+const ADDRESS_LINE_2 =
+    `${ADDRESS_LOCALITY}, ${CITY}, ${REGION} ${PIN_CODE}`;
+
+const PHONE = "+91 81411 15873";
+const PHONE_E164 = PHONE.replace(/\s/g, "");
+
+const EMAIL = "elysea.aesthetics@gmail.com";
+
+const COORDINATES = {
+    latitude: 21.726097808591486,
+    longitude: 73.03165271348787,
+} as const;
+
+const DOCTOR_NAME = {
+    prefix: "Dr. Vrujal",
+    suffix: "Mistry",
+} as const;
+
+const DOCTOR_EXPERIENCE_YEARS = 8;
+
+/**
+ * Public clinic configuration.
+ *
+ * Existing values must be confirmed by the clinic
+ * before public release.
  */
 export const CLINIC = {
 	name: "Elysèa Aesthetic Clinic",
 	brandName: "ELYSÈA",
 
-	city: "Bharuch",
-	region: "Gujarat",
-	country: "India",
+	city: CITY,
+	region: REGION,
+	country: COUNTRY,
 
-	address1: "FF-52, Sharnam Sky, beside Jhulelal Hospital, Zadeshwar Chowkdi",
+	address1: ADDRESS_LINE_1,
+        streetAddress: `${ADDRESS_LINE_1}, ${ADDRESS_LOCALITY}`,
+        cityRegion: `${CITY}, ${REGION}`,
 
-	address2: "Ganesh Shrishti, Zadeshwar, Bharuch, Gujarat 392011",
+	address2: ADDRESS_LINE_2,
 
 	fullAddress:
-		"FF-52, Sharnam Sky, beside Jhulelal Hospital, Zadeshwar Chowkdi, Ganesh Shrishti, Zadeshwar, Bharuch, Gujarat 392011, India",
+		`${ADDRESS_LINE_1}, ${ADDRESS_LINE_2}, ${COUNTRY}`,
 
-	pinCode: "392011",
+	pinCode: PIN_CODE,
 
-	phone: "+91 81411 15873",
-	phoneHref: "tel:+918141115873",
-	whatsappNumber: "918141115873",
+	phone: PHONE,
+	phoneHref: `tel:${PHONE_E164}`,
+	whatsappNumber: PHONE_E164.replace(/^\+/, ""),
 
-	email: "elysea.aesthetics@gmail.com",
-	emailHref: "mailto:elysea.aesthetics@gmail.com",
+	email: EMAIL,
+	emailHref: `mailto:${EMAIL}`,
 
 	rating: 4.7,
 	googleReviewCount: 19,
 
+        // Existing stored rating has not been independently reverified.
+        reviewSource: "Google",
+        reviewVerifiedOn: null as string | null,
+
 	timezone: "Asia/Kolkata",
 	timezoneLabel: "IST",
 
-	mapsUrl: "https://maps.app.goo.gl/b64q4EErcJeBsH5z5",
+	coordinates: COORDINATES,
+
+        mapsUrl: "https://maps.app.goo.gl/b64q4EErcJeBsH5z5",
 
 	mapsEmbedUrl:
 		"https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12397.67144335569!2d73.03165271348787!3d21.726097808591486!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be021a386abab55%3A0x8095ac2d18619a44!2sElysea%20Aesthetic%20Clinic!5e1!3m2!1sen!2sin!4v1795422876863!5m2!1sen!2sin",
 
 	mapsDirectionsUrl:
-		"https://www.google.com/maps/dir/?api=1&destination=21.726097808591486%2C73.03165271348787",
+		`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${COORDINATES.latitude},${COORDINATES.longitude}`)}`,
 
 	doctor: {
-		name: "Dr. Vrujal Mistry",
+		name: `${DOCTOR_NAME.prefix} ${DOCTOR_NAME.suffix}`,
+                nameParts: DOCTOR_NAME,
 		qualifications: "BHMS · PGDAM",
 		registrationNumber: "G-25110",
 		designation: "Consultant Aesthetic Physician",
 		additionalDesignations: "Cosmetologist and Trichologist",
-		experience: "8+ years of experience in the medical field",
-		experienceYears: 8,
+		experience: `${DOCTOR_EXPERIENCE_YEARS}+ years of experience in the medical field`,
+		experienceYears: DOCTOR_EXPERIENCE_YEARS,
 	},
 
 	// Configure only after receiving the clinic's actual profile URLs.
@@ -62,21 +107,115 @@ export const CLINIC = {
  * Opening hours supplied by the clinic.
  * JavaScript day: Sunday = 0, Monday = 1 ... Saturday = 6.
  */
-export const HOURS = [
-	{ label: "Monday", jsDay: 1, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Tuesday", jsDay: 2, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Wednesday", jsDay: 3, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Thursday", jsDay: 4, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Friday", jsDay: 5, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Saturday", jsDay: 6, time: "10:00 AM – 7:00 PM", closed: false },
-	{ label: "Sunday", jsDay: 0, time: "10:00 AM – 2:00 PM", closed: false },
-] as const;
+type ClinicScheduleEntry = {
+    label: string;
+    jsDay: number;
+    opens: string | null;
+    closes: string | null;
+};
+
+const STANDARD_HOURS = {
+    opens: "10:00",
+    closes: "19:00",
+} as const;
+
+const WEEKLY_SCHEDULE: readonly ClinicScheduleEntry[] = [
+    { label: "Monday", jsDay: 1, ...STANDARD_HOURS },
+    { label: "Tuesday", jsDay: 2, ...STANDARD_HOURS },
+    { label: "Wednesday", jsDay: 3, ...STANDARD_HOURS },
+    { label: "Thursday", jsDay: 4, ...STANDARD_HOURS },
+    { label: "Friday", jsDay: 5, ...STANDARD_HOURS },
+    { label: "Saturday", jsDay: 6, ...STANDARD_HOURS },
+    { label: "Sunday", jsDay: 0, opens: "10:00", closes: "14:00" },
+];
+
+function formatClinicTime(value: string): string {
+    if (!/^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(value)) {
+        throw new Error("Invalid clinic time: " + value);
+    }
+
+    const [hours, minutes] = value.split(":").map(Number);
+
+    const period = hours >= 12 ? "PM" : "AM";
+    const displayHours = hours % 12 || 12;
+
+    return displayHours + ":" +
+        String(minutes).padStart(2, "0") +
+        " " + period;
+}
+
+export const HOURS = WEEKLY_SCHEDULE.map((entry) => {
+    const { opens, closes } = entry;
+
+    if (opens === null && closes === null) {
+        return {
+            ...entry,
+            closed: true,
+            time: "Closed",
+        };
+    }
+
+    if (opens === null || closes === null || opens >= closes) {
+        throw new Error(
+            "Invalid clinic schedule for " + entry.label
+        );
+    }
+
+    return {
+        ...entry,
+        closed: false,
+        time:
+            formatClinicTime(opens) +
+            " – " +
+            formatClinicTime(closes),
+    };
+});
+
+export const HOURS_SUMMARY = HOURS
+    .map((row) => row.label + ": " + row.time)
+    .join("; ");
+
+export const HOURS_GROUPS = HOURS.reduce<
+    Array<{ days: string[]; time: string }>
+>((groups, row) => {
+    const previous = groups[groups.length - 1];
+
+    if (previous?.time === row.time) {
+        previous.days.push(row.label);
+    } else {
+        groups.push({
+            days: [row.label],
+            time: row.time,
+        });
+    }
+
+    return groups;
+}, []).map(({ days, time }) => ({
+    label:
+        days.length === 1
+            ? days[0]
+            : days[0] + " – " + days[days.length - 1],
+    time,
+}));
+
+const clinicWeekdayFormatter = new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    timeZone: CLINIC.timezone,
+});
+
+export function getClinicWeekday(
+    date: Date = new Date()
+): string {
+    return clinicWeekdayFormatter.format(date);
+}
 
 /**
  * Generate WhatsApp enquiry links consistently throughout the website.
  * This creates an enquiry, not an appointment confirmation.
  */
-export function createWhatsAppUrl(message: string): string {
+export function createWhatsAppUrl(
+    message = `Hello ${CLINIC.name}, I would like to enquire about your services.`
+): string {
 	return `https://wa.me/${CLINIC.whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
