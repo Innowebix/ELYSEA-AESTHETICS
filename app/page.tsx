@@ -3,6 +3,7 @@ import { getClinicSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 import { createPageMetadata, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 import Hero from "@/components/hero";
+import HeroStory from "@/components/hero-story";
 import Marquee from "@/components/marquee";
 import {
     HomeCategories,
@@ -23,10 +24,13 @@ export default function Page() {
     return (
         <>
             <JsonLd data={getClinicSchema()} />
-            <Hero />
+            <HeroStory
+                hero={<Hero />}
+                doctor={<HomeDoctor />}
+            />
             <Marquee />
             <HomeCategories />
-            <HomeDoctor />
+
             <HomeFeaturedTreatments />
             <HomeClinic />
             <HomeFaq />
