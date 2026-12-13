@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function NotFound() {
     return (
-        <section className="flex min-h-[75vh] items-center justify-center bg-porcelain px-5 pb-20 pt-36 text-center sm:px-8">
+        <section className="flex min-h-[70vh] items-center justify-center bg-porcelain px-5 pb-16 pt-28 text-center sm:px-8">
             <div className="mx-auto max-w-3xl">
                 <p
                     aria-hidden="true"

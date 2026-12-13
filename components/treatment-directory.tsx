@@ -35,7 +35,7 @@ export default function TreatmentDirectory() {
     return (
         <section
             aria-label="Treatment directory"
-            className="relative mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-12"
+            className="relative mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12"
         >
             <div className="rounded-[28px] border border-plum/10 bg-cream p-5 sm:p-8">
                 <label
@@ -126,7 +126,7 @@ export default function TreatmentDirectory() {
                     ))}
                 </ul>
             ) : (
-                <div className="rounded-[28px] border border-dashed border-plum/20 bg-cream px-6 py-16 text-center">
+                <div className="rounded-[28px] border border-dashed border-plum/20 bg-cream px-6 py-12 text-center">
                     <SearchX
                         aria-hidden="true"
                         className="mx-auto mb-5 h-10 w-10 text-copper"

@@ -115,7 +115,7 @@ export default function Visit() {
     return (
         <section
             id="visit"
-            className="scroll-mt-24 bg-gradient-to-b from-porcelain to-blush/40 py-24 sm:py-32"
+            className="scroll-mt-24 bg-gradient-to-b from-porcelain to-blush/40 py-16 sm:py-20 lg:py-24"
         >
             <div className="mx-auto max-w-7xl px-6">
 
@@ -129,7 +129,7 @@ export default function Visit() {
                     description="Find Elysèa Aesthetic Clinic at the exact location below. Open directions for your route and enjoy a smoother arrival."
                 />
 
-                <div className="mt-12 grid gap-8 lg:grid-cols-2">
+                <div className="mt-8 grid gap-6 lg:grid-cols-2">
 
                     {/* LEFT: LOCATION AND MAP */}
                     <Reveal className="flex">

@@ -23,14 +23,14 @@ export default function Faq() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden bg-cream py-24 sm:py-28 lg:py-36"
+      className="relative isolate overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 top-0 h-[480px] w-[480px] rounded-full bg-blush/25 blur-[120px]"
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-20">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.78fr_1.22fr] lg:gap-14">
 
         {/* Left: Introduction and contact */}
         <div

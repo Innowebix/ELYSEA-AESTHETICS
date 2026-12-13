@@ -13,7 +13,7 @@ export default function Results() {
     <section
       id="results"
       aria-labelledby="clinic-gallery-heading"
-      className="relative isolate overflow-hidden bg-porcelain py-24 sm:py-28 lg:py-36"
+      className="relative isolate overflow-hidden bg-porcelain py-16 sm:py-20 lg:py-24"
     >
       {/* Background atmosphere */}
       <div
@@ -26,7 +26,7 @@ export default function Results() {
         {/* Heading */}
         <div
 
-          className="mb-12 flex flex-col justify-between gap-5 lg:mb-16 lg:flex-row lg:items-end"
+          className="mb-8 flex flex-col justify-between gap-5 lg:mb-12 lg:flex-row lg:items-end"
         >
           <div className="max-w-2xl">
 
@@ -185,7 +185,7 @@ export default function Results() {
         {/* Closing statement */}
         <div
 
-          className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-sand pt-7 sm:flex-row sm:pt-9"
+          className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-sand pt-7 sm:flex-row sm:pt-9"
         >
           <p className="font-display text-xl italic text-plum/80 sm:text-2xl">
             Elysèa Aesthetic Clinic

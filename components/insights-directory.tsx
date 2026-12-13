@@ -45,7 +45,7 @@ export default function InsightsDirectory({ articles }: Props) {
     return (
         <section
             aria-label="Insights directory"
-            className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12"
+            className="mx-auto max-w-7xl px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12"
         >
             <div className="rounded-[28px] border border-plum/10 bg-cream p-6 sm:p-8">
                 <label
@@ -151,7 +151,7 @@ export default function InsightsDirectory({ articles }: Props) {
                     ))}
                 </ul>
             ) : (
-                <div className="rounded-[28px] border border-dashed border-plum/20 bg-cream px-6 py-16 text-center">
+                <div className="rounded-[28px] border border-dashed border-plum/20 bg-cream px-6 py-12 text-center">
                     <SearchX
                         aria-hidden="true"
                         className="mx-auto mb-5 h-10 w-10 text-copper"

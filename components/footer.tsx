@@ -104,7 +104,7 @@ export default function Footer() {
         </div>
 
         {/* Main footer columns */}
-        <div className="mt-12 grid gap-11 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.25fr] lg:gap-10">
+        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.25fr] lg:gap-10">
 
           {/* Brand column */}
           <div>

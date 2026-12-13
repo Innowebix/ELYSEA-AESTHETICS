@@ -1,3 +1,4 @@
+import TreatmentCinema from "@/components/treatment-cinema";
 import JsonLd from "@/components/json-ld";
 import { getClinicSchema } from "@/lib/schema";
 import type { Metadata } from "next";
@@ -6,9 +7,7 @@ import Hero from "@/components/hero";
 import HeroStory from "@/components/hero-story";
 import Marquee from "@/components/marquee";
 import {
-    HomeCategories,
     HomeDoctor,
-    HomeFeaturedTreatments,
     HomeClinic,
     HomeFaq,
     HomeContact,
@@ -29,9 +28,8 @@ export default function Page() {
                 doctor={<HomeDoctor />}
             />
             <Marquee />
-            <HomeCategories />
+            <TreatmentCinema />
 
-            <HomeFeaturedTreatments />
             <HomeClinic />
             <HomeFaq />
             <HomeContact />

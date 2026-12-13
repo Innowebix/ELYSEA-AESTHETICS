@@ -15,10 +15,10 @@ export const metadata: Metadata = createPageMetadata({
 export default function TreatmentsPage() {
     return (
         <div className="relative bg-porcelain">
-            <header className="mx-auto max-w-7xl px-5 pb-12 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pb-16 lg:pt-48">
+            <header className="mx-auto max-w-7xl px-5 pb-10 pt-28 text-center sm:px-8 sm:pt-32 lg:px-12 lg:pb-12 lg:pt-36">
                 <nav
                     aria-label="Breadcrumb"
-                    className="mb-10 flex items-center justify-center gap-3 text-xs font-medium text-plum/70"
+                    className="mb-7 flex items-center justify-center gap-3 text-xs font-medium text-plum/70"
                 >
                     <Link
                         href="/"
@@ -76,7 +76,7 @@ export default function TreatmentsPage() {
 
             <TreatmentDirectory />
 
-            <section className="border-t border-plum/10 bg-cream px-6 py-20 text-center">
+            <section className="border-t border-plum/10 bg-cream px-6 py-14 text-center sm:py-16">
                 <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-plum/70">
                     We are here to help
                 </p>

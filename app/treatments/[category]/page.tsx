@@ -66,10 +66,10 @@ export default async function CategoryPage({
                     { name: category.name, pathname: category.href },
                 ])}
             />
-            <header className="mx-auto max-w-7xl px-5 pb-14 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pb-20 lg:pt-48">
+            <header className="mx-auto max-w-7xl px-5 pb-10 pt-28 text-center sm:px-8 sm:pt-32 lg:px-12 lg:pb-14 lg:pt-36">
                 <nav
                     aria-label="Breadcrumb"
-                    className="mb-10 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-plum/75"
+                    className="mb-7 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-plum/75"
                 >
                     <Link href="/" className="hover:underline">
                         Home
@@ -122,7 +122,7 @@ export default async function CategoryPage({
                 </a>
             </header>
 
-            <div className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-12">
+            <div className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
                 <TreatmentCategoryNavigation
                     activeCategory={category.slug}
                 />
@@ -156,7 +156,7 @@ export default async function CategoryPage({
                 </section>
             </div>
 
-            <section className="border-t border-plum/10 bg-cream px-6 py-20 text-center">
+            <section className="border-t border-plum/10 bg-cream px-6 py-14 text-center sm:py-16">
                 <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-plum/70">
                     Personalised attention
                 </p>

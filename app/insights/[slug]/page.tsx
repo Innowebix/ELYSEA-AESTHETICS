@@ -62,10 +62,10 @@ export default async function InsightPage({
                 ])}
             />
             <article>
-                <header className="mx-auto max-w-5xl px-5 pb-14 pt-32 sm:px-8 sm:pt-40 lg:pt-48">
+                <header className="mx-auto max-w-5xl px-5 pb-10 pt-28 sm:px-8 sm:pt-32 lg:pt-36">
                     <nav
                         aria-label="Breadcrumb"
-                        className="mb-10 flex flex-wrap items-center gap-3 text-xs font-medium text-plum/75"
+                        className="mb-7 flex flex-wrap items-center gap-3 text-xs font-medium text-plum/75"
                     >
                         <Link href="/">Home</Link>
                         <span aria-hidden="true">/</span>
@@ -101,12 +101,12 @@ export default async function InsightPage({
                     )}
                 </header>
 
-                <div className="mx-auto max-w-5xl px-5 pb-20 sm:px-8">
+                <div className="mx-auto max-w-5xl px-5 pb-14 sm:px-8">
                     <div className="rounded-[28px] border border-plum/10 bg-cream p-7 sm:p-12 lg:p-16">
                         {article.sections.map((section, index) => (
                             <section
                                 key={index}
-                                className="mb-12 last:mb-0"
+                                className="mb-8 last:mb-0"
                             >
                                 <h2 className="font-display text-3xl leading-tight text-plum sm:text-4xl">
                                     {section.heading}
@@ -126,7 +126,7 @@ export default async function InsightPage({
                         ))}
 
                         {article.links && article.links.length > 0 && (
-                            <section className="mt-12 border-t border-plum/10 pt-8">
+                            <section className="mt-8 border-t border-plum/10 pt-8">
                                 <h2 className="font-display text-2xl text-plum">
                                     Helpful links
                                 </h2>
@@ -151,7 +151,7 @@ export default async function InsightPage({
                         )}
 
                         {article.kind === "medical" && (
-                            <aside className="mt-12 rounded-2xl border border-plum/10 bg-porcelain p-6 text-sm leading-relaxed text-plum/75">
+                            <aside className="mt-8 rounded-2xl border border-plum/10 bg-porcelain p-6 text-sm leading-relaxed text-plum/75">
                                 This information is educational and is
                                 not a substitute for individual medical
                                 advice, diagnosis or treatment.
@@ -162,7 +162,7 @@ export default async function InsightPage({
             </article>
 
             {related.length > 0 && (
-                <section className="bg-cream px-5 py-20 sm:px-8 lg:px-12">
+                <section className="bg-cream px-5 py-14 sm:px-8 lg:px-12">
                     <div className="mx-auto max-w-7xl">
                         <h2 className="font-display text-4xl text-plum">
                             Continue reading

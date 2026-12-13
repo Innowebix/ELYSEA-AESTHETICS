@@ -17,13 +17,13 @@ export function PageIntro({
     description,
 }: PageIntroProps) {
     return (
-        <header className="relative overflow-hidden bg-porcelain px-5 pb-16 pt-32 sm:px-8 sm:pb-20 sm:pt-40 lg:px-12 lg:pt-48">
+        <header className="relative overflow-hidden bg-porcelain px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-32 lg:px-12 lg:pt-36">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(228,179,164,0.25),transparent_60%)]" />
 
             <div className="relative mx-auto max-w-7xl">
                 <nav
                     aria-label="Breadcrumb"
-                    className="mb-10"
+                    className="mb-7"
                 >
                     <ol className="flex flex-wrap items-center gap-3 text-xs font-medium text-plum/75">
                         <li>
@@ -86,8 +86,8 @@ export function PageLinks({
     secondary,
 }: PageLinksProps) {
     return (
-        <section className="bg-porcelain px-5 py-16 sm:px-8 sm:py-24 lg:px-12">
-            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-plum px-7 py-14 text-cream sm:px-14 sm:py-20">
+        <section className="bg-porcelain px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-plum px-7 py-12 text-cream sm:px-14 sm:py-16">
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full border border-cream/10"

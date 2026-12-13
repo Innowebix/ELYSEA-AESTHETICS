@@ -17,7 +17,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
     <section
       id="story"
       aria-labelledby="doctor-heading"
-      className="relative isolate overflow-hidden bg-cream py-24 sm:py-28 lg:py-36"
+      className="relative isolate overflow-hidden bg-cream py-16 sm:py-20 lg:py-24"
     >
       {/* Subtle background details */}
       <div
@@ -32,7 +32,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
 
-        <div className="grid items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-20">
+        <div className="grid items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
 
           {/* LEFT: Doctor portrait */}
           <div
@@ -210,7 +210,7 @@ export default function Story({ eagerImage = false }: { eagerImage?: boolean }) 
         {/* Professional designation */}
         <div
 
-          className="mt-24 border-t border-sand pt-7 sm:mt-28 sm:pt-9"
+          className="mt-14 border-t border-sand pt-6 sm:mt-16 sm:pt-8"
         >
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
 

@@ -1,3 +1,4 @@
+import DoctorEditorial from "@/components/doctor-editorial";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import Image from "next/image";
 import Link from "next/link";
@@ -61,9 +62,9 @@ function SectionHeading({
 
 export function HomeCategories() {
     return (
-        <section className="bg-porcelain py-20 sm:py-28 lg:py-32">
+        <section className="bg-porcelain py-14 sm:py-20 lg:py-24">
             <div className={container}>
-                <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-6">
                     <SectionHeading
                         eyebrow="Our treatment collection"
                         title="Many possibilities."
@@ -124,70 +125,7 @@ export function HomeCategories() {
 }
 
 export function HomeDoctor() {
-    const doctor = CLINIC.doctor;
-
-    return (
-        <section className="bg-cream py-20 sm:py-28 lg:py-32">
-            <div className={`${container} grid items-center gap-12 lg:grid-cols-2 lg:gap-20`}>
-                <div className="relative mx-auto w-full max-w-lg overflow-hidden rounded-[32px] bg-sand">
-                    <div className="relative aspect-[4/5]">
-                        <Image
-                            src={CLINIC_MEDIA.doctorPortrait}
-                            alt={`${doctor.name} at ${CLINIC.name}`}
-                            fill
-                            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 512px, 45vw"
-                            className="object-cover object-top"
-                        />
-                    </div>
-
-                    <div className="absolute inset-x-0 bottom-0 bg-plum/90 p-7 text-cream">
-                        <p className="font-display text-3xl">
-                            {doctor.name}
-                        </p>
-                        <p className="mt-2 text-sm text-cream/90">
-                            {doctor.qualifications}
-                        </p>
-                    </div>
-                </div>
-
-                <div>
-                    <SectionHeading
-                        eyebrow="Meet your doctor"
-                        title="Care begins with"
-                        accent="understanding."
-                    />
-
-                    <h3 className="mt-8 font-display text-3xl text-plum">
-                        {doctor.name}
-                    </h3>
-
-                    <p className="mt-3 text-base font-medium text-plum">
-                        {doctor.designation}
-                    </p>
-
-                    <p className="mt-1 text-sm text-plum/75">
-                        {doctor.additionalDesignations}
-                    </p>
-
-                    <p className="mt-5 text-sm leading-relaxed text-plum/75">
-                        {doctor.experience}.
-                        Registration number: {doctor.registrationNumber}.
-                    </p>
-
-                    <div className="mt-9 flex flex-wrap gap-3">
-                        <Link href="/about" className={primaryButton}>
-                            Meet our doctor
-                            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                        </Link>
-
-                        <Link href="/contact" className={secondaryButton}>
-                            Contact our clinic
-                        </Link>
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+    return <DoctorEditorial />;
 }
 
 export function HomeFeaturedTreatments() {
@@ -196,7 +134,7 @@ export function HomeFeaturedTreatments() {
     );
 
     return (
-        <section className="bg-porcelain py-20 sm:py-28 lg:py-32">
+        <section className="bg-porcelain py-14 sm:py-20 lg:py-24">
             <div className={container}>
                 <SectionHeading
                     eyebrow="Discover our services"
@@ -205,7 +143,7 @@ export function HomeFeaturedTreatments() {
                     description="Discover a selection of services from our treatment collection."
                 />
 
-                <ul className="mt-12 grid gap-4 md:grid-cols-2">
+                <ul className="mt-8 grid gap-4 md:grid-cols-2">
                     {featured.map((treatment) => (
                         <li key={treatment.id}>
                             <Link
@@ -242,14 +180,14 @@ export function HomeFeaturedTreatments() {
 
 export function HomeClinic() {
     return (
-        <section className="bg-cream py-20 sm:py-28 lg:py-32">
+        <section className="relative overflow-hidden bg-cream py-14 sm:py-20 lg:py-24">
             <div className={container}>
-                <div className="mb-12 flex flex-wrap items-end justify-between gap-8">
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-6 sm:mb-10">
                     <SectionHeading
                         eyebrow={`Inside ${CLINIC.name}`}
                         title="A closer look."
                         accent="A warmer welcome."
-                        description="Explore photographs of our clinic in Zadeshwar, Bharuch."
+                        description="Explore photographs of our clinic in Zadeshwar, Bharuch — calm spaces designed for unhurried care."
                     />
 
                     <Link href="/our-clinic" className={secondaryButton}>
@@ -258,37 +196,94 @@ export function HomeClinic() {
                     </Link>
                 </div>
 
-                <div className="grid gap-5 lg:grid-cols-[1.5fr_1fr]">
-                    <figure className="relative min-h-[320px] overflow-hidden rounded-[28px] bg-sand sm:min-h-[420px] lg:min-h-[500px]">
+                <div className="grid gap-4 sm:gap-5 lg:grid-cols-12">
+                    <figure className="group relative min-h-[300px] overflow-hidden rounded-[28px] bg-sand sm:min-h-[380px] lg:col-span-8 lg:min-h-[560px]">
                         <Image
                             src={CLINIC_MEDIA.receptionWide}
                             alt={`Reception area of ${CLINIC.name}`}
                             fill
-                            sizes="(max-width: 1024px) 100vw, 60vw"
-                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 65vw"
+                            className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]"
                         />
-
-                        <div className="absolute inset-0 bg-gradient-to-t from-plum/75 via-transparent to-transparent" />
-
-                        <figcaption className="absolute inset-x-0 bottom-0 bg-plum/90 p-7 text-cream">
-                            <p className="font-display text-3xl">
+                        <div className="absolute inset-0 bg-gradient-to-t from-plum/70 via-plum/10 to-transparent" />
+                        <figcaption className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/70">
+                                Space 01
+                            </p>
+                            <p className="mt-1 font-display text-2xl text-cream sm:text-3xl">
                                 Our reception
                             </p>
-                            <p className="mt-2 text-sm text-cream/90">
-                                Zadeshwar, Bharuch
+                            <p className="mt-1 text-sm text-cream/80">
+                                Zadeshwar, Bharuch · A quiet first impression
                             </p>
                         </figcaption>
                     </figure>
 
-                    <figure className="relative min-h-[300px] overflow-hidden rounded-[28px] bg-sand">
-                        <Image
-                            src={CLINIC_MEDIA.logoWall}
-                            alt={`Brand emblem displayed inside ${CLINIC.name}`}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 40vw"
-                            className="object-cover"
-                        />
-                    </figure>
+                    <div className="grid gap-4 sm:gap-5 lg:col-span-4 lg:grid-rows-2">
+                        <figure className="group relative min-h-[220px] overflow-hidden rounded-[28px] bg-sand sm:min-h-[240px] lg:min-h-0">
+                            <Image
+                                src={CLINIC_MEDIA.logoWall}
+                                alt={`Brand emblem displayed inside ${CLINIC.name}`}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 35vw"
+                                className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-plum/50 to-transparent opacity-80" />
+                            <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/70">
+                                    Space 02
+                                </p>
+                                <p className="mt-1 font-display text-xl text-cream">
+                                    The emblem wall
+                                </p>
+                            </figcaption>
+                        </figure>
+
+                        <figure className="group relative min-h-[220px] overflow-hidden rounded-[28px] bg-sand sm:min-h-[240px] lg:min-h-0">
+                            <Image
+                                src={CLINIC_MEDIA.receptionPortrait}
+                                alt={`Clinic interior at ${CLINIC.name}`}
+                                fill
+                                sizes="(max-width: 1024px) 100vw, 35vw"
+                                className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.04]"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-plum/50 to-transparent opacity-80" />
+                            <figcaption className="absolute inset-x-0 bottom-0 p-5">
+                                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-cream/70">
+                                    Space 03
+                                </p>
+                                <p className="mt-1 font-display text-xl text-cream">
+                                    Treatment rooms
+                                </p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </div>
+
+                <div className="mt-6 flex flex-col gap-4 rounded-[24px] border border-plum/10 bg-porcelain/80 px-5 py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+                    <div>
+                        <p className="text-sm font-semibold text-plum">
+                            Visit us in {CLINIC.city}
+                        </p>
+                        <p className="mt-1 text-sm text-plum/70">
+                            {CLINIC.address1}
+                        </p>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                        <Link
+                            href="/our-clinic"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-sm font-semibold text-cream hover:bg-ink"
+                        >
+                            Clinic details
+                            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-plum/20 px-5 py-2.5 text-sm font-semibold text-plum hover:border-copper-text hover:text-copper-text"
+                        >
+                            Get directions
+                        </Link>
+                    </div>
                 </div>
             </div>
         </section>
@@ -312,8 +307,8 @@ export function HomeFaq() {
     ];
 
     return (
-        <section className="bg-porcelain py-20 sm:py-28 lg:py-32">
-            <div className={`${container} grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20`}>
+        <section className="bg-porcelain py-14 sm:py-20 lg:py-24">
+            <div className={`${container} grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14`}>
                 <div>
                     <SectionHeading
                         eyebrow="Frequently asked questions"
@@ -358,8 +353,8 @@ export function HomeContact() {
     );
 
     return (
-        <section className="bg-porcelain px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12">
-            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-plum px-7 py-14 text-cream sm:px-14 sm:py-20">
+        <section className="bg-porcelain px-5 pb-14 sm:px-8 sm:pb-20 lg:px-12">
+            <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-plum px-7 py-12 text-cream sm:px-14 sm:py-16">
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -right-32 -top-32 h-[460px] w-[460px] rounded-full border border-cream/10"
@@ -369,7 +364,7 @@ export function HomeContact() {
                     className="pointer-events-none absolute -right-16 -top-16 h-[460px] w-[460px] rounded-full border border-cream/10"
                 />
 
-                <div className="relative grid items-center gap-12 lg:grid-cols-2">
+                <div className="relative grid items-center gap-8 lg:grid-cols-2">
                     <div>
                         <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-cream/75">
                             Your next step

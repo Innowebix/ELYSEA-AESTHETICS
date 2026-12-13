@@ -65,10 +65,10 @@ export default async function TreatmentPage({
                     { name: treatment.name, pathname: treatment.href },
                 ])}
             />
-            <header className="mx-auto max-w-7xl px-5 pb-16 pt-32 text-center sm:px-8 sm:pt-40 lg:px-12 lg:pt-48">
+            <header className="mx-auto max-w-7xl px-5 pb-12 pt-28 text-center sm:px-8 sm:pt-32 lg:px-12 lg:pt-36">
                 <nav
                     aria-label="Breadcrumb"
-                    className="mb-10 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-plum/75"
+                    className="mb-7 flex flex-wrap items-center justify-center gap-3 text-xs font-medium text-plum/75"
                 >
                     <Link href="/">Home</Link>
                     <span aria-hidden="true">/</span>
@@ -106,7 +106,7 @@ export default async function TreatmentPage({
                 </a>
             </header>
 
-            <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-20 sm:px-8 lg:grid-cols-3 lg:px-12">
+            <div className="mx-auto grid max-w-7xl gap-6 px-5 pb-14 sm:px-8 lg:grid-cols-3 lg:px-12">
                 <section className="rounded-[28px] border border-plum/10 bg-cream p-7 sm:p-10 lg:col-span-2">
                     <p className="text-xs font-semibold uppercase tracking-widest text-plum/70">
                         Treatment information
@@ -171,7 +171,7 @@ export default async function TreatmentPage({
             </div>
 
             {related.length > 0 && (
-                <section className="border-t border-plum/10 bg-cream px-5 py-20 sm:px-8 lg:px-12">
+                <section className="border-t border-plum/10 bg-cream px-5 py-14 sm:px-8 lg:px-12">
                     <div className="mx-auto max-w-7xl">
                         <p className="text-xs font-semibold uppercase tracking-widest text-plum/70">
                             The treatment collection
