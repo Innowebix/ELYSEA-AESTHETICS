@@ -1,5 +1,7 @@
 "use client";
 
+import { HOURS_GROUPS as FOOTER_HOURS } from "@/lib/clinic";
+import { ArrowUpRight as DirectionsArrow } from "lucide-react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { STORY_LINKS } from "@/lib/story";
@@ -55,7 +57,7 @@ export default function Footer() {
 
   return (
     <Dialog open={disclaimer} onOpenChange={setDisclaimer}>
-    <footer className="relative overflow-hidden bg-ink pb-8 pt-16 text-cream/75">
+    <footer className="relative overflow-hidden bg-ink pb-8 pt-20 text-cream/80 sm:pt-24">
 
       {/* Existing atmospheric background */}
       <div className="pointer-events-none absolute -left-32 top-20 h-96 w-96 animate-aurora-a rounded-full bg-rose/10 blur-3xl" />
@@ -65,20 +67,20 @@ export default function Footer() {
       {/* Oversized ELYSÈA branding - intentionally preserved */}
       <div
         aria-hidden="true"
-        className="pointer-events-none relative select-none overflow-hidden leading-none"
+        className="pointer-events-none relative select-none overflow-hidden leading-none opacity-60"
       >
-        <span className="-mb-[4vw] block text-center font-display text-[24vw] font-semibold tracking-tight text-stroke-cream lg:-mb-14 lg:text-[19rem]">
+        <span className="-mb-[2vw] block text-center font-display text-[23vw] font-medium tracking-[-0.075em] text-stroke-cream lg:-mb-8 lg:text-[min(23vw,20rem)]">
           ELYSÈA
         </span>
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-6">
+      <div className="relative mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
 
         {/* Clinic enquiry strip */}
         <div className="flex flex-col justify-between gap-5 border-b border-cream/10 pb-10 sm:flex-row sm:items-center">
 
           <div>
-            <p className="font-display text-2xl text-cream sm:text-3xl">
+            <p className="font-display text-[clamp(2rem,3.8vw,3.8rem)] leading-tight tracking-[-0.035em] text-cream">
               Your journey begins at
               <span className="ml-2 italic text-petal">Elysèa.</span>
             </p>
@@ -92,7 +94,7 @@ export default function Footer() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex min-h-[50px] shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-r from-copper-text to-rose-text px-6 py-3 text-xs font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+            className="group inline-flex min-h-[52px] shrink-0 items-center justify-center gap-4 rounded-full bg-cream px-7 py-3 text-sm font-semibold text-plum transition-colors duration-300 hover:bg-sand"
           >
             <MessageCircle className="h-4 w-4" />
 
@@ -104,7 +106,7 @@ export default function Footer() {
         </div>
 
         {/* Main footer columns */}
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1.25fr] lg:gap-10">
+        <div className="mt-12 grid gap-12 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.75fr_1fr_1.4fr] xl:gap-10">
 
           {/* Brand column */}
           <div>
@@ -239,6 +241,47 @@ export default function Footer() {
               </a>
 
             </address>
+
+        <div className="mt-7 border-t border-cream/15 pt-6">
+
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gild">
+                Visiting hours · {CLINIC.timezoneLabel}
+            </p>
+
+            <dl className="mt-4 space-y-3">
+
+                {FOOTER_HOURS.map((item) => (
+                    <div
+                        key={item.label}
+                        className="flex flex-wrap justify-between gap-x-4 gap-y-1 text-xs leading-relaxed"
+                    >
+                        <dt className="text-cream/80">
+                            {item.label}
+                        </dt>
+
+                        <dd className="font-semibold text-cream">
+                            {item.time}
+                        </dd>
+                    </div>
+                ))}
+
+            </dl>
+
+            <a
+                href={CLINIC.mapsDirectionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex min-h-11 items-center gap-3 text-sm font-semibold text-gild hover:text-cream"
+            >
+                Get directions
+
+                <DirectionsArrow
+                    aria-hidden="true"
+                    className="h-4 w-4"
+                />
+            </a>
+
+        </div>
 
 
 

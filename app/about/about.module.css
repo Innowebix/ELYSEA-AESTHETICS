@@ -1,0 +1,715 @@
+/* =====================================================
+   ELYSÈA — THE PERSON BEHIND ELYSÈA
+   Design System V1.0
+   ===================================================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: 132px;
+    background:
+        radial-gradient(
+            ellipse at 65% 42%,
+            #fbf7f1 0%,
+            transparent 65%
+        ),
+        #f6efe7;
+}
+
+.cover {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr)
+        minmax(100px, 0.34fr);
+    align-items: center;
+    gap: 0;
+    min-height: clamp(580px, 72svh, 780px);
+    padding-block: 68px 50px;
+}
+
+.brandWatermark {
+    position: absolute;
+    z-index: -1;
+    top: 2%;
+    left: 50%;
+    width: max-content;
+    transform: translateX(-50%);
+    color: rgba(58, 36, 48, 0.045);
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(8rem, 19vw, 19rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.08em;
+    user-select: none;
+    pointer-events: none;
+}
+
+.coverContent {
+    position: relative;
+    z-index: 3;
+    min-width: 0;
+    padding-top: 20px;
+    padding-right: 12px;
+}
+
+.coverEyebrow {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #87452b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.coverEyebrow > span {
+    width: 36px;
+    height: 1px;
+    flex-shrink: 0;
+    background: #b4643c;
+}
+
+.coverTitle {
+    position: relative;
+    margin-top: 28px;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(4.2rem, 7.1vw, 7.8rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.065em;
+}
+
+.titleMask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+}
+
+.titleMask > span {
+    display: block;
+}
+
+.titleAccent {
+    font-style: italic;
+    color: #87452b;
+}
+
+.coverDescription {
+    max-width: 360px;
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: rgba(58, 36, 48, 0.82);
+}
+
+.coverIdentity {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(58, 36, 48, 0.16);
+    max-width: 340px;
+}
+
+/* Architectural portrait */
+
+.portrait {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    margin: 0;
+}
+
+.portraitFrame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.76;
+    overflow: hidden;
+    border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px;
+    background: #e7dac8;
+}
+
+.portraitOutline {
+    position: absolute;
+    inset: -14px 13px 34px -14px;
+    z-index: -1;
+    border: 1px solid rgba(180, 100, 60, 0.45);
+    border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px;
+    pointer-events: none;
+}
+
+.portraitImage {
+    object-fit: cover;
+    object-position: center 18%;
+}
+
+.portraitCaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+    color: rgba(58, 36, 48, 0.75);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* Editorial side rail */
+
+.coverRail {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 90px 0 50px 30px;
+}
+
+.railLocation {
+    padding-top: 18px;
+    border-top: 1px solid rgba(58, 36, 48, 0.18);
+}
+
+.railExperience {
+    padding-top: 24px;
+    border-top: 1px solid rgba(58, 36, 48, 0.18);
+}
+
+.experienceNumber {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(3.8rem, 6vw, 6.4rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.07em;
+    color: #87452b;
+}
+
+/* Professional credentials */
+
+.credentials {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr 1fr;
+    margin: 24px 0 0;
+    border-top: 1px solid rgba(58, 36, 48, 0.18);
+}
+
+.credentials > div {
+    padding: 30px 26px 36px;
+    border-right: 1px solid rgba(58, 36, 48, 0.14);
+}
+
+.credentials > div:first-child {
+    padding-left: 0;
+}
+
+.credentials > div:last-child {
+    border-right: 0;
+}
+
+.credentials dt {
+    color: #87452b;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+
+.credentials dd {
+    margin-top: 12px;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.35rem, 2.1vw, 2rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+}
+
+.credentials dd span {
+    display: block;
+    margin-top: 6px;
+    color: rgba(58, 36, 48, 0.8);
+    font-family: var(--font-sans), sans-serif;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+/* Cinematic philosophy chapter */
+
+.philosophy {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 640px;
+    display: flex;
+    align-items: center;
+    padding: 100px 0;
+    background: #3a2430;
+    color: #fbf7f1;
+}
+
+.philosophyMedia {
+    position: absolute;
+    inset: 0 0 0 35%;
+    z-index: -2;
+}
+
+.philosophyLighting {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            90deg,
+            #3a2430 0%,
+            #3a2430 27%,
+            rgba(58, 36, 48, 0.95) 43%,
+            rgba(58, 36, 48, 0.72) 65%,
+            rgba(33, 18, 25, 0.28) 100%
+        );
+}
+
+/* Care journey — no cards */
+
+.careJourney {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px;
+    margin-top: 80px;
+}
+
+.journeyStep {
+    position: relative;
+    border-top: 1px solid rgba(58, 36, 48, 0.2);
+    padding-top: 32px;
+}
+
+.journeyStep::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b4643c;
+}
+
+.stepNumber {
+    color: #87452b;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(3.5rem, 5vw, 5rem);
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.045em;
+}
+
+/* Architectural clinic composition */
+
+.clinicComposition {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-items: end;
+    gap: 0;
+    padding-bottom: 24px;
+}
+
+.clinicMainPhoto {
+    position: relative;
+    grid-column: 1 / 10;
+    grid-row: 1;
+    min-height: clamp(350px, 37vw, 550px);
+    overflow: hidden;
+    border-radius: 28px;
+    background: #e7dac8;
+}
+
+.clinicDetailPhoto {
+    position: relative;
+    z-index: 2;
+    grid-column: 9 / 13;
+    grid-row: 1 / 3;
+    aspect-ratio: 4 / 5;
+    align-self: end;
+    overflow: hidden;
+    margin-top: 100px;
+    border: 8px solid #fbf7f1;
+    border-radius: 24px;
+    background: #e7dac8;
+}
+
+.clinicCaption {
+    grid-column: 1 / 8;
+    grid-row: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 0 0;
+}
+
+/* Closing editorial */
+
+.closing {
+    position: relative;
+    padding: 110px 0 120px;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #fbf7f1,
+            #f6efe7 75%
+        );
+}
+
+.closingEmblem {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    margin-inline: auto;
+}
+
+/* =====================================================
+   Purposeful editorial motion
+   ===================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .coverEyebrow {
+        animation:
+            contentArrival 850ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .titleMask > span {
+        animation:
+            titleArrival 1150ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .titleMask:nth-child(2) > span {
+        animation-delay: 150ms;
+    }
+
+    .coverDescription,
+    .coverIdentity {
+        animation:
+            contentArrival 1000ms
+            cubic-bezier(0.16, 1, 0.3, 1)
+            200ms both;
+    }
+
+    .portrait {
+        animation:
+            portraitArrival 1500ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .portraitImage {
+        animation:
+            photographicArrival 2800ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .coverRail {
+        animation:
+            contentArrival 1000ms
+            cubic-bezier(0.16, 1, 0.3, 1)
+            350ms both;
+    }
+
+    .credentials {
+        animation:
+            contentArrival 1000ms
+            cubic-bezier(0.16, 1, 0.3, 1)
+            450ms both;
+    }
+}
+
+@keyframes titleArrival {
+    from {
+        opacity: 0;
+        transform: translateY(35%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentArrival {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes portraitArrival {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes photographicArrival {
+    from {
+        transform: scale(1.045);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+/* =====================================================
+   Tablet composition
+   ===================================================== */
+
+@media (max-width: 1023px) {
+
+    .hero {
+        padding-top: 115px;
+    }
+
+    .cover {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 0.95fr);
+        gap: 24px;
+        padding-block: 64px 24px;
+        min-height: auto;
+    }
+
+    .coverTitle {
+        font-size: clamp(3.4rem, 7vw, 5.6rem);
+    }
+
+    .coverRail {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        align-items: center;
+        padding: 20px 0 0;
+        border-top: 1px solid rgba(58, 36, 48, 0.15);
+    }
+
+    .railLocation,
+    .railExperience {
+        border: 0;
+        padding-top: 0;
+    }
+
+    .railExperience {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .railExperience > p:last-child {
+        max-width: 120px;
+    }
+
+    .careJourney {
+        gap: 24px;
+        margin-top: 55px;
+    }
+
+    .philosophy {
+        min-height: 540px;
+        padding-block: 80px;
+    }
+}
+
+/* =====================================================
+   Mobile-specific editorial cover
+   ===================================================== */
+
+@media (max-width: 639px) {
+
+    .hero {
+        padding-top: 100px;
+    }
+
+    .cover {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 32px;
+        padding-top: 40px;
+    }
+
+    .brandWatermark {
+        top: 20px;
+        font-size: 25vw;
+    }
+
+    .coverContent {
+        padding: 0;
+    }
+
+    .coverEyebrow {
+        font-size: 9px;
+        letter-spacing: 0.16em;
+    }
+
+    .coverEyebrow > span {
+        width: 24px;
+    }
+
+    .coverTitle {
+        margin-top: 22px;
+        font-size: clamp(3.7rem, 14vw, 5.6rem);
+    }
+
+    .coverDescription {
+        margin-top: 12px;
+        font-size: 14px;
+    }
+
+    .coverIdentity {
+        margin-top: 24px;
+        padding-top: 18px;
+    }
+
+    .portrait {
+        width: calc(100% - 28px);
+        max-width: 390px;
+        margin-inline: auto;
+    }
+
+    .portraitFrame {
+        aspect-ratio: 4 / 5;
+    }
+
+    .portraitOutline {
+        inset: -9px 9px 30px -9px;
+    }
+
+    .coverRail {
+        grid-column: auto;
+        gap: 18px;
+        align-items: flex-start;
+    }
+
+    .railExperience {
+        display: block;
+    }
+
+    .experienceNumber {
+        font-size: 3.8rem;
+    }
+
+    .credentials {
+        grid-template-columns: 1fr;
+        margin-top: 10px;
+    }
+
+    .credentials > div {
+        padding: 22px 0;
+        border-right: 0;
+        border-bottom: 1px solid rgba(58, 36, 48, 0.14);
+    }
+
+    .credentials > div:last-child {
+        border-bottom: 0;
+    }
+
+    .credentials dd {
+        margin-top: 8px;
+        font-size: 1.5rem;
+    }
+
+    .philosophy {
+        display: block;
+        min-height: auto;
+        padding: 245px 0 64px;
+    }
+
+    .philosophyMedia {
+        inset: 0 0 auto;
+        height: 330px;
+    }
+
+    .philosophyLighting {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(33, 18, 25, 0.1) 0,
+                rgba(58, 36, 48, 0.35) 130px,
+                #3a2430 330px
+            );
+    }
+
+    .careJourney {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 45px;
+    }
+
+    .journeyStep {
+        padding-top: 25px;
+    }
+
+    .clinicComposition {
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+        grid-template-rows: auto auto auto;
+    }
+
+    .clinicMainPhoto {
+        grid-column: 1 / 7;
+        grid-row: 1;
+        min-height: 280px;
+        border-radius: 22px;
+    }
+
+    .clinicDetailPhoto {
+        grid-column: 3 / 7;
+        grid-row: 2;
+        margin-top: -38px;
+        border-width: 5px;
+        border-radius: 18px;
+    }
+
+    .clinicCaption {
+        grid-column: 1 / 7;
+        grid-row: 3;
+        padding-top: 24px;
+    }
+
+    .closing {
+        padding: 70px 0 85px;
+    }
+
+    .closingEmblem {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+@media (max-width: 374px) {
+
+    .coverTitle {
+        font-size: 3.1rem;
+    }
+
+    .portraitCaption {
+        font-size: 8px;
+    }
+
+    .coverRail {
+        gap: 10px;
+    }
+}

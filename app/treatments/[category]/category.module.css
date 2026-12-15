@@ -1,0 +1,159 @@
+/* ==============================================
+   ELYSÈA — SIGNATURE TREATMENT COLLECTIONS
+   Design System V1.0
+   ============================================== */
+
+.heroLighting {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(33, 18, 25, 0.88) 0%,
+            rgba(33, 18, 25, 0.24) 35%,
+            transparent 70%
+        );
+}
+
+.treatmentTile {
+    isolation: isolate;
+    transition:
+        border-color 300ms ease,
+        box-shadow 300ms ease;
+}
+
+.treatmentTile:hover {
+    border-color: rgba(180, 100, 60, 0.4);
+    box-shadow: 0 18px 50px rgba(58, 36, 48, 0.07);
+}
+
+.tileOrbit {
+    position: absolute;
+    right: -70px;
+    top: -110px;
+    width: 280px;
+    height: 280px;
+    border-width: 1px;
+    border-style: solid;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.tileLink::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.tileLink {
+    position: static;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .masthead {
+        animation:
+            editorialArrival 1050ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .introduction {
+        animation:
+            editorialArrival 1050ms
+            cubic-bezier(0.16, 1, 0.3, 1)
+            150ms both;
+    }
+
+    .photograph {
+        animation:
+            photographArrival 1200ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .heroImage {
+        animation:
+            photographicZoom 2800ms
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .tileOrbit {
+        transition: transform 700ms ease;
+    }
+
+    .treatmentTile:hover .tileOrbit {
+        transform: scale(1.15);
+    }
+
+    .treatmentTile {
+        transition:
+            transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+            border-color 300ms ease,
+            box-shadow 300ms ease;
+    }
+
+    .treatmentTile:hover {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes editorialArrival {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes photographArrival {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes photographicZoom {
+    from {
+        transform: scale(1.045);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 639px) {
+
+    .heroLighting {
+        background:
+            linear-gradient(
+                0deg,
+                rgba(33, 18, 25, 0.92) 0%,
+                rgba(33, 18, 25, 0.20) 45%,
+                transparent 80%
+            );
+    }
+
+    .tileOrbit {
+        width: 210px;
+        height: 210px;
+        right: -60px;
+        top: -75px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .treatmentTile,
+    .tileOrbit {
+        transition: none;
+    }
+}
