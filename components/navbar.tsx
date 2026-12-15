@@ -1,5 +1,7 @@
 "use client";
 
+import { Fragment as NavigationFragment } from "react";
+import { DesktopTreatmentMenu, MobileTreatmentCollections } from "@/components/treatment-navigation-menu";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -92,13 +94,13 @@ export default function Navbar() {
                         menuOpen
                             ? "border-b border-transparent bg-transparent"
                             : scrolled || pathname !== "/"
-                                ? "border-b border-sand/70 bg-cream/75 backdrop-blur-md"
+                                ? "border-b border-plum/10 bg-cream/95 backdrop-blur-xl"
                                 : "border-b border-transparent bg-transparent"
                     )}
                 >
                     <div
                         className={cn(
-                            "mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-700",
+                            "mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-6 transition-all duration-500 2xl:px-16",
                             scrolled && !menuOpen ? "h-14" : "h-[4.25rem]"
                         )}
                     >
@@ -106,6 +108,14 @@ export default function Navbar() {
 
                         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
                             {STORY_LINKS.map((link) => {
+            if (link.href === "/treatments") {
+                return (
+                    <DesktopTreatmentMenu
+                        key={`treatments-menu:${pathname}`}
+                        pathname={pathname}
+                    />
+                );
+            }
                                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(link.href + "/"));
                                 return (
                                     <Link
@@ -144,7 +154,7 @@ export default function Navbar() {
                                 <Phone className="h-4 w-4" />
                             </a>
                             <Magnetic strength={0.22} className="hidden md:inline-block">
-                                <Button variant="accent" size="sm" asChild className={cn(menuOpen && "invisible")}>
+                                <Button variant="accent" size="sm" asChild className={cn("border-0 bg-none bg-plum text-cream shadow-none hover:bg-ink", menuOpen && "invisible")}>
                                     <a
                                         href={createWhatsAppUrl()}
                                         target="_blank"
@@ -234,6 +244,7 @@ export default function Navbar() {
                             aria-label="Mobile"
                         >
                             {STORY_LINKS.map((link, i) => (
+            <NavigationFragment key={link.href}>
                                 <Link
                                     key={link.href}
                                     href={link.href}
@@ -272,9 +283,17 @@ export default function Navbar() {
                                         className="ml-auto h-5 w-5 shrink-0 text-cream/65 transition-colors group-hover:text-gild"
                                     />
                                 </Link>
-                            ))}
 
-                            <div className="mt-auto pt-10">
+            {link.href === "/treatments" && (
+                <MobileTreatmentCollections
+                    pathname={pathname}
+                    onNavigate={() => setMenuOpen(false)}
+                />
+            )}
+
+            </NavigationFragment>
+        ))}
+        <div className="mt-auto pt-10">
                                 <p className="font-display text-xl italic text-petal">
                                     You are not a before photo.
                                 </p>
