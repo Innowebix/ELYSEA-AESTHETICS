@@ -7,6 +7,7 @@ import {
     MapPin,
     MessageCircle,
     Phone,
+    Clock,
 } from "lucide-react";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import {
@@ -260,30 +261,32 @@ export function HomeClinic() {
                     </div>
                 </div>
 
-                <div className="mt-6 flex flex-col gap-4 rounded-[24px] border border-plum/10 bg-porcelain/80 px-5 py-5 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                    <div>
-                        <p className="text-sm font-semibold text-plum">
-                            Visit us in {CLINIC.city}
-                        </p>
-                        <p className="mt-1 text-sm text-plum/70">
-                            {CLINIC.address1}
-                        </p>
+                <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                    <div className="rounded-[20px] border border-plum/10 bg-porcelain/80 p-5">
+                        <MapPin className="h-4 w-4 text-copper-text" aria-hidden="true" />
+                        <p className="mt-3 text-sm font-semibold text-plum">Location</p>
+                        <p className="mt-1 text-sm text-plum/70">{CLINIC.city}, Gujarat</p>
                     </div>
-                    <div className="flex flex-wrap gap-3">
-                        <Link
-                            href="/our-clinic"
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-plum px-5 py-2.5 text-sm font-semibold text-cream hover:bg-ink"
-                        >
-                            Clinic details
-                            <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-plum/20 px-5 py-2.5 text-sm font-semibold text-plum hover:border-copper-text hover:text-copper-text"
-                        >
-                            Get directions
-                        </Link>
+                    <div className="rounded-[20px] border border-plum/10 bg-porcelain/80 p-5">
+                        <Clock className="h-4 w-4 text-copper-text" aria-hidden="true" />
+                        <p className="mt-3 text-sm font-semibold text-plum">Visit</p>
+                        <p className="mt-1 text-sm text-plum/70">By appointment · Enquire to schedule</p>
                     </div>
+                    <div className="rounded-[20px] border border-plum/10 bg-porcelain/80 p-5">
+                        <Phone className="h-4 w-4 text-copper-text" aria-hidden="true" />
+                        <p className="mt-3 text-sm font-semibold text-plum">Reach us</p>
+                        <p className="mt-1 text-sm text-plum/70">{CLINIC.phone}</p>
+                    </div>
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                    <Link href="/our-clinic" className={primaryButton}>
+                        Clinic details
+                        <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+                    </Link>
+                    <Link href="/contact" className={secondaryButton}>
+                        Get directions
+                    </Link>
                 </div>
             </div>
         </section>
@@ -310,6 +313,9 @@ export function HomeFaq() {
         <section className="bg-porcelain py-14 sm:py-20 lg:py-24">
             <div className={`${container} grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14`}>
                 <div>
+                    <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-copper-text">
+                        05 / Clarity
+                    </p>
                     <SectionHeading
                         eyebrow="Frequently asked questions"
                         title="A little clarity"
@@ -366,8 +372,8 @@ export function HomeContact() {
 
                 <div className="relative grid items-center gap-8 lg:grid-cols-2">
                     <div>
-                        <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-cream/75">
-                            Your next step
+                        <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.24em] text-cream/65">
+                            06 / Your next step
                         </p>
 
                         <h2 className="font-display text-4xl leading-tight sm:text-5xl lg:text-6xl">
@@ -378,8 +384,7 @@ export function HomeContact() {
                         </h2>
 
                         <p className="mt-6 max-w-xl text-base leading-relaxed text-cream/80">
-                            Get in touch with our clinic for treatment information,
-                            consultation enquiries and visit availability.
+                            Share what you need. The clinic will guide suitability, timing and next steps.
                         </p>
 
                         <div className="mt-8 flex flex-wrap gap-3">

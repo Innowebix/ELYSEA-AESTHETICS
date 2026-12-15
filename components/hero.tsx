@@ -26,30 +26,7 @@ export default function Hero() {
             className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-[clamp(9rem,28svh,16rem)] sm:pb-20 lg:items-center lg:pb-24 lg:pt-28"
         >
             {/* Atmospheric depth */}
-            {!reduced && (
-                <>
-                    <motion.div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute -left-32 top-20 h-[28rem] w-[28rem] rounded-full bg-petal/25 blur-[100px]"
-                        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-                        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                    <motion.div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute right-[5%] top-[15%] h-80 w-80 rounded-full bg-gild/15 blur-[90px]"
-                        animate={{ x: [0, -25, 0], y: [0, 18, 0] }}
-                        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                    />
-                    <motion.div
-                        aria-hidden="true"
-                        className="pointer-events-none absolute bottom-[10%] left-[30%] h-64 w-64 rounded-full bg-rose/10 blur-[80px]"
-                        animate={{ scale: [1, 1.15, 1], opacity: [0.4, 0.7, 0.4] }}
-                        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-                    />
-                </>
-            )}
-
-            <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12 xl:px-16">
+<div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12 xl:px-16">
                 <div className="max-w-[780px]">
 
                     {/* Eyebrow */}

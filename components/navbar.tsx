@@ -26,7 +26,7 @@ function ScrollProgress() {
     return (
         <motion.div
             style={{ scaleX: reducedMotion ? scrollYProgress : scaleX }}
-            className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-copper via-rose to-gild"
+            className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-copper/70"
             aria-hidden="true"
         />
     );
@@ -92,14 +92,14 @@ export default function Navbar() {
                         menuOpen
                             ? "border-b border-transparent bg-transparent"
                             : scrolled || pathname !== "/"
-                                ? "border-b border-sand bg-porcelain/80 shadow-[0_8px_30px_-18px_rgba(58,36,48,.35)] backdrop-blur-xl"
+                                ? "border-b border-sand/70 bg-cream/75 backdrop-blur-md"
                                 : "border-b border-transparent bg-transparent"
                     )}
                 >
                     <div
                         className={cn(
                             "mx-auto flex max-w-7xl items-center justify-between px-6 transition-all duration-700",
-                            scrolled && !menuOpen ? "h-16" : "h-20"
+                            scrolled && !menuOpen ? "h-14" : "h-[4.25rem]"
                         )}
                     >
                         <Logo tone="dark" />
@@ -121,7 +121,7 @@ export default function Navbar() {
                                         {isActive && (
                                             <motion.span
                                                 layoutId="nav-underline"
-                                                className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-gradient-to-r from-copper to-rose"
+                                                className="absolute inset-x-3 bottom-0 h-px rounded-full bg-copper"
                                                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                             />
                                         )}

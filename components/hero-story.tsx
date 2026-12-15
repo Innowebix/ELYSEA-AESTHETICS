@@ -168,12 +168,11 @@ export default function HeroStory({
                         style={{
                             background:
                                 "linear-gradient(90deg, " +
-                                "#F6EFE7 0%, " +
-                                "rgba(246,239,231,0.98) 20%, " +
-                                "rgba(246,239,231,0.93) 38%, " +
-                                "rgba(246,239,231,0.78) 48%, " +
-                                "rgba(246,239,231,0.20) 66%, " +
-                                "transparent 85%)",
+                                "rgba(246,239,231,0.92) 0%, " +
+                                "rgba(246,239,231,0.78) 22%, " +
+                                "rgba(246,239,231,0.45) 42%, " +
+                                "rgba(246,239,231,0.12) 58%, " +
+                                "transparent 72%)",
                         }}
                     />
 
@@ -184,16 +183,16 @@ export default function HeroStory({
                         style={{
                             background:
                                 "linear-gradient(180deg, " +
-                                "rgba(246,239,231,0.20) 0%, " +
-                                "rgba(246,239,231,0.45) 18%, " +
-                                "#F6EFE7 47%, " +
+                                "rgba(246,239,231,0.15) 0%, " +
+                                "rgba(246,239,231,0.35) 28%, " +
+                                "rgba(246,239,231,0.88) 62%, " +
                                 "#F6EFE7 100%)",
                         }}
                     />
 
                     {/* Bottom continuity */}
 
-                    <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-porcelain to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-porcelain/80 to-transparent" />
 
                 </div>
             </div>

@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import { createPageMetadata, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 import Hero from "@/components/hero";
 import HeroStory from "@/components/hero-story";
-import Marquee from "@/components/marquee";
 import {
     HomeDoctor,
     HomeClinic,
@@ -27,9 +26,7 @@ export default function Page() {
                 hero={<Hero />}
                 doctor={<HomeDoctor />}
             />
-            <Marquee />
             <TreatmentCinema />
-
             <HomeClinic />
             <HomeFaq />
             <HomeContact />
