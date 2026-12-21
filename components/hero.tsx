@@ -15,7 +15,9 @@ import { useReducedMotion } from "@/lib/use-reduced-motion";
 import { EASE_OUT, Magnetic, SplitText } from "@/components/motion";
 import { Sparkle } from "@/components/primitives";
 
-const WHATSAPP_URL = createWhatsAppUrl();
+const WHATSAPP_URL = createWhatsAppUrl(
+    `Hello, I would like to request an appointment at ${CLINIC.name}.`
+);
 
 export default function Hero() {
     const reduced = useReducedMotion();
@@ -47,22 +49,22 @@ export default function Hero() {
                     <h1 className="font-display text-[clamp(3.2rem,7.2vw,6.8rem)] font-medium leading-[0.98] tracking-[-0.05em] text-plum">
                         {reduced ? (
                             <>
-                                Aesthetic care,
+                                Skin, Hair &amp; Aesthetic{" "}
                                 <span className="mt-1 block italic text-copper-text">
-                                    centred on you.
+                                    Clinic in {CLINIC.city}
                                 </span>
                             </>
                         ) : (
                             <>
                                 <SplitText
-                                    text="Aesthetic care,"
+                                    text="Skin, Hair & Aesthetic"
                                     immediate
                                     stagger={0.048}
                                     delay={0.2}
-                                />
+                                />{" "}
                                 <span className="mt-1 block italic text-copper-text">
                                     <SplitText
-                                        text="centred on you."
+                                        text={`Clinic in ${CLINIC.city}`}
                                         immediate
                                         stagger={0.045}
                                         delay={0.65}
@@ -79,9 +81,10 @@ export default function Hero() {
                         transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.95 }}
                         className="mt-7 max-w-lg text-[15px] leading-[1.85] text-plum/75 sm:mt-8 sm:text-base"
                     >
-                        Personalised skin, hair and aesthetic care in Bharuch.
-                        Medical facials, laser, cosmetic procedures and clinical
-                        treatments — guided by experience.
+                        Meet {CLINIC.doctor.name}, {CLINIC.doctor.qualifications},{" "}
+                        {CLINIC.doctor.additionalDesignations} with{" "}
+                        {CLINIC.doctor.experienceYears}+ years of experience.
+                        Visit {CLINIC.name} in Zadeshwar, {CLINIC.city}.
                     </motion.p>
 
                     {/* CTAs */}
@@ -106,7 +109,7 @@ export default function Hero() {
                                     />
                                 )}
                                 <MessageCircle aria-hidden="true" className="relative h-4 w-4" />
-                                <span className="relative">Enquire on WhatsApp</span>
+                                <span className="relative">Request an Appointment</span>
                                 <ArrowUpRight
                                     aria-hidden="true"
                                     className="relative h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
