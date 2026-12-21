@@ -17,6 +17,7 @@ require.extensions[".ts"] = (module, file) => {
 };
 
 const treatments = require("../lib/treatments.ts");
+const { getPublishableTreatmentContent } = require("../lib/treatment-content.ts");
 const insights = require("../lib/insights.ts");
 
 if (!process.argv[2]) {
@@ -26,7 +27,7 @@ if (!process.argv[2]) {
 }
 
 const origin = new URL(process.argv[2]).origin;
-const server = "http://localhost:3000";
+const server = process.env.TEST_BASE_URL || "http://localhost:3000";
 
 const indexable = [
     "/",
@@ -36,10 +37,15 @@ const indexable = [
     "/our-clinic",
     "/treatments",
     ...treatments.TREATMENT_CATEGORIES.map(c => c.href),
+    ...treatments.ALL_TREATMENTS
+        .filter(t => getPublishableTreatmentContent(t.id))
+        .map(t => t.href),
 ];
 
 const noindex = [
-    ...treatments.ALL_TREATMENTS.map(t => t.href),
+    ...treatments.ALL_TREATMENTS
+        .filter(t => !getPublishableTreatmentContent(t.id))
+        .map(t => t.href),
     "/insights",
     ...insights.getInsightRouteParams().map(
         a => `/insights/${a.slug}`

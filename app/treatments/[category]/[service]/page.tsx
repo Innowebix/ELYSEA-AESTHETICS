@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import JsonLd from "@/components/json-ld";
+import { getPublishableTreatmentContent } from "@/lib/treatment-content";
 
 import { CLINIC } from "@/lib/clinic";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
@@ -49,12 +50,13 @@ export async function generateMetadata({
 
     if (!treatment) notFound();
 
+    const reviewed = getPublishableTreatmentContent(treatment.id);
     return createPageMetadata({
-        title: `${treatment.name} in ${CLINIC.city} | ${CLINIC.name}`,
-        description:
+        title: reviewed?.seoTitle ?? `${treatment.name} in ${CLINIC.city} | ${CLINIC.name}`,
+        description: reviewed?.seoDescription ??
             `Enquire about ${treatment.name} at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact our clinic for information and availability.`,
         pathname: treatment.href,
-        indexable: false,
+        indexable: Boolean(reviewed),
     });
 }
 
@@ -119,7 +121,8 @@ export default async function TreatmentPage({
         service
     );
 
-    const questions = [
+    const reviewed = getPublishableTreatmentContent(treatment.id);
+    const questions = reviewed?.faqs ?? [
         {
             question: `Is ${treatment.name} suitable for me?`,
             answer:
@@ -413,7 +416,37 @@ export default async function TreatmentPage({
                         <div className="mt-8 max-w-3xl space-y-5
                             text-[15px] leading-[1.9] text-plum/80">
 
-                            <p>
+                            {reviewed ? (
+                                <>
+                                    <p>{reviewed.overview}</p>
+                                    {Object.entries({
+                                        Suitability: reviewed.suitability,
+                                        Procedure: reviewed.procedure,
+                                        Considerations: reviewed.considerations,
+                                        Recovery: reviewed.recovery,
+                                        Aftercare: reviewed.aftercare,
+                                    }).map(([title, items]) => items?.length ? (
+                                        <div key={title}>
+                                            <h3 className="font-semibold">{title}</h3>
+                                            {items.map(item => <p key={item}>{item}</p>)}
+                                        </div>
+                                    ) : null)}
+                                    <h3 className="font-semibold">References</h3>
+                                    {reviewed.references?.map(source => (
+                                        <a className="block underline" key={source.url} href={source.url}>
+                                            {source.title}
+                                        </a>
+                                    ))}
+                                    {reviewed.review && (
+                                        <p>
+                                            Reviewed by {reviewed.review.reviewer} on{" "}
+                                            <time dateTime={reviewed.review.reviewedOn}>
+                                                {reviewed.review.reviewedOn}
+                                            </time>
+                                        </p>
+                                    )}
+                                </>
+                            ) : <p>
                                 {treatment.name} is part of our
                                 {" "}{category.name.toLowerCase()}{" "}
                                 collection at {CLINIC.name}.
@@ -421,7 +454,7 @@ export default async function TreatmentPage({
                                 to understand your concerns and discuss
                                 whether this treatment is appropriate
                                 for you.
-                            </p>
+                            </p>}
 
                             <p>
                                 Treatment decisions should take into
