@@ -136,27 +136,31 @@ export default function Hero() {
                         transition={{ duration: 1, ease: EASE_OUT, delay: 1.35 }}
                         className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-sand/70 pt-7 sm:mt-14"
                     >
-                        <a
-                            href={CLINIC.mapsUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="group inline-flex items-center gap-2.5"
-                            aria-label={`Google rating ${CLINIC.rating} out of 5`}
-                        >
-                            <span aria-hidden="true" className="flex gap-0.5 text-gild-text">
-                                {[1, 2, 3, 4, 5].map((s) => (
-                                    <Star key={s} className="h-3.5 w-3.5 fill-current" />
-                                ))}
-                            </span>
-                            <span className="text-sm font-bold text-plum">
-                                {CLINIC.rating.toFixed(1)}
-                            </span>
-                            <span className="text-xs text-plum/60">
-                                · {CLINIC.googleReviewCount} reviews
-                            </span>
-                        </a>
+                        {CLINIC.reviewVerifiedOn && (
+                            <>
+                                <a
+                                    href={CLINIC.mapsUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="group inline-flex items-center gap-2.5"
+                                    aria-label={`Google rating ${CLINIC.rating} out of 5`}
+                                >
+                                    <span aria-hidden="true" className="flex gap-0.5 text-gild-text">
+                                        {[1, 2, 3, 4, 5].map((s) => (
+                                            <Star key={s} className="h-3.5 w-3.5 fill-current" />
+                                        ))}
+                                    </span>
+                                    <span className="text-sm font-bold text-plum">
+                                        {CLINIC.rating.toFixed(1)}
+                                    </span>
+                                    <span className="text-xs text-plum/60">
+                                        · {CLINIC.googleReviewCount} reviews
+                                    </span>
+                                </a>
 
-                        <span aria-hidden="true" className="hidden h-4 w-px bg-sand sm:block" />
+                                <span aria-hidden="true" className="hidden h-4 w-px bg-sand sm:block" />
+                            </>
+                        )}
 
                         <div className="flex items-center gap-2 text-sm text-plum/80">
                             <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-copper-text" />

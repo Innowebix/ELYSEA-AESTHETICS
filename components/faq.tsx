@@ -63,35 +63,37 @@ export default function Faq() {
           </p>
 
           {/* Rating */}
-          <a
-            href={CLINIC.mapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-9 flex items-center gap-4 border-y border-sand/80 py-5"
-            aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
-          >
-            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush/60 text-copper-text">
-              <Star className="h-5 w-5 fill-current" />
-            </div>
-
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-2xl text-plum">
-                  {CLINIC.rating.toFixed(1)}/5
-                </span>
-
-                <div className="flex gap-0.5 text-gild">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star key={star} className="h-3 w-3 fill-current" />
-                  ))}
-                </div>
+          {CLINIC.reviewVerifiedOn && (
+            <a
+              href={CLINIC.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-9 flex items-center gap-4 border-y border-sand/80 py-5"
+              aria-label={`Read Elysèa's ${CLINIC.rating} out of 5 Google rating and reviews`}
+            >
+              <div className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blush/60 text-copper-text">
+                <Star className="h-5 w-5 fill-current" />
               </div>
 
-              <p className="mt-1 text-xs text-plum/80">
-                Google rating · {CLINIC.googleReviewCount} reviews
-              </p>
-            </div>
-          </a>
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-display text-2xl text-plum">
+                    {CLINIC.rating.toFixed(1)}/5
+                  </span>
+
+                  <div className="flex gap-0.5 text-gild">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star key={star} className="h-3 w-3 fill-current" />
+                    ))}
+                  </div>
+                </div>
+
+                <p className="mt-1 text-xs text-plum/80">
+                  Google rating · {CLINIC.googleReviewCount} reviews
+                </p>
+              </div>
+            </a>
+          )}
 
           {/* Contact card */}
           <div className="mt-7 rounded-[1.8rem] border border-sand/80 bg-porcelain p-6 sm:p-7">
