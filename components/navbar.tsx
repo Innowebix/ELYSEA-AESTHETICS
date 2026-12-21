@@ -28,7 +28,7 @@ function ScrollProgress() {
     return (
         <motion.div
             style={{ scaleX: reducedMotion ? scrollYProgress : scaleX }}
-            className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-copper/70"
+            className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-copper/60"
             aria-hidden="true"
         />
     );
@@ -87,24 +87,35 @@ export default function Navbar() {
                 onOpenChange={setMenuOpen}
                 modal
             >
-            <header className="fixed inset-x-0 top-0 z-50">
+                                                <header className="fixed inset-x-0 top-0 z-50">
                 <div
                     className={cn(
-                        "transition-all duration-700",
+                        "transition-[padding] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
                         menuOpen
-                            ? "border-b border-transparent bg-transparent"
+                            ? "px-0 pt-0"
                             : scrolled || pathname !== "/"
-                                ? "border-b border-plum/10 bg-cream/95 backdrop-blur-xl"
-                                : "border-b border-transparent bg-transparent"
+                                ? "px-4 pt-3 sm:px-6"
+                                : "px-4 pt-0 sm:px-6"
                     )}
                 >
                     <div
                         className={cn(
-                            "mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-6 transition-all duration-500 2xl:px-16",
-                            scrolled && !menuOpen ? "h-14" : "h-[4.25rem]"
+                            "mx-auto flex w-full max-w-7xl items-center justify-between transition-[height,border-radius,background-color,box-shadow,border-color,padding,backdrop-filter] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+                            menuOpen
+                                ? "h-20 rounded-none border border-transparent bg-transparent px-6 shadow-none backdrop-blur-0"
+                                : scrolled || pathname !== "/"
+                                    ? "h-[3.75rem] rounded-full border border-white/50 bg-cream/55 px-4 shadow-[0_12px_40px_-18px_rgba(58,36,48,0.22)] backdrop-blur-2xl sm:px-5 supports-[backdrop-filter]:bg-cream/40"
+                                    : "h-20 rounded-none border border-transparent bg-cream/15 px-2 shadow-none backdrop-blur-md sm:px-4 supports-[backdrop-filter]:bg-cream/10"
                         )}
                     >
-                        <Logo tone="dark" />
+                        <Logo
+                            tone="dark"
+                            className={cn(
+                                "transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]",
+                                (scrolled || pathname !== "/") && !menuOpen &&
+                                    "[&_span.relative]:!h-9 [&_span.relative]:!w-9 [&_.font-display]:!text-[13px] [&_.font-display]:!leading-tight"
+                            )}
+                        />
 
                         <nav className="hidden items-center gap-1 xl:flex" aria-label="Primary">
                             {STORY_LINKS.map((link) => {
@@ -123,7 +134,7 @@ export default function Navbar() {
                                         aria-current={pathname === link.href ? "page" : undefined}
                                         href={link.href}
                                         className={cn(
-                                            "relative whitespace-nowrap px-2.5 py-2 text-sm font-semibold tracking-wide transition-colors duration-300",
+                                            "relative whitespace-nowrap px-2.5 py-1.5 text-[13px] font-semibold tracking-wide transition-colors duration-300",
                                             isActive ? "text-plum" : "text-plum/80 hover:text-copper-text"
                                         )}
                                     >
@@ -131,7 +142,7 @@ export default function Navbar() {
                                         {isActive && (
                                             <motion.span
                                                 layoutId="nav-underline"
-                                                className="absolute inset-x-3 bottom-0 h-px rounded-full bg-copper"
+                                                className="absolute inset-x-2 bottom-0 h-px rounded-full bg-copper"
                                                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
                                             />
                                         )}
@@ -140,11 +151,12 @@ export default function Navbar() {
                             })}
                         </nav>
 
-                        <div className="flex items-center gap-2.5">
+                        <div className={cn("flex items-center", scrolled && !menuOpen ? "gap-1.5" : "gap-2.5")}>
                             <a
                                 href={CLINIC.phoneHref}
                                 className={cn(
-                                    "hidden h-11 w-11 place-items-center rounded-full border transition-colors 2xl:grid",
+                                    "hidden place-items-center rounded-full border transition-colors 2xl:grid",
+                                    scrolled && !menuOpen ? "h-9 w-9" : "h-11 w-11",
                                     menuOpen
                                         ? "border-cream/25 text-cream hover:border-gild hover:text-gild"
                                         : "border-plum/20 text-plum hover:border-copper hover:text-copper-text"
