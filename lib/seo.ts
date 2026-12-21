@@ -5,11 +5,20 @@ import { CLINIC } from "./clinic";
 function resolveSiteUrl(): string | undefined {
     const raw = process.env.SITE_URL?.trim();
 
-    if (!raw) return undefined;
+    if (!raw) {
+        if (
+            process.env.VERCEL_ENV === "production" &&
+            process.env.SITE_INDEXING_ENABLED === "true"
+        ) {
+            throw new Error("Production indexing requires SITE_URL.");
+        }
+        return undefined;
+    }
 
     const url = new URL(raw);
 
     if (
+        !/^https:\/\/[^/?#\\\s@]+\/?$/i.test(raw) ||
         url.protocol !== "https:" ||
         url.username ||
         url.password ||
@@ -28,6 +37,8 @@ function resolveSiteUrl(): string | undefined {
 export const SITE_URL = resolveSiteUrl();
 
 export const SITE_INDEXING_ENABLED =
+    process.env.VERCEL_ENV === "production" &&
+    process.env.NODE_ENV === "production" &&
     Boolean(SITE_URL) &&
     process.env.SITE_INDEXING_ENABLED === "true";
 
