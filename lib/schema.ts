@@ -38,7 +38,8 @@ export function getClinicSchema() {
                         opens: row.opens,
                         closes: row.closes,
                     })),
-                hasMap: CLINIC.mapsDirectionsUrl,
+                areaServed: { "@type": "City", name: CLINIC.city },
+                employee: { "@id": `${SITE_URL}/about#doctor` },
                 image: absoluteUrl(
                     CLINIC_MEDIA.receptionWide
                 ),
@@ -70,7 +71,17 @@ export function getDoctorSchema() {
         "@type": "Person",
         "@id": `${SITE_URL}/about#doctor`,
         name: doctor.name,
-        jobTitle: doctor.designation,
+        jobTitle: doctor.additionalDesignations,
+        description: `${doctor.name}, ${doctor.qualifications}. ${doctor.experience}.`,
+        identifier: {
+            "@type": "PropertyValue",
+            propertyID: "Professional registration",
+            value: doctor.registrationNumber,
+        },
+        hasCredential: doctor.qualifications.split("·").map(qualification => ({
+            "@type": "EducationalOccupationalCredential",
+            name: qualification.trim(),
+        })),
         url: absoluteUrl("/about"),
         image: absoluteUrl(
             CLINIC_MEDIA.doctorPortrait

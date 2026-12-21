@@ -323,6 +323,9 @@ check("Structured clinic address and hours are consistent", () => {
     );
 
     assert.ok(clinic);
+    assert.equal(clinic.employee["@id"], getDoctorSchema()["@id"]);
+    assert.equal(clinic.areaServed.name, CLINIC.city);
+    assert.equal(clinic.medicalSpecialty, undefined);
 
     assert.deepEqual(clinic.address, {
         "@type": "PostalAddress",
@@ -380,8 +383,13 @@ check("SEO and doctor schema consume centralized data", () => {
 
     assert.equal(
         doctor.jobTitle,
-        CLINIC.doctor.designation
+        CLINIC.doctor.additionalDesignations
     );
+    assert.equal(doctor["@type"], "Person");
+    assert.equal(doctor.worksFor["@id"], "https://example.com/#clinic");
+    assert.equal(doctor.identifier.value, CLINIC.doctor.registrationNumber);
+    assert.deepEqual(doctor.hasCredential.map(item => item.name), ["BHMS", "PGDAM"]);
+    assert.equal(doctor.medicalSpecialty, undefined);
 
     assert.equal(
         doctor.image,

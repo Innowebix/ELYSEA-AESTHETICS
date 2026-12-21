@@ -47,7 +47,7 @@ const questionMetadata: Record<string, QuestionMeta> = {
     "Who is the doctor at Elysèa?": {
         topic: "consultation",
         keywords:
-            "doctor physician dermatologist qualification experience practitioner",
+            "doctor cosmetologist trichologist qualification experience practitioner",
         href: "/about",
         label: "Meet your doctor",
     },
