@@ -1,6 +1,7 @@
 import { SITE_URL } from "@/lib/seo";
 import { CLINIC } from "@/lib/clinic";
 import Navbar from "@/components/navbar";
+import MobileContactBar from "@/components/mobile-contact-bar";
 import { STORY_LINKS } from "@/lib/story";
 import Footer from "@/components/footer";
 import type { Metadata, Viewport } from "next";
@@ -93,7 +94,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                 </ul>
                             </nav>
                         </noscript>
-                        <div id="page-content">
+                        <div id="page-content" className="pb-[calc(3.625rem+env(safe-area-inset-bottom))] md:pb-0">
                             <main id="main-content" tabIndex={-1} className="relative">
                                 {children}
                             </main>
@@ -102,6 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                     </div>
 					<Atmosphere />
                 </SmoothScroll>
+                <MobileContactBar />
                 <div className="grain" aria-hidden="true" />
             </body>
         </html>

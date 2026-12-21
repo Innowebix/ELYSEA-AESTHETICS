@@ -153,6 +153,13 @@ async function checkPage(route) {
             fail(`Missing main landmark: ${route}`);
         }
 
+        if (!html.includes('href="/contact#appointment"')) {
+            fail(`Missing appointment link: ${route}`);
+        }
+        if (route === "/contact" && !html.includes('id="appointment"')) {
+            fail("Missing appointment section on Contact");
+        }
+
         if (protectedMode) {
             const meta = html.match(/<meta\b[^>]*>/gi) || [];
 

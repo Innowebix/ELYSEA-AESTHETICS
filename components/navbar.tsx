@@ -348,7 +348,7 @@ export default function Navbar() {
                         transition={{ ease: EASE_OUT, duration: reducedMotion ? 0 : 0.4 }}
                         onClick={() => scrollTo("#main-content")}
                         aria-label="Back to top"
-                        className="fixed bottom-6 right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-gild/40 bg-plum text-cream shadow-lift transition-colors hover:bg-copper-text"
+                        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-6 z-40 grid h-12 w-12 place-items-center rounded-full border border-gild/40 bg-plum text-cream shadow-lift transition-colors hover:bg-copper-text md:bottom-6"
                     >
                         <ArrowUp className="h-5 w-5" />
                     </motion.button>

@@ -35,15 +35,15 @@ const eyebrow =
     "text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-text";
 
 const whatsappUrl = createWhatsAppUrl(
-    `Hello ${CLINIC.name}, I would like to enquire about a consultation.`
+    `Hello ${CLINIC.name}, I would like to request an appointment.`
 );
 
 const contactMethods = [
     {
         number: "01",
-        title: "Start a conversation.",
+        title: "Request an appointment.",
         label: "WhatsApp",
-        description: "Enquire about treatments and consultations.",
+        description: "Message us on WhatsApp to confirm availability.",
         href: whatsappUrl,
         external: true,
         icon: MessageCircle,
@@ -268,8 +268,10 @@ export default function ContactPage() {
             {/* 02 — Integrated concierge communication panel */}
 
             <section
-                aria-label="Contact our clinic"
-                className={styles.concierge}
+                id="appointment"
+                tabIndex={-1}
+                aria-label="Request an appointment"
+                className={`${styles.concierge} scroll-mt-28`}
             >
 
                 <div className={container}>
