@@ -21,9 +21,9 @@ import VisitDetails from "./visit-details";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = createPageMetadata({
-    title: `Contact Us | ${CLINIC.name}`,
+    title: `Contact ${CLINIC.name} in Zadeshwar, ${CLINIC.city}`,
     description:
-        `Contact ${CLINIC.name} in ${CLINIC.cityRegion} for consultation enquiries, treatment information, opening hours and directions.`,
+        `Request an appointment at ${CLINIC.name} in Zadeshwar, ${CLINIC.city}. Find opening hours, directions and contact details for calls and WhatsApp.`,
     pathname: "/contact",
     indexable: true,
 });

@@ -20,9 +20,9 @@ import styles from "./about.module.css";
 const doctor = CLINIC.doctor;
 
 export const metadata: Metadata = createPageMetadata({
-    title: `About Us | ${CLINIC.name}`,
+    title: `${doctor.name} – Cosmetologist in ${CLINIC.city} | Elysèa`,
     description:
-        `Meet ${doctor.name} and discover the approach to skin, hair and aesthetic care at ${CLINIC.name} in ${CLINIC.cityRegion}.`,
+        `Meet ${doctor.name}, ${doctor.qualifications}, Cosmetologist and Trichologist with ${doctor.experienceYears}+ years of experience. Visit ${CLINIC.name} in ${CLINIC.city}.`,
     pathname: "/about",
     indexable: true,
 });

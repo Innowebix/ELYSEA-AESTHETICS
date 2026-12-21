@@ -21,8 +21,8 @@ import {
 import styles from "./treatments.module.css";
 
 export const metadata: Metadata = createPageMetadata({
-    title: `Treatments & Services | ${CLINIC.name}`,
-    description: `Explore skin, hair, laser, medical facial and aesthetic services at ${CLINIC.name} in ${CLINIC.cityRegion}.`,
+    title: `Skin, Hair & Laser Treatments in ${CLINIC.city} | Elysèa`,
+    description: `Explore skin, hair and laser treatments at ${CLINIC.name} in ${CLINIC.city}, including acne care, hair fall assessment, laser hair reduction and facials.`,
     pathname: "/treatments",
 });
 
