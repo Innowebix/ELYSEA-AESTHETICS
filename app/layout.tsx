@@ -9,6 +9,8 @@ import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import Atmosphere from "@/components/atmosphere";
+import Script from "next/script";
+// import { GoogleTagManager } from '@next/third-parties/google'
 
 const display = Fraunces({
     subsets: ["latin"],
@@ -25,20 +27,20 @@ const sans = Manrope({
 
 export const metadata: Metadata = {
     metadataBase: SITE_URL ? new URL(SITE_URL) : undefined,
-	title: `${CLINIC.name} | Skin, Hair & Laser Care in ${CLINIC.city}`,
-	description:
-		`Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact the clinic directly for service details and availability.`,
+    title: `${CLINIC.name} | Skin, Hair & Laser Care in ${CLINIC.city}`,
+    description:
+        `Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact the clinic directly for service details and availability.`,
     keywords: [
-		CLINIC.name,
-		`skin clinic ${CLINIC.city}`,
-		`hair clinic ${CLINIC.city}`,
-		`laser clinic ${CLINIC.city}`,
-		`aesthetic clinic ${CLINIC.region}`,
+        CLINIC.name,
+        `skin clinic ${CLINIC.city}`,
+        `hair clinic ${CLINIC.city}`,
+        `laser clinic ${CLINIC.city}`,
+        `aesthetic clinic ${CLINIC.region}`,
     ],
     openGraph: {
-		title: `${CLINIC.name} | ${CLINIC.city}`,
+        title: `${CLINIC.name} | ${CLINIC.city}`,
         description:
-			`Skin, cosmetic, facial, hair, laser and minor-procedure services in ${CLINIC.cityRegion}. Contact ${CLINIC.name} for enquiries.`,
+            `Skin, cosmetic, facial, hair, laser and minor-procedure services in ${CLINIC.cityRegion}. Contact ${CLINIC.name} for enquiries.`,
         type: "website",
         locale: "en_IN",
     },
@@ -53,15 +55,28 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="en" className={`${display.variable} ${sans.variable}`}>
+
             <body>
-				<a
-					href="#main-content"
+                <Script
+                    async
+                    src="https://www.googletagmanager.com/gtm.js?id=GTM-TM8W8CM3"
+                />
+
+                <Script id="google-tag-init" strategy="afterInteractive">
+                    {`
+                        window.dataLayer = window.dataLayer || [];
+                        function gtag(){dataLayer.push(arguments);}
+                        gtag('js', new Date());
+                    `}
+                </Script>
+                <a
+                    href="#main-content"
                     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"
                 >
-					Skip to main content
+                    Skip to main content
                 </a>
                 <SmoothScroll>
-					<div className="relative">
+                    <div className="relative">
                         <Navbar />
                         <noscript>
                             <style>{`
@@ -101,7 +116,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                             <Footer />
                         </div>
                     </div>
-					<Atmosphere />
+                    <Atmosphere />
                 </SmoothScroll>
                 <MobileContactBar />
                 <div className="grain" aria-hidden="true" />
