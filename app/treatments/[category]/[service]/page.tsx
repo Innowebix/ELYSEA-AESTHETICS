@@ -51,12 +51,16 @@ export async function generateMetadata({
     if (!treatment) notFound();
 
     const reviewed = getPublishableTreatmentContent(treatment.id);
+    const area = category === "hair" ? "Hair" : category === "cosmetic-procedures" ? "Skin" : "";
+    const serviceName = area && /^(LED Light Therapy|PRP (?:&|And) GFC Therapy)$/i.test(treatment.name)
+        ? `${treatment.name} for ${area}`
+        : treatment.name;
+
     return createPageMetadata({
-        title: reviewed?.seoTitle ?? `${treatment.name} in ${CLINIC.city} | ${CLINIC.name}`,
+        title: reviewed?.seoTitle ?? `${serviceName} in ${CLINIC.city} | ${CLINIC.name}`,
         description: reviewed?.seoDescription ??
-            `Enquire about ${treatment.name} at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact our clinic for information and availability.`,
+            `Enquire about ${serviceName} at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact our clinic for information and availability.`,
         pathname: treatment.href,
-        indexable: Boolean(reviewed),
     });
 }
 

@@ -1,3 +1,5 @@
+import { CLINIC_MEDIA } from "./clinic-media";
+
 export const TREATMENT_MEDIA: Readonly<
     Record<string, {
         src: string;
@@ -28,4 +30,10 @@ export const TREATMENT_MEDIA: Readonly<
         src: "/images/treatments/minor-procedures.jpg",
         position: "center",
     },
+};
+
+export const GUIDE_MEDIA = {
+    "skin-concern": TREATMENT_MEDIA["skin-concern"],
+    hair: TREATMENT_MEDIA.hair,
+    reception: { src: CLINIC_MEDIA.receptionWide, position: "center" },
 };

@@ -55,8 +55,7 @@ export function getReviewedTreatmentContent(
     return content;
 }
 
-// Only publish complete, reviewed entries. An empty registry keeps every
-// treatment available for enquiries but excluded from search and the sitemap.
+// Review controls medical guidance. Public catalogue entries remain searchable.
 export function getPublishableTreatmentContent(id: string) {
     const content = getReviewedTreatmentContent(id);
     if (!content?.seoTitle?.trim() || !content.seoDescription?.trim()) return undefined;

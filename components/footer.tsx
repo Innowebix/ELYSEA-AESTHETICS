@@ -33,7 +33,11 @@ import { TREATMENT_CATEGORIES } from "@/lib/treatments";
 
 const WHATSAPP_URL = createWhatsAppUrl();
 
-const NAVIGATION = STORY_LINKS;
+const NAVIGATION = [
+  ...STORY_LINKS,
+  { label: "Patient guides", href: "/insights" },
+  { label: "FAQs", href: "/faq" },
+];
 
 export default function Footer() {
   const { scrollTo, stop, start } = useSmoothScroll();

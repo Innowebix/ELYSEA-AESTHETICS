@@ -16,11 +16,10 @@ import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import styles from "./journal.module.css";
 
 export const metadata: Metadata = createPageMetadata({
-    title: `Insights | ${CLINIC.name}`,
+    title: `Skin & Hair Consultation Guides in Bharuch | ${CLINIC.name}`,
     description:
         `Explore clinic guides and informational articles from ${CLINIC.name} in ${CLINIC.cityRegion}.`,
     pathname: "/insights",
-    indexable: false,
 });
 
 export default function InsightsPage() {
@@ -83,16 +82,14 @@ export default function InsightsPage() {
                         </h1>
 
                         <p className={styles.mastheadSubtitle}>
-                            A little curiosity.
-                            A deeper understanding.
+                            Skin, hair and your first visit.
                         </p>
 
                         <p className="mx-auto mt-5 max-w-lg text-sm
                             leading-[1.85] text-plum/80 sm:text-[15px]">
 
-                            Discover clinic guides and information
-                            to help you explore our services and
-                            prepare for a conversation with Elysèa.
+                            Compare clinics, prepare questions about fees and follow-up,
+                            and plan your trip to Zadeshwar, Bharuch.
 
                         </p>
 

@@ -50,7 +50,7 @@ export async function generateMetadata({
     }
 
     return createPageMetadata({
-        title:
+        title: TREATMENT_EDITORIAL[slug]?.title ??
             `${category.name} Treatments in ${CLINIC.city} | ${CLINIC.name}`,
         description:
             TREATMENT_EDITORIAL[slug]?.description ??
@@ -76,19 +76,16 @@ const eyebrow =
 
 const consultationTopics = [
     {
-        number: "01",
         title: "Your concerns.",
         description:
             "Share your concerns, relevant history and what you would like to understand about the available treatments.",
     },
     {
-        number: "02",
         title: "Your options.",
         description:
             "Discuss treatment suitability, possible risks, alternatives and individual expectations with the clinician.",
     },
     {
-        number: "03",
         title: "Your next step.",
         description:
             "Ask about preparation, aftercare, availability and costs before deciding whether to proceed.",
@@ -171,7 +168,7 @@ export default async function CategoryPage({
                         </div>
 
                         <h1 className="mt-6 font-display text-[clamp(3.2rem,7vw,7.5rem)] font-medium leading-[0.98] tracking-[-0.055em]">
-                            {category.name}
+                            {editorial?.heading ?? category.name}
                         </h1>
 
                         <p className="mt-3 font-display text-[clamp(1.9rem,3.8vw,4rem)] italic leading-[1.15] tracking-[-0.035em] text-copper-text">
@@ -476,10 +473,10 @@ export default async function CategoryPage({
                             </p>
 
                             <Link
-                                href="/contact"
+                                href="/contact#travel"
                                 className="mt-7 inline-flex min-h-12 items-center gap-4 rounded-full border border-plum/25 px-6 py-3 text-sm font-semibold transition-colors hover:bg-plum hover:text-cream"
                             >
-                                Contact our clinic
+                                Plan your visit to {CLINIC.city}
 
                                 <ArrowUpRight
                                     aria-hidden="true"
@@ -491,14 +488,26 @@ export default async function CategoryPage({
 
                         <div className="lg:col-span-7">
 
-                            {consultationTopics.map((topic) => (
+                            {(slug === "skin-concern" || slug === "hair") && (
+                                <Link
+                                    href={slug === "hair"
+                                        ? "/insights/first-hair-consultation-bharuch"
+                                        : "/insights/choosing-a-skin-clinic-bharuch"}
+                                    className="mb-4 inline-flex min-h-12 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+                                >
+                                    {slug === "hair" ? "Prepare for your first hair consultation" : "How to choose a skin clinic"}
+                                    <ArrowUpRight aria-hidden="true" size={16} />
+                                </Link>
+                            )}
+
+                            {(editorial?.questions ?? consultationTopics).map((topic, index) => (
                                 <article
-                                    key={topic.number}
+                                    key={topic.title}
                                     className="grid grid-cols-[48px_1fr] gap-4 border-t border-plum/15 py-7 sm:grid-cols-[80px_1fr] sm:gap-7 sm:py-9"
                                 >
 
                                     <span className="font-display text-3xl italic text-copper-text sm:text-4xl">
-                                        {topic.number}
+                                        {String(index + 1).padStart(2, "0")}
                                     </span>
 
                                     <div>

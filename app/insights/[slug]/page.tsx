@@ -9,10 +9,10 @@ import {
 } from "lucide-react";
 
 import JsonLd from "@/components/json-ld";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getGuideSchema, getBreadcrumbSchema } from "@/lib/schema";
 import { createPageMetadata } from "@/lib/seo";
 import { CLINIC } from "@/lib/clinic";
-import { TREATMENT_MEDIA } from "@/lib/treatment-media";
+import { GUIDE_MEDIA } from "@/lib/treatment-media";
 
 import {
     getInsight,
@@ -45,7 +45,6 @@ export async function generateMetadata({
         description: article.excerpt,
         pathname: `/insights/${article.slug}`,
         type: "article",
-        indexable: false,
     });
 }
 
@@ -59,13 +58,11 @@ export default async function InsightPage({
 
     const related = getRelatedInsights(slug);
 
-    const cover =
-        slug === "exploring-the-elysea-treatment-collection"
-            ? TREATMENT_MEDIA["medical-facials"]
-            : undefined;
+    const cover = article.cover ? GUIDE_MEDIA[article.cover] : undefined;
 
     return (
         <div className="bg-porcelain text-plum">
+            <JsonLd data={getGuideSchema(article, cover?.src)} />
 
             <JsonLd
                 data={getBreadcrumbSchema([

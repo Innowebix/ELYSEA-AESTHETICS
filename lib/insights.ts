@@ -16,6 +16,7 @@ export interface InsightArticle {
     kind: "clinic-guide" | "medical";
     status: "draft" | "published";
     sections: readonly InsightSection[];
+    cover?: "skin-concern" | "hair" | "reception";
     review?: MedicalReview;
     links?: readonly {
         label: string;
@@ -25,54 +26,135 @@ export interface InsightArticle {
 
 export type InsightSummary = Pick<
     InsightArticle,
-    "slug" | "title" | "excerpt" | "category" | "kind"
+    "slug" | "title" | "excerpt" | "category" | "kind" | "cover"
 >;
 
 const ARTICLES: readonly InsightArticle[] = [
     {
-        slug: "exploring-the-elysea-treatment-collection",
-        title: "Exploring the Elysèa treatment collection",
-        excerpt:
-            "Discover how to browse our treatment categories, find individual services and contact our clinic for further information.",
+        slug: "choosing-a-skin-clinic-bharuch",
+        title: "Choosing a skin clinic in Bharuch",
+        excerpt: "Compare clinics for acne, scarring or pigmentation with questions about the clinician, consultation fees, photographs and follow-up.",
+        cover: "skin-concern",
         category: "Clinic Guides",
         kind: "clinic-guide",
         status: "published",
         sections: [
             {
-                heading: "Explore our treatment categories",
+                heading: "Start with the change you want to discuss",
                 paragraphs: [
-                    "The Elysèa website organizes available services into skin concerns, cosmetic procedures, medical facials, hair, laser and minor procedures.",
-                    "You can explore each category separately or browse the complete treatment directory.",
+                    "If you are comparing skin clinics in Bharuch, first write down the one question you want answered. For example, \u201cI have fewer breakouts now, but the marks still bother me. What are my options?\u201d That gives the clinic more information than a request for a facial.",
+                    "At Elys\u00e8a in Zadeshwar, the skin directory lists acne and acne scars together. Melasma and pigmentation have a separate listing. You can ask about both without deciding on a procedure when you book.",
                 ],
             },
             {
-                heading: "Find information about a service",
+                heading: "Find out who will see you",
                 paragraphs: [
-                    "Use the treatment directory to search for a service by name or filter the collection by category.",
-                    "Individual treatment pages provide direct links to enquire about the corresponding service.",
+                    "Ask for the name and qualifications of the person doing the consultation. If a procedure is proposed, ask who would perform it and who would answer questions afterwards.",
+                    "Our doctor profile lists Dr. Vrujal Mistry\u2019s qualifications and registration number. When comparing two clinics, check that the appointment you are offered is with the clinician you expect.",
                 ],
             },
             {
-                heading: "Connect with our clinic",
+                heading: "Compare the same costs",
                 paragraphs: [
-                    "Contact our clinic directly for information about treatment suitability, availability, costs and consultation enquiries.",
-                    "Our contact page provides telephone, WhatsApp, location and clinic opening information.",
+                    "A price for one session and a quote for a course are hard to compare. Ask each clinic for the consultation fee, what one session includes, whether follow-up is charged separately and when the plan would be reassessed.",
+                    "If you are offered a package, ask for the total price in writing and what happens to unused sessions if you decide to stop.",
+                ],
+            },
+            {
+                heading: "Ask how photographs are used",
+                paragraphs: [
+                    "If you want to show earlier photographs, you can bring them to the visit. Before agreeing to new photographs, ask how they will be stored and whether permission for publicity is separate from permission to document your care.",
                 ],
             },
         ],
         links: [
+            { label: "Skin treatments in Bharuch", href: "/treatments/skin-concern" },
+            { label: "Meet Dr. Vrujal Mistry", href: "/about" },
+            { label: "Enquire about a visit", href: "/contact#appointment" },
+        ],
+    },
+    {
+        slug: "first-hair-consultation-bharuch",
+        title: "Your first hair consultation in Bharuch",
+        excerpt: "What to ask when booking for hair fall, thinning or dandruff, what to bring and how to compare a quoted course of visits.",
+        cover: "hair",
+        category: "Clinic Guides",
+        kind: "clinic-guide",
+        status: "published",
+        sections: [
             {
-                label: "Explore treatments",
-                href: "/treatments",
+                heading: "Book around your concern",
+                paragraphs: [
+                    "You can ask for a hair and scalp consultation even if you do not know which service to select. A useful first message is \u201cI\u2019d like to discuss hair fall. What is the consultation fee, who will see me and which appointments are available?\u201d",
+                    "The Elys\u00e8a hair directory includes hair fall diagnosis, hair loss treatment, dandruff care and alopecia management. If more than one listing seems relevant, describe the concern in your own words.",
+                ],
             },
             {
-                label: "Frequently asked questions",
-                href: "/faq",
+                heading: "Make a short timeline",
+                paragraphs: [
+                    "Note when you first noticed a change, which areas you want to discuss and what you have already tried. If you have dated photographs, earlier reports or prescriptions, bring them along. You can keep personal records for the consultation instead of attaching them to a booking message.",
+                ],
             },
             {
-                label: "Contact our clinic",
-                href: "/contact",
+                heading: "Ask what the appointment covers",
+                paragraphs: [
+                    "An enquiry about hair loss and a booking for a specific procedure are different requests. If you have seen PRP, GFC or microneedling advertised, ask the clinician what each option would involve, why it might be suggested and what alternatives you could consider.",
+                    "Ask what can be decided at the first visit and whether any further assessment would be quoted separately.",
+                ],
             },
+            {
+                heading: "Plan for the full cost of follow-up",
+                paragraphs: [
+                    "Make a note of the proposed number of visits, the interval between them, the expected review date and the cost of each visit. If you travel to Bharuch, include return travel and time away from work when comparing plans.",
+                ],
+            },
+        ],
+        links: [
+            { label: "Explore hair and scalp services", href: "/treatments/hair" },
+            { label: "Check appointment availability", href: "/contact#appointment" },
+            { label: "Plan travel to Bharuch", href: "/contact#travel" },
+        ],
+    },
+    {
+        slug: "visiting-bharuch-for-a-consultation",
+        title: "Travelling to Bharuch for a consultation",
+        excerpt: "Plan a visit to Elys\u00e8a in Zadeshwar from another city, confirm your slot and work out how many return journeys to budget for.",
+        cover: "reception",
+        category: "Clinic Guides",
+        kind: "clinic-guide",
+        status: "published",
+        sections: [
+            {
+                heading: "Check the destination first",
+                paragraphs: [
+                    "Elys\u00e8a\u2019s clinic is in Zadeshwar, Bharuch, Gujarat. The departure cities on our directions page are starting points for travel to this clinic. Choose the city you are leaving from, then replace the city centre with your exact departure point in Google Maps.",
+                ],
+            },
+            {
+                heading: "If you are planning a day trip",
+                paragraphs: [
+                    "From Ankleshwar, Surat or Vadodara, check both legs of the journey for your preferred day. Before arranging transport, ask the clinic to confirm the appointment time, how early to arrive and how long to allow for the consultation.",
+                    "If your return time is fixed, tell the clinic before accepting a slot. A message requesting a time does not confirm the appointment.",
+                ],
+            },
+            {
+                heading: "If you are booking a longer journey",
+                paragraphs: [
+                    "From Anand, Nadiad, Ahmedabad or Mumbai, check your arrival point as well as the route to the clinic. If you travel by train or bus, allow time for the local journey to Zadeshwar. Ask whether the first visit is for consultation only before making plans for the rest of the day.",
+                ],
+            },
+            {
+                heading: "A message you can use",
+                paragraphs: [
+                    "\u201cI\u2019m travelling from [city] for a skin or hair consultation on [date]. Could you confirm the address, available times, consultation fee and expected visit duration? My return journey is booked for [time].\u201d",
+                    "Before leaving the clinic, ask when a follow-up decision will be made and which visits would require you to travel back to Bharuch.",
+                ],
+            },
+        ],
+        links: [
+            { label: "Choose your starting city", href: "/contact#travel" },
+            { label: "Check clinic hours", href: "/contact#visit" },
+            { label: "View the clinic gallery", href: "/our-clinic" },
         ],
     },
     {
@@ -129,7 +211,8 @@ export function isPublishableInsight(
 
     if (
         article.kind === "medical" &&
-        !hasValidMedicalReview(article.review)
+        (!article.review || !hasValidMedicalReview(article.review) ||
+            article.review.reviewedOn > new Date().toISOString().slice(0, 10))
     ) {
         return false;
     }
@@ -169,12 +252,13 @@ export function getPublishedInsights(): readonly InsightArticle[] {
 
 export function getInsightSummaries(): InsightSummary[] {
     return getPublishedInsights().map(
-        ({ slug, title, excerpt, category, kind }) => ({
+        ({ slug, title, excerpt, category, kind, cover }) => ({
             slug,
             title,
             excerpt,
             category,
             kind,
+            cover,
         })
     );
 }

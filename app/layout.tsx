@@ -9,8 +9,7 @@ import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import Atmosphere from "@/components/atmosphere";
-import Script from "next/script";
-// import { GoogleTagManager } from '@next/third-parties/google'
+import { GoogleTagManager } from "@next/third-parties/google";
 
 const display = Fraunces({
     subsets: ["latin"],
@@ -57,18 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" className={`${display.variable} ${sans.variable}`}>
 
             <body>
-                <Script
-                    async
-                    src="https://www.googletagmanager.com/gtm.js?id=GTM-TM8W8CM3"
-                />
-
-                <Script id="google-tag-init" strategy="afterInteractive">
-                    {`
-                        window.dataLayer = window.dataLayer || [];
-                        function gtag(){dataLayer.push(arguments);}
-                        gtag('js', new Date());
-                    `}
-                </Script>
+                <GoogleTagManager gtmId="GTM-TM8W8CM3" />
                 <a
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"

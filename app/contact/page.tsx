@@ -369,6 +369,47 @@ export default function ContactPage() {
 
             <VisitDetails />
 
+            <section id="travel" aria-labelledby="travel-title" className="scroll-mt-28 bg-cream py-16 sm:py-24">
+                <div className={`${container} grid gap-9 lg:grid-cols-2 lg:gap-16`}>
+                    <div>
+                        <p className={eyebrow}>Visiting from another city</p>
+                        <h2 id="travel-title" className="mt-5 font-display text-4xl tracking-tight sm:text-5xl">
+                            Plan your trip to {CLINIC.city}.
+                        </h2>
+                        <p className="mt-5 max-w-lg text-sm leading-7 text-plum/80">
+                            Our clinic is at {CLINIC.address1}, {CLINIC.city}.
+                            Before you travel, confirm your appointment and ask how long to allow
+                            for the visit and whether you may need to return for follow-up.
+                        </p>
+                        <Link href="/insights/visiting-bharuch-for-a-consultation"
+                            className="mt-4 block text-sm font-semibold underline underline-offset-4">
+                            What to check before booking return travel
+                        </Link>
+                        <a href={createWhatsAppUrl("Hello, I am travelling to Bharuch. Could you confirm an appointment time and how long to allow for my visit?")}
+                            className="mt-4 inline-flex min-h-12 items-center gap-2 font-semibold underline underline-offset-4">
+                            Check availability on WhatsApp <ArrowUpRight aria-hidden="true" size={16} />
+                        </a>
+                    </div>
+                    <div>
+                        <h3 className="font-display text-2xl">Get directions from your city</h3>
+                        <p className="mt-2 text-sm leading-6 text-plum/80">
+                            Choose a starting city in Google Maps, then adjust the departure point for your route.
+                        </p>
+                        <ul className="mt-5 grid gap-x-6 sm:grid-cols-2">
+                            {["Ankleshwar", "Surat", "Vadodara", "Anand", "Nadiad", "Ahmedabad", "Mumbai"].map(city => (
+                                <li key={city} className="border-t border-plum/15">
+                                    <a href={`${CLINIC.mapsDirectionsUrl}&origin=${encodeURIComponent(city + (city === "Mumbai" ? ", Maharashtra" : ", Gujarat"))}`}
+                                        aria-label={`Directions from ${city} to ${CLINIC.name} in ${CLINIC.city}`}
+                                        className="flex min-h-14 items-center justify-between gap-2 text-sm font-semibold hover:text-copper-text">
+                                        {city} <ArrowUpRight aria-hidden="true" size={16} />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
             {/* 04 — Before your consultation */}
 
             <section

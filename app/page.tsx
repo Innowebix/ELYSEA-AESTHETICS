@@ -1,3 +1,4 @@
+import { CLINIC } from "@/lib/clinic";
 import TreatmentCinema from "@/components/treatment-cinema";
 import JsonLd from "@/components/json-ld";
 import { getClinicSchema } from "@/lib/schema";
@@ -13,7 +14,7 @@ import {
 } from "@/components/home-sections";
 
 export const metadata: Metadata = createPageMetadata({
-    title: `${SITE_NAME} | Skin, Hair & Laser Care in Bharuch`,
+    title: `Skin & Hair Clinic in ${CLINIC.city} | ${SITE_NAME}`,
     description: SITE_DESCRIPTION,
     pathname: "/",
 });

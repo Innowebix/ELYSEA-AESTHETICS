@@ -2,18 +2,14 @@ import { CLINIC_MEDIA } from "./clinic-media";
 import type { Metadata } from "next";
 import { CLINIC } from "./clinic";
 
-function resolveSiteUrl(): string | undefined {
-    const raw = process.env.SITE_URL?.trim();
+const productionOrigin = "https://www.elyseaaesthetics.in";
+const isProduction =
+    process.env.VERCEL_ENV === "production" &&
+    process.env.NODE_ENV === "production";
 
-    if (!raw) {
-        if (
-            process.env.VERCEL_ENV === "production" &&
-            process.env.SITE_INDEXING_ENABLED === "true"
-        ) {
-            throw new Error("Production indexing requires SITE_URL.");
-        }
-        return undefined;
-    }
+function resolveSiteUrl(): string | undefined {
+    const raw = process.env.SITE_URL?.trim() || (isProduction ? productionOrigin : undefined);
+    if (!raw) return undefined;
 
     const url = new URL(raw);
 
@@ -36,16 +32,16 @@ function resolveSiteUrl(): string | undefined {
 
 export const SITE_URL = resolveSiteUrl();
 
+// Preview builds stay noindex even when they inherit production settings.
 export const SITE_INDEXING_ENABLED =
-    process.env.VERCEL_ENV === "production" &&
-    process.env.NODE_ENV === "production" &&
-    Boolean(SITE_URL) &&
-    process.env.SITE_INDEXING_ENABLED === "true";
+    isProduction && Boolean(SITE_URL) &&
+    (process.env.SITE_INDEXING_ENABLED === "true" ||
+        (process.env.SITE_INDEXING_ENABLED === undefined && SITE_URL === productionOrigin));
 
 export const SITE_NAME = CLINIC.name;
 
 export const SITE_DESCRIPTION =
-    `Explore skin, cosmetic, facial, hair, laser and minor-procedure services at ${SITE_NAME} in ${CLINIC.cityRegion}.`;
+    `Visit ${SITE_NAME} in Zadeshwar, ${CLINIC.cityRegion} for acne, pigmentation and hair fall consultations. Get directions or request an appointment.`;
 
 export const SOCIAL_IMAGE =
     CLINIC_MEDIA.receptionWide;

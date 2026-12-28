@@ -257,7 +257,7 @@ check("Configured image assets exist", () => {
 });
 
 check("Shared FAQ content is complete", () => {
-    assert.equal(FAQS.length, 6);
+    assert.equal(FAQS.length, 12);
 
     assert.equal(
         new Set(FAQS.map(item => item.question)).size,
@@ -408,6 +408,36 @@ check("SEO and doctor schema consume centralized data", () => {
     assert.equal(SITE_INDEXING_ENABLED, false);
 });
 
+
+check("Production defaults, explicit pause and preview protection", () => {
+    const modulePath = require.resolve("../lib/seo.ts");
+    const original = process.env;
+    const cached = require.cache[modulePath];
+    const origin = "https://www.elyseaaesthetics.in";
+    function read(overrides) {
+        process.env = { ...original, NODE_ENV: "production", VERCEL_ENV: "production" };
+        delete process.env.SITE_URL;
+        delete process.env.SITE_INDEXING_ENABLED;
+        Object.assign(process.env, overrides);
+        delete require.cache[modulePath];
+        return require(modulePath);
+    }
+    try {
+        const production = read({});
+        assert.equal(production.SITE_URL, origin);
+        assert.equal(production.SITE_INDEXING_ENABLED, true);
+        assert.equal(read({ SITE_INDEXING_ENABLED: "false" }).SITE_INDEXING_ENABLED, false);
+        assert.equal(read({ SITE_URL: "https://example.com" }).SITE_INDEXING_ENABLED, false);
+        assert.equal(read({
+            VERCEL_ENV: "preview", SITE_URL: origin, SITE_INDEXING_ENABLED: "true",
+        }).SITE_INDEXING_ENABLED, false);
+        assert.equal(read({ NODE_ENV: "development" }).SITE_INDEXING_ENABLED, false);
+        assert.throws(() => read({ SITE_URL: origin + "/path" }), /HTTPS origin/);
+    } finally {
+        process.env = original;
+        require.cache[modulePath] = cached;
+    }
+});
 
 console.log("\n========== CLINIC DATA SUMMARY ==========");
 console.log("Passed checks: " + passed);

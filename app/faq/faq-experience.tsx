@@ -83,6 +83,42 @@ const questionMetadata: Record<string, QuestionMeta> = {
         href: "/contact",
         label: "Enquire about pricing",
     },
+    "How do I choose a skin clinic in Bharuch?": {
+        topic: "consultation",
+        keywords: "",
+        href: "/insights/choosing-a-skin-clinic-bharuch",
+        label: "Compare skin clinics",
+    },
+    "Which appointment should I request for hair fall?": {
+        topic: "consultation",
+        keywords: "",
+        href: "/insights/first-hair-consultation-bharuch",
+        label: "Prepare for a hair consultation",
+    },
+    "Can I ask about acne scars and pigmentation together?": {
+        topic: "treatments",
+        keywords: "",
+        href: "/treatments/skin-concern",
+        label: "Explore skin consultations",
+    },
+    "Is a WhatsApp enquiry a confirmed booking?": {
+        topic: "consultation",
+        keywords: "",
+        href: "/contact#appointment",
+        label: "Request an appointment",
+    },
+    "Where do I go if I am travelling from another city?": {
+        topic: "visit",
+        keywords: "",
+        href: "/contact#travel",
+        label: "Get directions to Bharuch",
+    },
+    "What should I check before booking return travel?": {
+        topic: "visit",
+        keywords: "",
+        href: "/insights/visiting-bharuch-for-a-consultation",
+        label: "Plan a trip to Bharuch",
+    },
 };
 
 const questions = FAQS.map((item) => ({

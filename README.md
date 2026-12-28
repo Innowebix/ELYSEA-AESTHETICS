@@ -106,18 +106,15 @@ Open http://localhost:3000.
 
 See .env.example for supported configuration.
 
-SITE_URL specifies the official HTTPS website origin.
+Vercel production builds default to https://www.elyseaaesthetics.in.
+With this origin, eligible pages are indexable unless explicitly disabled.
+Check for an existing SITE_INDEXING_ENABLED=false override in Vercel.
+Remove it or set it to true and rebuild when ready to publish.
+Set it to false and rebuild to pause indexing. The sitemap is then empty.
 
-SITE_INDEXING_ENABLED controls search indexing eligibility.
-
-The production domain has not yet been configured.
-
-Keep SITE_URL empty and SITE_INDEXING_ENABLED=false
-until a real production domain and publication approval
-are available.
-
-No production domain is required for local development
-or automated integration tests.
+Preview and local builds always emit noindex unless deliberately simulating
+Vercel production. The robots file permits crawling so that search engines
+can read noindex. Public treatment listings follow the site-wide indexing setting.
 
 Search-engine noindex directives are not access controls.
 Private preview environments should also use appropriate
@@ -138,6 +135,7 @@ In a separate terminal:
 
 For isolated local SEO tests only, use:
 
+    VERCEL_ENV=production
     SITE_URL=https://example.com
     SITE_INDEXING_ENABLED=true
 
@@ -160,7 +158,7 @@ Treatment information must be reviewed and approved
 by an appropriately authorized clinical professional
 before publication as medical guidance.
 
-Unapproved treatment pages remain restricted from indexing.
+Treatment pages without reviewed guidance show the enquiry version and remain eligible for indexing.
 
 Do not publish invented credentials, treatment outcomes,
 patient testimonials or unsupported medical claims.
@@ -192,7 +190,4 @@ Next.js linting dependency tree does not support ESLint 10.
 
 ## Deployment Status
 
-Production hosting and domain configuration are pending.
-
-Public search indexing must remain disabled until
-the production configuration has been approved.
+Verify the live sitemap at https://www.elyseaaesthetics.in/sitemap.xml after deployment.

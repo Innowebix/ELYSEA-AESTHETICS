@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import type { InsightSummary } from "@/lib/insights";
-import { TREATMENT_MEDIA } from "@/lib/treatment-media";
+import { GUIDE_MEDIA } from "@/lib/treatment-media";
 
 import styles from "@/app/insights/journal.module.css";
 
@@ -192,18 +192,17 @@ export default function InsightsDirectory({ articles }: Props) {
                                 className={styles.featuredPhoto}
                             >
 
-                                {featured.slug ===
-                                    "exploring-the-elysea-treatment-collection" ? (
+                                {featured.cover ? (
 
                                     <Image
-                                        src={TREATMENT_MEDIA["medical-facials"].src}
+                                        src={GUIDE_MEDIA[featured.cover].src}
                                         alt=""
                                         fill
                                         sizes="(min-width:1024px) 58vw, 100vw"
                                         className={styles.storyImage}
                                         style={{
                                             objectPosition:
-                                                TREATMENT_MEDIA["medical-facials"].position,
+                                                GUIDE_MEDIA[featured.cover].position,
                                         }}
                                     />
 

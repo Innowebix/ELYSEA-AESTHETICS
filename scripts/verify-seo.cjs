@@ -17,7 +17,6 @@ require.extensions[".ts"] = (module, file) => {
 };
 
 const treatments = require("../lib/treatments.ts");
-const { getPublishableTreatmentContent } = require("../lib/treatment-content.ts");
 const insights = require("../lib/insights.ts");
 
 if (!process.argv[2]) {
@@ -32,25 +31,17 @@ const server = process.env.TEST_BASE_URL || "http://localhost:3000";
 const indexable = [
     "/",
     "/about",
+    "/insights",
+    ...insights.getInsightRouteParams().map(({ slug }) => `/insights/${slug}`),
     "/contact",
     "/faq",
     "/our-clinic",
     "/treatments",
     ...treatments.TREATMENT_CATEGORIES.map(c => c.href),
-    ...treatments.ALL_TREATMENTS
-        .filter(t => getPublishableTreatmentContent(t.id))
-        .map(t => t.href),
+    ...treatments.ALL_TREATMENTS.map(t => t.href),
 ];
 
-const noindex = [
-    ...treatments.ALL_TREATMENTS
-        .filter(t => !getPublishableTreatmentContent(t.id))
-        .map(t => t.href),
-    "/insights",
-    ...insights.getInsightRouteParams().map(
-        a => `/insights/${a.slug}`
-    ),
-];
+const noindex = [];
 
 const invalid = [
     "/treatments/invalid-category",
@@ -184,6 +175,46 @@ async function main() {
         }
     }
 
+    const titles = treatments.ALL_TREATMENTS.map(({ href }) => {
+        const title = htmlByRoute.get(href).match(/<title>(.*?)<\/title>/i)?.[1];
+        assert.ok(title, "Missing treatment title on " + href);
+        return title;
+    });
+    assert.equal(new Set(titles).size, titles.length, "Duplicate treatment titles");
+
+    const retired = await fetch(server + "/insights/exploring-the-elysea-treatment-collection", {
+        redirect: "manual",
+        signal: AbortSignal.timeout(15000),
+    });
+    assert.equal(retired.status, 308);
+    assert.equal(new URL(retired.headers.get("location"), server).pathname, "/treatments");
+    await retired.arrayBuffer();
+
+    for (const guide of insights.getPublishedInsights()) {
+        const path = `/insights/${guide.slug}`;
+        const html = htmlByRoute.get(path);
+        const article = getSchemas(html).find(schema => schema["@type"] === "Article");
+        assert.equal(article?.mainEntityOfPage, canonicalUrl(path));
+        assert.equal(article?.headline, guide.title);
+        assert.ok(htmlByRoute.get("/insights").includes(`href="${path}"`));
+        for (const section of guide.sections) {
+            assert.ok(html.includes(section.heading), "Missing guide section on " + path);
+        }
+    }
+
+    // Follow ordinary rendered links from home, independently of the sitemap.
+    const reachable = new Set(["/"]);
+    for (const path of reachable) {
+        for (const match of htmlByRoute.get(path).matchAll(/<a\b[^>]*\shref="(\/[^"]*)"/gi)) {
+            const target = new URL(match[1], origin).pathname;
+            if (htmlByRoute.has(target)) reachable.add(target);
+        }
+    }
+    for (const path of indexable) {
+        assert.ok(reachable.has(path), "No crawlable link from home to " + path);
+    }
+    console.log("[PASS] Patient guides, retired URL and internal navigation");
+
     const sitemap = await request("/sitemap.xml");
 
     const sitemapUrls = Array.from(
@@ -213,6 +244,24 @@ async function main() {
 
     console.log("[PASS] robots.txt");
 
+    for (const bot of ["Googlebot", "OAI-SearchBot", "Bingbot"]) {
+        for (const path of indexable) {
+            const response = await fetch(server + path, {
+                headers: { "User-Agent": bot },
+                redirect: "manual",
+                signal: AbortSignal.timeout(15000),
+            });
+            const label = bot + " " + path;
+            assert.equal(response.status, 200, label);
+            assert.doesNotMatch(response.headers.get("x-robots-tag") || "", /noindex|none/i, label);
+            const body = (await response.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+            assert.equal(normalizePageUrl(getCanonical(body)), canonicalUrl(path), label);
+            assert.doesNotMatch(getMeta(body, "name", "robots") || "", /noindex|none/i, label);
+            assert.match(body, /<h1\b[^>]*>[\s\S]+?<\/h1>/i, label);
+        }
+        console.log("[PASS] Rendered pages for " + bot);
+    }
+
     const homepageSchemas = getSchemas(htmlByRoute.get("/"));
 
     assert.ok(
@@ -223,7 +272,34 @@ async function main() {
         )
     );
 
+    const clinic = homepageSchemas.flatMap(schema => schema["@graph"] || [])
+        .find(item => item["@type"] === "MedicalClinic");
+    assert.equal(clinic.address.addressLocality, "Bharuch");
+    assert.equal(clinic.geo["@type"], "GeoCoordinates");
+    assert.ok(Number.isFinite(clinic.geo.latitude) && Number.isFinite(clinic.geo.longitude));
+    assert.ok(clinic.hasMap.startsWith("https://"));
     console.log("[PASS] MedicalClinic structured data");
+
+    for (const [route, phrase] of [
+        ["/", "Skin & Hair Clinic in Bharuch"],
+        ["/treatments/skin-concern", "Skin Clinic in Bharuch"],
+        ["/treatments/hair", "Hair Clinic in Bharuch"],
+    ]) {
+        const html = htmlByRoute.get(route);
+        const title = html.match(/<title>(.*?)<\/title>/i)?.[1].replaceAll("&amp;", "&");
+        assert.ok(title?.includes(phrase), "Unexpected title on " + route);
+        if (route !== "/") assert.ok(html.includes('href="/contact#travel"'));
+    }
+    const contact = htmlByRoute.get("/contact");
+    assert.ok(contact.includes('id="travel"'));
+    const routes = [...contact.matchAll(/href="(https:\/\/www.google.com\/maps\/dir\/[^"]+)"/g)]
+        .map(match => new URL(match[1].replaceAll("&amp;", "&")).searchParams);
+    for (const city of ["Ankleshwar", "Surat", "Vadodara", "Anand", "Nadiad", "Ahmedabad", "Mumbai"]) {
+        assert.ok(routes.some(params => params.get("origin")?.startsWith(city + ",") &&
+            params.get("destination") === clinic.geo.latitude + "," + clinic.geo.longitude),
+            "Missing directions from " + city);
+    }
+    console.log("[PASS] Skin and hair titles and seven routes to Bharuch");
 
     const aboutSchemas = getSchemas(
         htmlByRoute.get("/about")

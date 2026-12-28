@@ -33,6 +33,30 @@ export const FAQS = [
     answer:
       `Prices are not listed on this website. Contact Elysèa directly at ${CLINIC.phone} to ask about current pricing.`,
   },
+  {
+    question: "How do I choose a skin clinic in Bharuch?",
+    answer: "Check who will examine your skin, their qualifications and what the consultation fee covers. For acne, scars or pigmentation, ask how the clinician compares options and how follow-up costs are explained.",
+  },
+  {
+    question: "Which appointment should I request for hair fall?",
+    answer: "Ask for a hair and scalp consultation. Tell the clinic whether you want to discuss shedding, thinning, patches or dandruff. You can request an appointment without selecting a procedure.",
+  },
+  {
+    question: "Can I ask about acne scars and pigmentation together?",
+    answer: "Mention both concerns when you contact the clinic. Ask how much time to reserve and whether a single consultation can cover both questions.",
+  },
+  {
+    question: "Is a WhatsApp enquiry a confirmed booking?",
+    answer: "Please wait for the clinic to confirm a date and time before travelling. Include your preferred day and whether you need a skin or hair consultation in your initial message.",
+  },
+  {
+    question: "Where do I go if I am travelling from another city?",
+    answer: "Appointments take place in Zadeshwar, Bharuch. Our directions page provides routes from Ankleshwar, Surat, Vadodara, Anand, Nadiad, Ahmedabad and Mumbai. Choose your starting city and adjust the departure address in Maps.",
+  },
+  {
+    question: "What should I check before booking return travel?",
+    answer: "Ask how long to allow for the visit, whether you are booking a consultation only and when another visit might be needed. Let the clinic know if you have a fixed train or bus departure.",
+  },
 ];
 
 export const MEDICAL_DISCLAIMER = {

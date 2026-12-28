@@ -1,3 +1,4 @@
+import type { InsightArticle } from "./insights";
 import { CLINIC_MEDIA } from "./clinic-media";
 import { CLINIC, HOURS } from "./clinic";
 import {
@@ -22,6 +23,12 @@ export function getClinicSchema() {
                 url: absoluteUrl("/"),
                 description: SITE_DESCRIPTION,
                 telephone: CLINIC.phone,
+                hasMap: CLINIC.mapsUrl,
+                geo: {
+                    "@type": "GeoCoordinates",
+                    latitude: CLINIC.coordinates.latitude,
+                    longitude: CLINIC.coordinates.longitude,
+                },
                 address: {
                     "@type": "PostalAddress",
                     streetAddress: CLINIC.streetAddress,
@@ -111,5 +118,27 @@ export function getBreadcrumbSchema(
             name: item.name,
             item: absoluteUrl(item.pathname),
         })),
+    };
+}
+
+export function getGuideSchema(article: InsightArticle, cover?: string) {
+    if (!SITE_URL) return null;
+
+    const url = absoluteUrl(`/insights/${article.slug}`);
+    return {
+        "@context": context,
+        "@type": "Article",
+        "@id": `${url}#article`,
+        mainEntityOfPage: url,
+        headline: article.title,
+        description: article.excerpt,
+        inLanguage: "en-IN",
+        image: absoluteUrl(cover ?? CLINIC_MEDIA.receptionWide),
+        publisher: {
+            "@type": "MedicalClinic",
+            "@id": `${SITE_URL}/#clinic`,
+            name: CLINIC.name,
+            url: absoluteUrl("/"),
+        },
     };
 }
