@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import JsonLd from "@/components/json-ld";
+import { CONSULTATIONS } from "@/lib/consultations";
 import { getPublishableTreatmentContent } from "@/lib/treatment-content";
 
 import { CLINIC } from "@/lib/clinic";
@@ -126,7 +127,9 @@ export default async function TreatmentPage({
     );
 
     const reviewed = getPublishableTreatmentContent(treatment.id);
+    const consultation = CONSULTATIONS[treatment.id];
     const questions = reviewed?.faqs ?? [
+        ...(consultation ? [{ question: consultation.question, answer: consultation.answer }] : []),
         {
             question: `Is ${treatment.name} suitable for me?`,
             answer:
@@ -411,10 +414,7 @@ export default async function TreatmentPage({
                                 font-medium leading-[1.05]
                                 tracking-[-0.045em]"
                         >
-                            Your concerns.
-                            <span className="block italic text-copper-text">
-                                Your individual care.
-                            </span>
+                            {reviewed ? treatment.name : consultation?.heading ?? "Your consultation"}
                         </h2>
 
                         <div className="mt-8 max-w-3xl space-y-5
@@ -450,15 +450,18 @@ export default async function TreatmentPage({
                                         </p>
                                     )}
                                 </>
-                            ) : <p>
-                                {treatment.name} is part of our
-                                {" "}{category.name.toLowerCase()}{" "}
-                                collection at {CLINIC.name}.
-                                A consultation provides an opportunity
-                                to understand your concerns and discuss
-                                whether this treatment is appropriate
-                                for you.
-                            </p>}
+                            ) : consultation && <p>{consultation.introduction}</p>}
+
+                            <p>
+                                Planning a visit to {CLINIC.city}? You can{" "}
+                                <Link className="font-semibold underline underline-offset-4" href="/about">
+                                    meet {CLINIC.doctor.name}
+                                </Link>{" "}
+                                or{" "}
+                                <Link className="font-semibold underline underline-offset-4" href="/contact#appointment">
+                                    request an appointment in Zadeshwar
+                                </Link>.
+                            </p>
 
                             <p>
                                 Treatment decisions should take into

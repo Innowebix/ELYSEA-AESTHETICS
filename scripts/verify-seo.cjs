@@ -17,6 +17,8 @@ require.extensions[".ts"] = (module, file) => {
 };
 
 const treatments = require("../lib/treatments.ts");
+const { CONSULTATIONS } = require("../lib/consultations.ts");
+const { getPublishableTreatmentContent } = require("../lib/treatment-content.ts");
 const insights = require("../lib/insights.ts");
 
 if (!process.argv[2]) {
@@ -112,6 +114,9 @@ async function request(route, status = 200) {
         `Unexpected status for ${route}`
     );
 
+    if (status === 200 && indexable.includes(route)) {
+        assert.doesNotMatch(response.headers.get("x-robots-tag") || "", /noindex|\bnone\b/i, route);
+    }
     return response.text();
 }
 
@@ -136,6 +141,13 @@ async function main() {
             );
 
             assert.ok(robots, `Missing robots metadata: ${route}`);
+            if (shouldIndex) {
+                for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+                    if (/^(robots|googlebot|bingbot)$/i.test(getAttribute(tag, "name") || "")) {
+                        assert.doesNotMatch(getAttribute(tag, "content") || "", /noindex|\bnone\b/i, route);
+                    }
+                }
+            }
 
             const directives = robots
                 .toLowerCase()
@@ -175,7 +187,18 @@ async function main() {
         }
     }
 
-    const titles = treatments.ALL_TREATMENTS.map(({ href }) => {
+    const introductions = new Set();
+    const titles = treatments.ALL_TREATMENTS.map(({ href, id }) => {
+        const guide = getPublishableTreatmentContent(id);
+        const introduction = guide?.overview ?? CONSULTATIONS[id]?.introduction;
+        const question = guide?.faqs?.[0]?.question ?? CONSULTATIONS[id]?.question;
+        const markup = htmlByRoute.get(href).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+        const text = markup.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&")
+            .replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+        assert.ok(introduction && text.includes(introduction), "Missing overview on " + href);
+        assert.ok(question && text.includes(question), "Missing question on " + href);
+        assert.ok(!introductions.has(introduction), "Repeated overview on " + href);
+        introductions.add(introduction);
         const title = htmlByRoute.get(href).match(/<title>(.*?)<\/title>/i)?.[1];
         assert.ok(title, "Missing treatment title on " + href);
         return title;
