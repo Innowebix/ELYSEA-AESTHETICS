@@ -29,6 +29,7 @@ import { Logo } from "@/components/primitives";
 import { useSmoothScroll } from "@/components/smooth-scroll";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import { MEDICAL_DISCLAIMER } from "@/lib/clinic-content";
+import { POLICY_LINKS } from "@/lib/policies";
 import { TREATMENT_CATEGORIES } from "@/lib/treatments";
 
 const WHATSAPP_URL = createWhatsAppUrl();
@@ -302,6 +303,16 @@ export default function Footer() {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-5">
+
+            {POLICY_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="inline-flex min-h-11 items-center transition-colors hover:text-gild"
+              >
+                {link.label}
+              </Link>
+            ))}
 
             <DialogTrigger asChild>
               <button

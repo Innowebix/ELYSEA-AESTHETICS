@@ -20,6 +20,9 @@ const treatments = require("../lib/treatments.ts");
 const { CONSULTATIONS } = require("../lib/consultations.ts");
 const { getPublishableTreatmentContent } = require("../lib/treatment-content.ts");
 const insights = require("../lib/insights.ts");
+const { POLICIES_APPROVED_ON, POLICY_LINKS } = require("../lib/policies.ts");
+
+const policyPaths = POLICY_LINKS.map(({ href }) => href);
 
 if (!process.argv[2]) {
     throw new Error(
@@ -39,11 +42,13 @@ const indexable = [
     "/faq",
     "/our-clinic",
     "/treatments",
+    ...(POLICIES_APPROVED_ON ? policyPaths : []),
     ...treatments.TREATMENT_CATEGORIES.map(c => c.href),
     ...treatments.ALL_TREATMENTS.map(t => t.href),
 ];
 
-const noindex = [];
+// Draft policies can be read on the live site, but must stay out of search.
+const noindex = POLICIES_APPROVED_ON ? [] : policyPaths;
 
 const invalid = [
     "/treatments/invalid-category",
@@ -343,6 +348,13 @@ async function main() {
     );
 
     console.log("[PASS] Doctor structured data");
+
+    for (const path of policyPaths) {
+        const html = htmlByRoute.get(path);
+        assert.doesNotMatch(html, /\[Clinic: /, "Unfilled gap on " + path);
+        assert.equal(html.includes("Draft under review"), !POLICIES_APPROVED_ON, "Wrong draft label on " + path);
+    }
+    console.log("[PASS] Policies have no unfilled gaps and the right status");
 
     const nestedRoutes = [
         ...treatments.TREATMENT_CATEGORIES.map(c => c.href),

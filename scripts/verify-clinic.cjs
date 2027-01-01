@@ -349,7 +349,7 @@ check("Structured clinic address and hours are consistent", () => {
         addressLocality: CLINIC.city,
         addressRegion: CLINIC.region,
         postalCode: CLINIC.pinCode,
-        addressCountry: CLINIC.country,
+        addressCountry: "IN",
     });
 
     assert.equal(

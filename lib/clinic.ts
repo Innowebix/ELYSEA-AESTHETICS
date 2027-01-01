@@ -15,6 +15,8 @@ import {
 const CITY = "Bharuch";
 const REGION = "Gujarat";
 const COUNTRY = "India";
+/** Two-letter country code, which Google asks for in structured data. */
+const COUNTRY_CODE = "IN";
 const PIN_CODE = "392011";
 
 const ADDRESS_LINE_1 =
@@ -59,6 +61,7 @@ export const CLINIC = {
   city: CITY,
   region: REGION,
   country: COUNTRY,
+  countryCode: COUNTRY_CODE,
 
   address1: ADDRESS_LINE_1,
   streetAddress: `${ADDRESS_LINE_1}, ${ADDRESS_LOCALITY}`,

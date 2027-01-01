@@ -11,7 +11,9 @@ import { SmoothScroll } from "@/components/smooth-scroll";
 import Overture from "@/components/overture";
 import { OVERTURE_SCRIPT } from "@/lib/overture";
 import Atmosphere from "@/components/atmosphere";
-import { GoogleTagManager } from "@next/third-parties/google";
+import AnalyticsConsent from "@/components/analytics-consent";
+
+const GTM_ID = "GTM-TM8W8CM3";
 
 const display = Fraunces({
     subsets: ["latin"],
@@ -64,7 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
             <body>
                 <script dangerouslySetInnerHTML={{ __html: OVERTURE_SCRIPT }} />
-                {isProduction && <GoogleTagManager gtmId="GTM-TM8W8CM3" />}
+                <AnalyticsConsent gtmId={GTM_ID} live={isProduction} />
                 <SmoothScroll>
                     <Overture />
                     <a

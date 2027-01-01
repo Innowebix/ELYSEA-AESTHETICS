@@ -40,7 +40,7 @@ export function getClinicSchema() {
                     addressLocality: CLINIC.city,
                     addressRegion: CLINIC.region,
                     postalCode: CLINIC.pinCode,
-                    addressCountry: CLINIC.country,
+                    addressCountry: CLINIC.countryCode,
                 },
                 openingHoursSpecification: HOURS
                     .filter((row) => !row.closed)

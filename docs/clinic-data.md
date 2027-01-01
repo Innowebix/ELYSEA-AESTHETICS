@@ -14,6 +14,11 @@ No database or external content API is required.
 - lib/clinic-media.ts: public clinic image paths.
 - lib/reviews.ts: patient reviews copied from Google.
 - lib/clinic-content.ts: shared FAQ and medical disclaimer.
+- lib/policies.ts: the date the clinic approved the privacy policy, cookie
+  policy and terms. Until it is set they are marked as drafts under review and
+  kept out of search and the sitemap.
+- lib/consent.ts: the visitor's answer about Google Analytics. Tag Manager
+  loads only after they accept. If a new tag or cookie is added, update app/cookies/page.tsx and app/privacy/page.tsx.
 - lib/travel.ts: starting cities and approximate drive times. These are
   places people travel from, not clinic locations.
 - lib/treatments.ts: derived treatment catalogue and routes.
