@@ -13,7 +13,7 @@
             #fbf7f1,
             transparent 65%
         ),
-        #f6efe7;
+        #f8f0ed;
 }
 
 .heroComposition {
@@ -26,21 +26,6 @@
     align-items: center;
     gap: 32px;
     padding: 55px 0 65px;
-}
-
-.watermark {
-    position: absolute;
-    z-index: -1;
-    top: 5%;
-    left: 48%;
-    transform: translateX(-50%);
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(8rem, 21vw, 21rem);
-    line-height: 1;
-    letter-spacing: -0.08em;
-    color: rgba(58, 36, 48, 0.04);
-    pointer-events: none;
-    user-select: none;
 }
 
 .heroContent {
@@ -56,21 +41,6 @@
     font-weight: 500;
     line-height: 0.99;
     letter-spacing: -0.06em;
-}
-
-.titleMask {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.1em;
-}
-
-.titleMask > span {
-    display: block;
-}
-
-.titleAccent {
-    color: #87452b;
-    font-style: italic;
 }
 
 .heroDescription {
@@ -98,132 +68,6 @@
     overflow: hidden;
     border-radius: 160px 160px 24px 24px;
     background: #e7dac8;
-}
-
-.heroImage {
-    object-fit: cover;
-    object-position: center;
-}
-
-.photoLighting {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(
-        0deg,
-        rgba(33, 18, 25, 0.78),
-        transparent 45%
-    );
-}
-
-.photoCaption {
-    position: absolute;
-    left: 28px;
-    bottom: 30px;
-    color: #fbf7f1;
-}
-
-.photoFooter {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 8px;
-    margin-top: 14px;
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: rgba(58, 36, 48, 0.78);
-}
-
-/* Integrated concierge panel */
-
-.concierge {
-    position: relative;
-    background: #3a2430;
-    color: #fbf7f1;
-}
-
-.contactGrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.contactMethod {
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 300px;
-    padding: 36px 30px;
-    border-right: 1px solid rgba(251, 247, 241, 0.15);
-    transition: background 300ms ease;
-}
-
-.contactMethod:first-child {
-    padding-left: 0;
-}
-
-.contactMethod:last-child {
-    border-right: 0;
-    padding-right: 0;
-}
-
-.contactMethod:hover {
-    background: rgba(251, 247, 241, 0.045);
-}
-
-.methodTop,
-.methodBottom {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-}
-
-.methodIcon {
-    display: grid;
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-    place-items: center;
-    border: 1px solid rgba(251, 247, 241, 0.25);
-    border-radius: 50%;
-    color: #e7c89b;
-    transition:
-        background 300ms ease,
-        color 300ms ease;
-}
-
-.contactMethod:hover .methodIcon {
-    background: #fbf7f1;
-    color: #3a2430;
-}
-
-.methodBottom {
-    margin-top: auto;
-    padding-top: 28px;
-}
-
-.methodBottom > span {
-    overflow-wrap: anywhere;
-}
-
-.methodArrow {
-    width: 19px;
-    height: 19px;
-    flex-shrink: 0;
-    transition: transform 350ms ease;
-}
-
-.contactMethod:hover .methodArrow {
-    transform: translate(3px, -3px);
-}
-
-.contactMethod:focus-visible {
-    outline: 2px solid #e7c89b;
-    outline-offset: -4px;
 }
 
 /* Visitor composition */
@@ -321,7 +165,7 @@
 .discoveryLink {
     display: grid;
     grid-template-columns:
-        40px minmax(0, 1fr) 48px;
+        minmax(0, 1fr) 48px;
     align-items: center;
     gap: 18px;
     padding: 26px 0;
@@ -334,7 +178,7 @@
 }
 
 .discoveryLink:hover {
-    color: #87452b;
+    color: #8a2f48;
 }
 
 .discoveryArrow {
@@ -354,113 +198,18 @@
     color: #fbf7f1;
 }
 
-.closing {
-    padding: 110px 0 120px;
-    background: radial-gradient(
-        ellipse at center,
-        #fbf7f1,
-        #f6efe7 75%
-    );
-}
-
 /* Keyboard accessibility */
 
 .discoveryLink:focus-visible,
 .heroActions a:focus-visible,
 .mapInvitation button:focus-visible,
 .mapFooter a:focus-visible {
-    outline: 2px solid #87452b;
+    outline: 2px solid #8a2f48;
     outline-offset: 5px;
 }
 
 .mapInvitation button:focus-visible {
     outline-color: #fbf7f1;
-}
-
-/* Purposeful motion */
-
-@media (prefers-reduced-motion: no-preference) {
-
-    .titleMask > span {
-        animation:
-            headlineArrival 1150ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .titleMask:nth-child(2) > span {
-        animation-delay: 160ms;
-    }
-
-    .heroDescription {
-        animation:
-            contentArrival 950ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            200ms both;
-    }
-
-    .heroActions {
-        animation:
-            contentArrival 950ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            320ms both;
-    }
-
-    .heroPhotograph {
-        animation:
-            photoArrival 1400ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .heroImage {
-        animation:
-            cameraSettle 2800ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-}
-
-@keyframes headlineArrival {
-    from {
-        opacity: 0;
-        transform: translateY(30%);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes contentArrival {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes photoArrival {
-    from {
-        opacity: 0.5;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes cameraSettle {
-    from {
-        transform: scale(1.045);
-    }
-
-    to {
-        transform: scale(1);
-    }
 }
 
 /* Tablet */
@@ -485,11 +234,6 @@
     .photoFrame {
         border-radius: 100px 100px 20px 20px;
         aspect-ratio: 3 / 4;
-    }
-
-    .contactMethod {
-        min-height: 300px;
-        padding: 28px 18px;
     }
 
     .visitComposition {
@@ -518,11 +262,6 @@
         grid-template-columns: 1fr;
         padding: 40px 0;
         gap: 35px;
-    }
-
-    .watermark {
-        top: 25px;
-        font-size: 26vw;
     }
 
     .heroTitle {
@@ -554,37 +293,6 @@
         border-radius: 110px 110px 22px 22px;
     }
 
-    .photoCaption {
-        left: 22px;
-        bottom: 22px;
-    }
-
-    .contactGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .contactMethod,
-    .contactMethod:first-child,
-    .contactMethod:last-child {
-        min-height: auto;
-        padding: 28px 0;
-        border-right: 0;
-        border-bottom: 1px solid rgba(251, 247, 241, 0.15);
-    }
-
-    .contactMethod:last-child {
-        border-bottom: 0;
-    }
-
-    .methodBottom {
-        padding-top: 24px;
-    }
-
-    .methodIcon {
-        width: 44px;
-        height: 44px;
-    }
-
     .mapFrame {
         min-height: 380px;
         border-radius: 4px 4px 22px 4px;
@@ -606,7 +314,7 @@
 
     .discoveryLink {
         grid-template-columns:
-            28px minmax(0, 1fr) 40px;
+            minmax(0, 1fr) 40px;
         gap: 12px;
         padding: 22px 0;
     }
@@ -616,24 +324,13 @@
         height: 40px;
     }
 
-    .closing {
-        padding: 70px 0 85px;
-    }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
 
-    .methodArrow,
-    .methodIcon,
-    .contactMethod,
     .discoveryLink,
     .discoveryArrow {
         transition: none;
-    }
-
-    .contactMethod:hover .methodArrow {
-        transform: none;
     }
 
 }

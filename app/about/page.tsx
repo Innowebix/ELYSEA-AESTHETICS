@@ -1,3 +1,5 @@
+import EnquiryBand from "@/components/enquiry-band";
+import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,7 +15,7 @@ import JsonLd from "@/components/json-ld";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import { createPageMetadata } from "@/lib/seo";
-import { getDoctorSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getDoctorSchema } from "@/lib/schema";
 
 import styles from "./about.module.css";
 
@@ -35,24 +37,24 @@ const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
 const eyebrow =
-    "text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-text";
+    "text-sm font-semibold text-wine";
 
 const consultationSteps = [
     {
         number: "01",
-        title: "Understanding.",
+        title: "Talk it through",
         description:
             "Begin by discussing your concerns, relevant medical history and personal expectations.",
     },
     {
         number: "02",
-        title: "Consideration.",
+        title: "Compare your options",
         description:
             "Explore suitable options, alternatives, potential risks and realistic expectations with the clinician.",
     },
     {
         number: "03",
-        title: "Clarity.",
+        title: "Know the next steps",
         description:
             "Understand preparation, aftercare, costs and the proposed next steps before making a decision.",
     },
@@ -63,6 +65,12 @@ export default function AboutPage() {
         <div className="relative bg-porcelain text-plum">
 
             <JsonLd data={getDoctorSchema()} />
+            <JsonLd
+                data={getBreadcrumbSchema([
+                    { name: "Home", pathname: "/" },
+                    { name: "About Us", pathname: "/about" },
+                ])}
+            />
 
             {/* 01 — Editorial cover */}
 
@@ -77,7 +85,7 @@ export default function AboutPage() {
                     >
                         <Link
                             href="/"
-                            className="hover:text-copper-text"
+                            className="hover:text-wine"
                         >
                             Home
                         </Link>
@@ -91,63 +99,24 @@ export default function AboutPage() {
 
                     <div className={styles.cover}>
 
-                        <span
-                            aria-hidden="true"
-                            className={styles.brandWatermark}
-                        >
-                            ELYSÈA
-                        </span>
-
                         {/* Main editorial typography */}
 
                         <div className={styles.coverContent}>
 
-                            <div className={styles.coverEyebrow}>
-
-                                <span aria-hidden="true" />
-
-                                The person behind Elysèa
-
-                            </div>
-
                             <h1 className={styles.coverTitle}>
-
-                                <span className={styles.titleMask}>
-                                    <span>Care is</span>
-                                </span>
-
-                                <span className={styles.titleMask}>
-                                    <span className={styles.titleAccent}>
-                                        personal.
-                                    </span>
-                                </span>
-
+                                {doctor.name}
                             </h1>
 
-                            <p className={styles.coverDescription}>
-                                Aesthetic care begins with
-                                understanding the individual,
-                                their concerns and their expectations.
-                            </p>
-
-                            <div className={styles.coverIdentity}>
-
-                                <p className="font-display text-2xl
-                                    font-medium tracking-tight sm:text-3xl">
-
-                                    {doctor.name}
-
-                                </p>
-
-                                <p className="mt-2 text-xs
-                                    font-medium leading-relaxed
-                                    text-copper-text sm:text-sm">
+                            <p className="text-lg font-medium text-wine">
 
                                     {doctor.designation}
 
                                 </p>
 
-                            </div>
+                            <p className={styles.coverDescription}>
+                                A visit starts with your concerns and what you
+                                hope to change, before any treatment is discussed.
+                            </p>
 
                             <a
                                 href="#story"
@@ -158,7 +127,7 @@ export default function AboutPage() {
                                     transition-colors hover:bg-ink"
                             >
 
-                                Meet your doctor
+                                Read about the doctor
 
                                 <ArrowDown
                                     aria-hidden="true"
@@ -175,33 +144,17 @@ export default function AboutPage() {
 
                         <figure className={styles.portrait}>
 
-                            <div
-                                aria-hidden="true"
-                                className={styles.portraitOutline}
-                            />
-
                             <div className={styles.portraitFrame}>
 
-                                <Image
+                                <Flutes
                                     src={CLINIC_MEDIA.doctorPortrait}
                                     alt={doctor.name}
-                                    fill
-                                    priority
                                     sizes="(min-width:1024px) 36vw, 90vw"
-                                    className={styles.portraitImage}
+                                    position="center 18%"
+                                    ribs={7}
                                 />
 
                             </div>
-
-                            <figcaption
-                                className={styles.portraitCaption}
-                            >
-
-                                <span>Professional care</span>
-
-                                <span>Personal attention</span>
-
-                            </figcaption>
 
                         </figure>
 
@@ -312,33 +265,11 @@ export default function AboutPage() {
 
                         <div className="lg:col-span-5">
 
-                            <div className="flex items-center gap-3">
-
-                                <span className="h-px w-9 bg-copper" />
-
-                                <p className={eyebrow}>
-                                    Meet your doctor
-                                </p>
-
-                            </div>
-
                             <h2
                                 id="story-title"
-                                className="mt-6 font-display
-                                    text-[clamp(3rem,6vw,5.8rem)]
-                                    font-medium leading-[1.02]
-                                    tracking-[-0.05em]"
+                                className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                             >
-
-                                {doctor.nameParts.prefix}
-
-                                <span className="block italic
-                                    text-copper-text">
-
-                                    {doctor.nameParts.suffix}
-
-                                </span>
-
+                                About your doctor
                             </h2>
 
                             <p className="mt-5 text-sm
@@ -380,23 +311,7 @@ export default function AboutPage() {
 
                         <div className="lg:col-span-7">
 
-                            <p className="font-display
-                                text-[clamp(1.8rem,3.5vw,3.2rem)]
-                                leading-[1.3] tracking-[-0.025em]">
-
-                                Professional care.
-                                <span className="italic
-                                    text-copper-text">
-
-                                    {" "}Personal attention.
-
-                                </span>
-
-                            </p>
-
-                            <div className="mt-7 max-w-2xl
-                                space-y-5 text-[15px]
-                                leading-[1.9] text-plum/80">
+                            <div className="max-w-2xl space-y-5 text-[17px] leading-[1.75] text-plum/85">
 
                                 <p>
                                     {doctor.name} brings
@@ -404,12 +319,12 @@ export default function AboutPage() {
                                     years of experience in the
                                     medical field. Her qualifications
                                     and professional background form
-                                    part of the clinical identity of
-                                    {CLINIC.name}.
+                                    part of the clinical identity
+                                    of {CLINIC.name}.
                                 </p>
 
                                 <p>
-                                    Located in Zadeshwar,
+                                    Located in Zadeshwar,{" "}
                                     {CLINIC.city}, the clinic offers
                                     services across skin concerns,
                                     cosmetic procedures, medical
@@ -435,10 +350,10 @@ export default function AboutPage() {
                                     className="group inline-flex
                                         min-h-11 items-center gap-4
                                         text-sm font-semibold
-                                        text-copper-text"
+                                        text-wine"
                                 >
 
-                                    Explore our treatment collection
+                                    See all treatments
 
                                     <ArrowUpRight
                                         aria-hidden="true"
@@ -488,39 +403,14 @@ export default function AboutPage() {
 
                     <div className="max-w-2xl">
 
-                        <p className="text-[11px]
-                            font-semibold uppercase
-                            tracking-[0.24em] text-gild">
-
-                            Our approach
-
-                        </p>
-
                         <h2
                             id="philosophy-title"
-                            className="mt-7 font-display
-                                text-[clamp(3rem,6.5vw,6.2rem)]
-                                font-medium leading-[1.04]
-                                tracking-[-0.045em]"
+                            className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
-
-                            More than
-                            <br />
-
-                            aesthetic care.
-
-                            <span className="mt-2 block
-                                italic text-gild">
-
-                                Individual attention.
-
-                            </span>
-
+                            Individual attention comes before any treatment
                         </h2>
 
-                        <div className="my-8 h-px w-20 bg-gild/70" />
-
-                        <p className="max-w-md text-[15px]
+                        <p className="mt-7 max-w-md text-[15px]
                             leading-[1.9] text-cream/90">
 
                             Every individual brings different
@@ -540,7 +430,7 @@ export default function AboutPage() {
                                 transition-colors hover:bg-sand"
                         >
 
-                            Start a conversation
+                            Contact the clinic
 
                             <ArrowUpRight
                                 aria-hidden="true"
@@ -564,38 +454,21 @@ export default function AboutPage() {
 
                 <div className={container}>
 
-                    <div className="mx-auto max-w-3xl text-center">
-
-                        <p className={eyebrow}>
-                            A more personal experience
-                        </p>
+                    <div className="max-w-3xl">
 
                         <h2
                             id="approach-title"
-                            className="mt-5 font-display
-                                text-[clamp(2.8rem,5.8vw,5.2rem)]
-                                font-medium leading-[1.05]
-                                tracking-[-0.045em]"
+                            className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
-
-                            It begins with
-
-                            <span className="block italic
-                                text-copper-text">
-
-                                understanding.
-
-                            </span>
-
+                            What happens in a consultation
                         </h2>
 
-                        <p className="mx-auto mt-6 max-w-xl
+                        <p className="mt-5 max-w-xl
                             text-[15px] leading-[1.85]
                             text-plum/80">
 
-                            Three important considerations
-                            when exploring aesthetic care
-                            and preparing for a consultation.
+                            Three steps take you from a first conversation
+                            to a decision you are comfortable with.
 
                         </p>
 
@@ -612,7 +485,7 @@ export default function AboutPage() {
 
                                 <span className={styles.stepNumber}>
 
-                                    {step.number}
+                                    {Number(step.number)}
 
                                 </span>
 
@@ -657,27 +530,11 @@ export default function AboutPage() {
 
                         <div className="lg:col-span-8">
 
-                            <p className={eyebrow}>
-                                The Elysèa environment
-                            </p>
-
                             <h2
                                 id="clinic-title"
-                                className="mt-5 font-display
-                                    text-[clamp(2.8rem,5.5vw,5rem)]
-                                    font-medium leading-[1.05]
-                                    tracking-[-0.04em]"
+                                className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                             >
-
-                                A place for
-
-                                <span className="block italic
-                                    text-copper-text">
-
-                                    personal care.
-
-                                </span>
-
+                                The clinic in Zadeshwar
                             </h2>
 
                         </div>
@@ -687,10 +544,8 @@ export default function AboutPage() {
                             <p className="max-w-sm text-sm
                                 leading-[1.85] text-plum/80">
 
-                                Discover our clinic in
-                                Zadeshwar, {CLINIC.city},
-                                and learn more about the
-                                environment behind Elysèa.
+                                See the reception before you visit, and check
+                                where to find us in {CLINIC.city}.
 
                             </p>
 
@@ -734,14 +589,10 @@ export default function AboutPage() {
 
                             <div>
 
-                                <p className={eyebrow}>
-                                    {CLINIC.cityRegion}
-                                </p>
-
-                                <p className="mt-3 font-display
+                                <p className="font-display
                                     text-2xl sm:text-3xl">
 
-                                    Discover our clinic.
+                                    More about the clinic
 
                                 </p>
 
@@ -776,109 +627,7 @@ export default function AboutPage() {
 
             {/* 07 — Minimal closing experience */}
 
-            <section
-                aria-labelledby="closing-title"
-                className={styles.closing}
-            >
-
-                <div className={container}>
-
-                    <div className="mx-auto max-w-4xl text-center">
-
-                        <div className={styles.closingEmblem}>
-
-                            <Image
-                                src={CLINIC_MEDIA.brandEmblem}
-                                alt=""
-                                fill
-                                sizes="80px"
-                                className="object-contain"
-                            />
-
-                        </div>
-
-                        <p className={`${eyebrow} mt-6`}>
-                            Your next chapter
-                        </p>
-
-                        <h2
-                            id="closing-title"
-                            className="mt-5 font-display
-                                text-[clamp(3rem,6.5vw,6rem)]
-                                font-medium leading-[1.03]
-                                tracking-[-0.05em]"
-                        >
-
-                            Let&apos;s begin
-
-                            <span className="block italic
-                                text-copper-text">
-
-                                with you.
-
-                            </span>
-
-                        </h2>
-
-                        <p className="mx-auto mt-6 max-w-lg
-                            text-[15px] leading-[1.85]
-                            text-plum/80">
-
-                            Connect with our clinic to discuss
-                            your concerns and enquire about
-                            consultation availability.
-
-                        </p>
-
-                        <div className="mt-9 flex flex-wrap
-                            items-center justify-center gap-3">
-
-                            <a
-                                href={whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-12
-                                    items-center gap-3 rounded-full
-                                    bg-plum px-7 py-3
-                                    text-sm font-semibold text-cream
-                                    transition-colors hover:bg-ink"
-                            >
-
-                                <MessageCircle
-                                    aria-hidden="true"
-                                    className="h-4 w-4"
-                                />
-
-                                WhatsApp enquiry
-
-                            </a>
-
-                            <Link
-                                href="/treatments"
-                                className="inline-flex min-h-12
-                                    items-center gap-3 rounded-full
-                                    border border-plum/25 px-7 py-3
-                                    text-sm font-semibold
-                                    transition-colors
-                                    hover:bg-cream"
-                            >
-
-                                Explore treatments
-
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="h-4 w-4"
-                                />
-
-                            </Link>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
+            <EnquiryBand />
 
         </div>
     );

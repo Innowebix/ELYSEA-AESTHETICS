@@ -1,0 +1,134 @@
+.stage {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.base {
+    position: absolute;
+    inset: 0;
+}
+
+/* Ribs are only painted while they are needed. */
+.rib {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--rib) * 100% / var(--ribs));
+    display: none;
+    width: calc(100% / var(--ribs));
+    overflow: hidden;
+}
+
+/* Full-width copy of the photograph, aligned behind its own rib. The origin
+   stays inside the rib so that squeezing never exposes an edge. */
+.lens {
+    position: absolute;
+    inset-block: 0;
+    left: calc(var(--rib) * -100%);
+    width: calc(100% * var(--ribs));
+    transform-origin: calc(var(--rib) / (var(--ribs) - 1) * 100%) 50%;
+}
+
+.rib::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(251, 247, 241, 0.42),
+        transparent 34%,
+        transparent 62%,
+        rgba(58, 36, 48, 0.3)
+    );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .load .rib,
+    .swap .rib {
+        display: block;
+        animation: retire 0s linear calc(1500ms + var(--rib) * 55ms) forwards;
+    }
+
+    .load .lens,
+    .load .rib::after {
+        animation-duration: 1400ms;
+        animation-delay: calc(100ms + var(--rib) * 55ms);
+    }
+
+    .swap .lens,
+    .swap .rib::after {
+        animation-duration: 900ms;
+        animation-delay: calc(var(--rib) * 35ms);
+    }
+
+    .lens {
+        animation: focus 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .rib::after {
+        animation: clear 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .swap .rib {
+        animation:
+            arrive 260ms linear calc(var(--rib) * 35ms) both,
+            retire 0s linear 1300ms forwards;
+    }
+
+    .swap .base {
+        animation: settle 0s linear 1200ms both;
+    }
+
+    @supports (animation-timeline: view()) {
+        .scroll {
+            view-timeline-name: --photograph;
+        }
+
+        .scroll .rib {
+            display: block;
+        }
+
+        .scroll .lens,
+        .scroll .rib::after {
+            animation-duration: auto;
+            animation-delay: 0s;
+            animation-timing-function: ease-out;
+            animation-timeline: --photograph;
+            animation-range: entry 15% cover calc(38% + var(--rib) * 1.5%);
+        }
+    }
+}
+
+@keyframes focus {
+    from {
+        transform: scaleX(0.34);
+    }
+
+    to {
+        transform: none;
+    }
+}
+
+@keyframes clear {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes arrive {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes settle {
+    from {
+        visibility: hidden;
+    }
+}
+
+@keyframes retire {
+    to {
+        visibility: hidden;
+    }
+}

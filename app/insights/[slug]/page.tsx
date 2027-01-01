@@ -1,5 +1,6 @@
+import EnquiryBand from "@/components/enquiry-band";
+import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -103,16 +104,8 @@ export default async function InsightPage({
 
                         <div className={styles.articleHeading}>
 
-                            <Link
-                                href="/insights"
-                                className={styles.eyebrow}
-                            >
-                                The Elysèa Journal
-                            </Link>
-
-                            <p className="mt-6 text-xs font-semibold
-                                uppercase tracking-widest
-                                text-copper-text">
+                            <p className="mt-6 text-sm font-semibold
+                                text-wine">
 
                                 {article.category}
 
@@ -125,6 +118,18 @@ export default async function InsightPage({
                             <p className={styles.articleExcerpt}>
                                 {article.excerpt}
                             </p>
+
+                            {article.updatedOn && (
+                                <p className="mt-5 text-sm text-plum/75">
+                                    By {CLINIC.name}, updated{" "}
+                                    <time dateTime={article.updatedOn}>
+                                        {new Date(article.updatedOn).toLocaleDateString(
+                                            "en-IN",
+                                            { dateStyle: "long", timeZone: "UTC" }
+                                        )}
+                                    </time>
+                                </p>
+                            )}
 
                             {article.review && (
 
@@ -153,29 +158,16 @@ export default async function InsightPage({
 
                             <figure className={styles.articleCover}>
 
-                                <Image
+                                <Flutes
                                     src={cover.src}
                                     alt=""
-                                    fill
-                                    priority
                                     sizes="(min-width:1440px) 1312px, 100vw"
-                                    className={styles.articleCoverImage}
-                                    style={{
-                                        objectPosition: cover.position,
-                                    }}
+                                    position={cover.position}
                                 />
 
                             </figure>
 
                         )}
-
-                        <div className={styles.articleEdition}>
-
-                            <span>{article.category}</span>
-
-                            <span>ELYSÈA / JOURNAL</span>
-
-                        </div>
 
                     </div>
 
@@ -204,14 +196,6 @@ export default async function InsightPage({
                                             className={styles.chapterLink}
                                         >
 
-                                            <span className="font-display
-                                                text-xl italic text-copper-text">
-
-                                                {String(index + 1)
-                                                    .padStart(2, "0")}
-
-                                            </span>
-
                                             <span>{section.heading}</span>
 
                                         </a>
@@ -228,7 +212,7 @@ export default async function InsightPage({
                             href="/insights"
                             className="mt-7 inline-flex min-h-11
                                 items-center gap-3 text-xs
-                                font-semibold text-copper-text"
+                                font-semibold text-wine"
                         >
 
                             <ArrowLeft
@@ -236,7 +220,7 @@ export default async function InsightPage({
                                 className="h-4 w-4"
                             />
 
-                            Back to the journal
+                            All guides
 
                         </Link>
 
@@ -251,10 +235,6 @@ export default async function InsightPage({
                                 id={`chapter-${index + 1}`}
                                 className={styles.articleChapter}
                             >
-
-                                <p className={styles.chapterNumber}>
-                                    Chapter {String(index + 1).padStart(2, "0")}
-                                </p>
 
                                 <h2>{section.heading}</h2>
 
@@ -279,14 +259,10 @@ export default async function InsightPage({
 
                             <section className={styles.helpfulLinks}>
 
-                                <p className={styles.eyebrow}>
-                                    Further discovery
-                                </p>
-
                                 <h2 className="mt-4 font-display
                                     text-3xl sm:text-4xl">
 
-                                    Helpful links.
+                                    Helpful links
 
                                 </h2>
 
@@ -303,7 +279,7 @@ export default async function InsightPage({
                                                     items-center justify-between
                                                     gap-4 py-4 text-sm
                                                     font-semibold
-                                                    hover:text-copper-text"
+                                                    hover:text-wine"
                                             >
 
                                                 {link.label}
@@ -329,7 +305,7 @@ export default async function InsightPage({
                         {article.kind === "medical" && (
 
                             <aside className="mt-10 border-l-2
-                                border-copper bg-cream p-6
+                                border-berry bg-cream p-6
                                 text-sm leading-[1.85] text-plum/80">
 
                                 This information is educational and is
@@ -355,17 +331,10 @@ export default async function InsightPage({
 
                     <div className={styles.container}>
 
-                        <p className={styles.eyebrow}>
-                            Continue reading
-                        </p>
-
                         <h2 className="mt-4 font-display
                             text-[clamp(2.5rem,5vw,4.5rem)]">
 
-                            More from
-                            <span className="italic text-copper-text">
-                                {" "}the journal.
-                            </span>
+                            More guides
 
                         </h2>
 
@@ -402,7 +371,7 @@ export default async function InsightPage({
                                             items-center justify-between
                                             gap-3 pt-8 text-sm font-semibold">
 
-                                            Read the story
+                                            Read the guide
 
                                             <ArrowUpRight
                                                 aria-hidden="true"
@@ -427,65 +396,7 @@ export default async function InsightPage({
 
             {/* Closing editorial invitation */}
 
-            <section className="bg-plum py-20 text-cream sm:py-28">
-
-                <div className={`${styles.container} text-center`}>
-
-                    <p className="text-[11px] font-semibold
-                        uppercase tracking-[0.22em] text-gild">
-                        Your next chapter
-                    </p>
-
-                    <h2 className="mt-6 font-display
-                        text-[clamp(3rem,6vw,6rem)]
-                        leading-[1.05] tracking-[-0.045em]">
-
-                        Stay curious.
-
-                        <span className="block italic text-gild">
-                            Keep discovering.
-                        </span>
-
-                    </h2>
-
-                    <div className="mt-9 flex flex-wrap
-                        justify-center gap-3">
-
-                        <Link
-                            href="/insights"
-                            className="inline-flex min-h-12 items-center
-                                gap-3 rounded-full bg-cream px-6
-                                py-3 text-sm font-semibold text-plum"
-                        >
-                            <ArrowLeft
-                                aria-hidden="true"
-                                className="h-4 w-4"
-                            />
-
-                            Back to the journal
-
-                        </Link>
-
-                        <Link
-                            href="/treatments"
-                            className="inline-flex min-h-12 items-center
-                                gap-3 rounded-full border border-cream/40
-                                px-6 py-3 text-sm font-semibold
-                                hover:bg-cream/10"
-                        >
-                            Explore treatments
-
-                            <ArrowUpRight
-                                aria-hidden="true"
-                                className="h-4 w-4"
-                            />
-                        </Link>
-
-                    </div>
-
-                </div>
-
-            </section>
+            <EnquiryBand />
 
         </div>
     );

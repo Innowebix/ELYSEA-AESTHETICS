@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { CalendarDays, MapPin, MessageCircle, Phone } from "lucide-react";
+import BookLink from "@/components/book-link";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 
 const action = "flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-semibold";
@@ -18,10 +18,10 @@ export default function MobileContactBar() {
                 <MessageCircle size={20} aria-hidden />
                 WhatsApp
             </a>
-            <Link href="/contact#appointment" className={`${action} bg-plum text-cream`}>
+            <BookLink className={`${action} bg-plum text-cream`}>
                 <CalendarDays size={20} aria-hidden />
                 Book
-            </Link>
+            </BookLink>
             <a href={CLINIC.mapsDirectionsUrl} className={action}>
                 <MapPin size={20} aria-hidden />
                 Directions

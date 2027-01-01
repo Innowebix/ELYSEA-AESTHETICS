@@ -15,6 +15,8 @@ export interface InsightArticle {
     category: string;
     kind: "clinic-guide" | "medical";
     status: "draft" | "published";
+    /** Date the guide went live or last changed in substance (YYYY-MM-DD). */
+    updatedOn?: string;
     sections: readonly InsightSection[];
     cover?: "skin-concern" | "hair" | "reception";
     review?: MedicalReview;
@@ -38,6 +40,7 @@ const ARTICLES: readonly InsightArticle[] = [
         category: "Clinic Guides",
         kind: "clinic-guide",
         status: "published",
+        updatedOn: "2026-12-28",
         sections: [
             {
                 heading: "Start with the change you want to discuss",
@@ -81,6 +84,7 @@ const ARTICLES: readonly InsightArticle[] = [
         category: "Clinic Guides",
         kind: "clinic-guide",
         status: "published",
+        updatedOn: "2026-12-28",
         sections: [
             {
                 heading: "Book around your concern",
@@ -123,6 +127,7 @@ const ARTICLES: readonly InsightArticle[] = [
         category: "Clinic Guides",
         kind: "clinic-guide",
         status: "published",
+        updatedOn: "2026-12-28",
         sections: [
             {
                 heading: "Check the destination first",

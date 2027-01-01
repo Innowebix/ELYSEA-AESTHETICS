@@ -61,32 +61,22 @@ export default function InsightsDirectory({ articles }: Props) {
 
                     <div>
 
-                        <p className={styles.eyebrow}>
-                            From the journal
-                        </p>
-
                         <h2
                             id="journal-heading"
-                            className="mt-4 font-display
-                                text-[clamp(2.6rem,5vw,4.8rem)]
-                                font-medium tracking-[-0.04em]"
+                            className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
-                            Stories to
-                            <span className="italic text-copper-text">
-                                {" "}explore.
-                            </span>
+                            All guides
                         </h2>
 
                     </div>
 
                     <p
                         role="status"
-                        className="text-xs font-semibold
-                            uppercase tracking-widest text-plum/75"
+                        className="text-sm font-semibold text-plum/75"
                     >
                         {results.length}
                         {" "}
-                        {results.length === 1 ? "Article" : "Articles"}
+                        {results.length === 1 ? "guide" : "guides"}
                     </p>
 
                 </div>
@@ -103,14 +93,14 @@ export default function InsightsDirectory({ articles }: Props) {
                                 htmlFor="insight-search"
                                 className="sr-only"
                             >
-                                Search journal articles
+                                Search guides
                             </label>
 
                             <Search
                                 aria-hidden="true"
                                 className="pointer-events-none absolute
                                     left-5 top-1/2 h-5 w-5
-                                    -translate-y-1/2 text-copper-text"
+                                    -translate-y-1/2 text-wine"
                             />
 
                             <input
@@ -120,7 +110,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                 onChange={(event) =>
                                     setQuery(event.target.value)
                                 }
-                                placeholder="Search the journal..."
+                                placeholder="Search guides"
                                 className="h-14 w-full rounded-full
                                     border border-plum/20 bg-porcelain
                                     pl-14 pr-5 text-base text-plum
@@ -149,10 +139,10 @@ export default function InsightsDirectory({ articles }: Props) {
                                             font-semibold transition-colors ${
                                                 category === item
                                                     ? "border-plum bg-plum text-cream"
-                                                    : "border-plum/20 hover:border-copper"
+                                                    : "border-plum/20 hover:border-berry"
                                             }`}
                                     >
-                                        {item || "All stories"}
+                                        {item || "All guides"}
                                     </button>
 
                                 ))}
@@ -167,7 +157,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                 type="button"
                                 onClick={resetFilters}
                                 className="min-h-11 text-xs
-                                    font-semibold text-copper-text underline"
+                                    font-semibold text-wine underline"
                             >
                                 Reset filters
                             </button>
@@ -210,7 +200,7 @@ export default function InsightsDirectory({ articles }: Props) {
 
                                     <div className={styles.artworkFallback}>
                                         <span>ELYSÈA</span>
-                                        <p>The Journal</p>
+                                        <p>Patient guides</p>
                                     </div>
 
                                 )}
@@ -232,7 +222,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                     {featured.category}
                                 </p>
 
-                                <div className="my-6 h-px w-12 bg-copper" />
+                                <div className="my-6 h-px w-12 bg-berry" />
 
                                 <h3 className={styles.featuredTitle}>
 
@@ -257,7 +247,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                         font-semibold text-cream
                                         transition-colors hover:bg-ink"
                                 >
-                                    Read the story
+                                    Read the guide
 
                                     <ArrowUpRight
                                         aria-hidden="true"
@@ -280,7 +270,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                 <h2 className="font-display text-4xl
                                     font-medium tracking-tight">
 
-                                    More from the journal.
+                                    More guides
 
                                 </h2>
 
@@ -320,7 +310,7 @@ export default function InsightsDirectory({ articles }: Props) {
                                                     justify-between pt-8
                                                     text-sm font-semibold">
 
-                                                    Read the story
+                                                    Read the guide
 
                                                     <ArrowUpRight
                                                         aria-hidden="true"
@@ -350,15 +340,15 @@ export default function InsightsDirectory({ articles }: Props) {
 
                         <SearchX
                             aria-hidden="true"
-                            className="mx-auto h-10 w-10 text-copper-text"
+                            className="mx-auto h-10 w-10 text-wine"
                         />
 
                         <h3 className="mt-6 font-display text-3xl">
-                            No matching stories.
+                            No guides match that search
                         </h3>
 
                         <p className="mt-4 text-sm text-plum/80">
-                            Explore another search or contact our clinic.
+                            Try a different word, or ask the clinic directly.
                         </p>
 
                         <button

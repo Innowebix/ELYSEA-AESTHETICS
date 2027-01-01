@@ -176,31 +176,111 @@ export function getRelatedTreatments(
 }
 
 /**
- * Search the treatment catalogue by name or category.
+ * Everyday words people type, mapped to the words used in the catalogue.
+ * These only help people find a listing; they are not clinical advice.
+ */
+const SEARCH_ALIASES: Readonly<Record<string, string>> = {
+    hairfall: "hair fall",
+    hairloss: "hair loss",
+    thinning: "hair loss",
+    bald: "alopecia",
+    balding: "alopecia",
+    baldness: "alopecia",
+    flakes: "dandruff",
+    pimple: "acne",
+    zit: "acne",
+    breakout: "acne",
+    wrinkles: "wrinkle",
+    aging: "ageing",
+    antiaging: "ageing",
+    antiageing: "ageing",
+    dark: "pigmentation",
+    spot: "pigmentation",
+    blemish: "pigmentation",
+    removal: "removal reduction excision",
+    remove: "removal reduction excision",
+    waxing: "hair reduction",
+    hydrafacial: "hydra facial",
+    earlobe: "ear lobe",
+    toenail: "nail",
+    ingrown: "nail",
+};
+
+/** Words that say nothing about which treatment is meant. */
+const SEARCH_NOISE = new Set([
+    "a", "and", "for", "in", "my", "of", "on", "the", "to", "treatment",
+    "bharuch", "clinic",
+]);
+
+const singular = (word: string) =>
+    word.length > 3 && word.endsWith("s") && !word.endsWith("ss")
+        ? word.slice(0, -1)
+        : word;
+
+/** True when one letter is missing, added or different. */
+function isNearMatch(a: string, b: string): boolean {
+    if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+
+    let start = 0;
+    while (start < a.length && a[start] === b[start]) start += 1;
+
+    const restA = a.slice(start);
+    const restB = b.slice(start);
+
+    return (
+        restA.slice(1) === restB.slice(1) ||
+        restA.slice(1) === restB ||
+        restA === restB.slice(1)
+    );
+}
+
+/**
+ * Search the treatment catalogue by name, category or everyday wording.
+ * Exact wording wins; near spellings are used only when nothing matches.
  */
 export function searchTreatments(
     query: string,
     categorySlug?: string
 ): readonly Treatment[] {
-    const normalizedQuery = createSlug(query);
+    const candidates = ALL_TREATMENTS.filter(
+        (treatment) =>
+            !categorySlug || treatment.categorySlug === categorySlug
+    );
 
-    return ALL_TREATMENTS.filter((treatment) => {
-        const matchesCategory =
-            !categorySlug ||
-            treatment.categorySlug === categorySlug;
+    const allWords = createSlug(query).split("-").filter(Boolean).map(singular);
+    const meaningful = allWords.filter((word) => !SEARCH_NOISE.has(word));
+    const words = meaningful.length > 0 ? meaningful : allWords;
 
-        const searchableText = createSlug(
-            `${treatment.name} ${treatment.categoryName}`
-        );
+    if (words.length === 0) return candidates;
 
-        const matchesQuery =
-            !normalizedQuery ||
-            normalizedQuery
-                .split("-")
-                .every((word) => searchableText.includes(word));
+    const find = (matches: (text: string, word: string) => boolean) =>
+        candidates.filter((treatment) => {
+            const text = createSlug(
+                `${treatment.name} ${treatment.categoryName}`
+            );
 
-        return matchesCategory && matchesQuery;
+            return words.every((word) => matches(text, word));
+        });
+
+    const exact = find((text, word) => text.includes(word));
+    if (exact.length > 0) return exact;
+
+    const everyday = find((text, word) => {
+        if (text.includes(word)) return true;
+        const alias = SEARCH_ALIASES[word];
+        if (!alias) return false;
+        // "removal" is listed under several names; other aliases are phrases.
+        return word.startsWith("remov")
+            ? alias.split(" ").some((option) => text.includes(option))
+            : alias.split(" ").every((option) => text.includes(option));
     });
+    if (everyday.length > 0) return everyday;
+
+    return find(
+        (text, word) =>
+            text.includes(word) ||
+            text.split("-").some((part) => isNearMatch(word, singular(part)))
+    );
 }
 
 /**

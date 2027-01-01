@@ -66,12 +66,13 @@ export const CLINIC = {
 	email: EMAIL,
 	emailHref: `mailto:${EMAIL}`,
 
-	rating: 4.7,
-	googleReviewCount: 19,
+	rating: 4.8,
+	googleReviewCount: 28,
 
-        // Existing stored rating has not been independently reverified.
+        // Read from the clinic's Google listing on the date below. Update all three together.
         reviewSource: "Google",
-        reviewVerifiedOn: null as string | null,
+        reviewVerifiedOn: "2027-01-01" as string | null,
+        reviewsUrl: "https://www.google.com/maps?cid=9265501118067219012",
 
 	timezone: "Asia/Kolkata",
 	timezoneLabel: "IST",

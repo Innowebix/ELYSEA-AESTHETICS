@@ -2,7 +2,15 @@
 
 ## Design Direction
 
-Warm, premium, editorial and welcoming aesthetic clinic website.
+The footer sets the palette for the whole site: plum, ink, cream, petal
+and gild. Blush is the main colour field and wine is the link and
+accent colour.
+
+Headlines say what the section contains. Do not add small label text
+above headings, italic or recoloured words inside headlines, or numbers
+on content that is not a sequence.
+
+The footer is approved as it is. Do not restyle it.
 
 Preserve authentic clinic photographs, the existing brand identity
 and the established typography system.
@@ -14,17 +22,18 @@ and the established typography system.
 - Prefer readable body text and clear visual hierarchy.
 - Avoid unnecessarily small text for essential information.
 
-## Original Brand Colours
+## Brand Colours
 
 | Token | Colour |
 | --- | --- |
-| porcelain | #F6EFE7 |
+| porcelain | #F8F0ED |
 | cream | #FBF7F1 |
 | sand | #E7DAC8 |
 | blush | #F2D7CD |
 | petal | #E4B3A4 |
 | rose | #C4526A |
-| copper | #B4643C |
+| wine | #8A2F48 |
+| berry | #B34A64 |
 | gild | #C9973F |
 | plum | #3A2430 |
 | ink | #211219 |
@@ -35,7 +44,6 @@ and the established typography system.
 
 | Token | Colour |
 | --- | --- |
-| copper-text | #87452B |
 | rose-text | #923448 |
 | gild-text | #76531A |
 
@@ -91,6 +99,12 @@ Use dark caption surfaces when image-dependent contrast is unreliable.
 - Verify interactive controls at desktop and mobile breakpoints.
 
 ## Motion
+
+The site has one signature movement, in `components/flutes.tsx`: a photo
+clears as if seen through ribbed glass, after the ribbed wall in the
+clinic's reception. Use it for a page's main photo or for a photo that
+changes when someone makes a choice. Do not add fade-up entrances to
+sections. Other movement should only answer something the visitor did.
 
 Respect reduced-motion preferences.
 Essential content must remain accessible.

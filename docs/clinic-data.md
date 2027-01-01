@@ -12,6 +12,7 @@ No database or external content API is required.
 - lib/clinic.ts: clinic identity, doctor profile, contact
   details, address, coordinates, hours and service categories.
 - lib/clinic-media.ts: public clinic image paths.
+- lib/reviews.ts: patient reviews copied from Google.
 - lib/clinic-content.ts: shared FAQ and medical disclaimer.
 - lib/treatments.ts: derived treatment catalogue and routes.
 - lib/seo.ts: metadata and indexing configuration.
@@ -64,17 +65,17 @@ separately when the clinic location changes.
 
 ## Ratings and Reviews
 
-Existing stored Google review values:
+Values read from the clinic's Google listing:
 
-- Rating: 4.7 out of 5
-- Review count: 19
-- Verification date: unknown
+- Rating: 4.8 out of 5
+- Review count: 28
+- Verification date: 2027-01-01
 
-These are existing repository values, not independently
-verified current Google review statistics.
+These numbers change as people leave reviews. When updating them, read
+the listing and change the rating, count and date in clinic.ts together.
 
-Before public release, verify the values and record the
-actual verification date, or remove the numerical claims.
+The reviews on the home page are in lib/reviews.ts. They are copied word
+for word from Google. Do not write, shorten, correct or translate one.
 
 Do not automatically assign a verification date.
 
@@ -122,6 +123,8 @@ Confirm clinic identity, medical credentials, contact
 destinations, opening hours, address, map location,
 review information and media publication approval.
 
-Keep public indexing disabled until release is approved.
+Production builds on the clinic domain are indexable by default. Set
+SITE_INDEXING_ENABLED=false to keep the site out of search until release
+is approved. Any value other than true, false or empty fails the build.
 
 Noindex is not an access-control or privacy mechanism.

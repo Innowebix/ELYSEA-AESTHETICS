@@ -32,8 +32,6 @@ Use the existing Radix Dialog primitives.
 
 - Respect prefers-reduced-motion.
 - Respond to changes in motion preference.
-- Animate the treatment marquee automatically unless reduced motion is requested.
-- Provide a discreet, keyboard-accessible pause and resume control.
 - Never require entrance animations to reveal essential content.
 - Preserve decorative motion where appropriate.
 

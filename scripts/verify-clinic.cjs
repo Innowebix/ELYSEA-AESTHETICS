@@ -210,7 +210,14 @@ check("Review data integrity", () => {
 
     assert.ok(CLINIC.googleReviewCount >= 0);
 
-    assert.equal(CLINIC.reviewVerifiedOn, null);
+    assert.match(CLINIC.reviewVerifiedOn, /^\d{4}-\d{2}-\d{2}$/);
+
+    const { GOOGLE_REVIEWS } = require(path.resolve("lib/reviews.ts"));
+    for (const review of GOOGLE_REVIEWS) {
+        assert.ok(review.name.trim() && review.text.trim());
+        assert.ok(review.stars >= 1 && review.stars <= 5);
+        assert.match(review.copiedOn, /^\d{4}-\d{2}-\d{2}$/);
+    }
 });
 
 check("Service catalogue preserved", () => {
@@ -432,11 +439,31 @@ check("Production defaults, explicit pause and preview protection", () => {
             VERCEL_ENV: "preview", SITE_URL: origin, SITE_INDEXING_ENABLED: "true",
         }).SITE_INDEXING_ENABLED, false);
         assert.equal(read({ NODE_ENV: "development" }).SITE_INDEXING_ENABLED, false);
+        assert.equal(read({ SITE_INDEXING_ENABLED: "" }).SITE_INDEXING_ENABLED, true);
+        assert.equal(read({ SITE_INDEXING_ENABLED: " TRUE " }).SITE_INDEXING_ENABLED, true);
+        assert.equal(read({ SITE_INDEXING_ENABLED: "False" }).SITE_INDEXING_ENABLED, false);
+        assert.equal(read({ SITE_URL: "https://elyseaaesthetics.in" }).SITE_URL, origin);
+        assert.equal(read({ SITE_URL: "https://elyseaaesthetics.in" }).SITE_INDEXING_ENABLED, true);
+        assert.throws(() => read({ SITE_INDEXING_ENABLED: "yes" }), /true, false or empty/);
         assert.throws(() => read({ SITE_URL: origin + "/path" }), /HTTPS origin/);
     } finally {
         process.env = original;
         require.cache[modulePath] = cached;
     }
+});
+
+check("Treatment search understands everyday words and near spellings", () => {
+    const { searchTreatments, ALL_TREATMENTS } = require(path.resolve("lib/treatments.ts"));
+    const names = (query, category) => searchTreatments(query, category).map(item => item.name);
+
+    assert.deepEqual(names("hairfall"), ["Hair Fall Diagnosis"]);
+    assert.deepEqual(names("pimples"), ["Acne & Acne Scar Treatment"]);
+    assert.deepEqual(names("skin tags"), ["Wart And Skin Tag Excision"]);
+    assert.deepEqual(names("tatoo"), ["Tattoo Removal"]);
+    assert.deepEqual(names("hair removal"), ["Laser Hair Reduction"]);
+    assert.deepEqual(names("zzzz"), []);
+    assert.deepEqual(names("pimples", "hair"), []);
+    assert.equal(names("").length, ALL_TREATMENTS.length);
 });
 
 console.log("\n========== CLINIC DATA SUMMARY ==========");

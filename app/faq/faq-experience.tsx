@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 import {
-    ArrowDown,
     ArrowUpRight,
     BookOpen,
     CalendarDays,
@@ -168,8 +167,6 @@ const whatsappUrl = createWhatsAppUrl(
 const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
-const eyebrow =
-    "text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-text";
 
 function normalize(value: string) {
     return value
@@ -237,18 +234,6 @@ export default function FaqExperience() {
 
             <header className={styles.hero}>
 
-                <span
-                    aria-hidden="true"
-                    className={styles.heroWatermark}
-                >
-                    ELYSÈA
-                </span>
-
-                <div
-                    aria-hidden="true"
-                    className={styles.heroOrbit}
-                />
-
                 <div className={`${container} relative`}>
 
                     <nav
@@ -272,44 +257,13 @@ export default function FaqExperience() {
 
                     <div className={styles.heroContent}>
 
-                        <Image
-                            src={CLINIC_MEDIA.brandEmblem}
-                            alt=""
-                            width={64}
-                            height={64}
-                            className="mx-auto mb-7 h-16 w-16
-                                object-contain"
-                        />
-
-                        <div className={styles.heroEyebrow}>
-
-                            <span aria-hidden="true" />
-
-                            The Elysèa knowledge lounge
-
-                            <span aria-hidden="true" />
-
-                        </div>
-
                         <h1 className={styles.heroTitle}>
-
-                            <span className={styles.titleMask}>
-                                <span>A little more</span>
-                            </span>
-
-                            <span className={styles.titleMask}>
-                                <span className={styles.titleAccent}>
-                                    clarity.
-                                </span>
-                            </span>
-
+                            Common questions
                         </h1>
 
                         <p className={styles.heroDescription}>
 
-                            Understanding begins with a question.
-                            Find helpful information about our
-                            clinic, treatments and consultations.
+                            Search for a topic, or browse the full list below.
 
                         </p>
 
@@ -337,7 +291,7 @@ export default function FaqExperience() {
                                 <Search
                                     aria-hidden="true"
                                     className="h-5 w-5 shrink-0
-                                        text-copper-text sm:h-6 sm:w-6"
+                                        text-wine sm:h-6 sm:w-6"
                                 />
 
                                 <input
@@ -399,14 +353,6 @@ export default function FaqExperience() {
 
                         <div className={styles.quickSearches}>
 
-                            <span className="text-[10px]
-                                font-semibold uppercase
-                                tracking-widest text-cream/80">
-
-                                Explore
-
-                            </span>
-
                             {quickSearches.map((item) => (
 
                                 <button
@@ -430,20 +376,6 @@ export default function FaqExperience() {
 
                         </div>
 
-                        <a
-                            href="#faq"
-                            className={styles.scrollPrompt}
-                        >
-
-                            Browse all questions
-
-                            <ArrowDown
-                                aria-hidden="true"
-                                className="h-4 w-4"
-                            />
-
-                        </a>
-
                     </div>
 
                 </div>
@@ -465,28 +397,11 @@ export default function FaqExperience() {
 
                         <div className="lg:col-span-8">
 
-                            <p className={eyebrow}>
-                                Clarity before care
-                            </p>
-
                             <h2
-                                id="faq-heading"
-                                tabIndex={-1}
-                                className="mt-5 font-display
-                                    text-[clamp(2.8rem,5.5vw,5.2rem)]
-                                    font-medium leading-[1.04]
-                                    tracking-[-0.045em]"
+                                id="faq-heading" tabIndex={-1}
+                                className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                             >
-
-                                Your questions.
-
-                                <span className="block italic
-                                    text-copper-text">
-
-                                    Thoughtful answers.
-
-                                </span>
-
+                                Browse by topic
                             </h2>
 
                         </div>
@@ -495,8 +410,7 @@ export default function FaqExperience() {
                             leading-[1.85] text-plum/80
                             lg:col-span-4 lg:justify-self-end">
 
-                            Explore the topics below to find
-                            information relevant to your enquiry.
+                            Pick a topic to narrow the list.
 
                         </p>
 
@@ -593,7 +507,7 @@ export default function FaqExperience() {
                                 onClick={resetSearch}
                                 className="inline-flex min-h-11
                                     items-center gap-2 text-xs
-                                    font-semibold text-copper-text
+                                    font-semibold text-wine
                                     underline underline-offset-4"
                             >
 
@@ -711,7 +625,7 @@ export default function FaqExperience() {
                                     <h3 className="mt-6 font-display
                                         text-3xl sm:text-4xl">
 
-                                        Let&apos;s find another way.
+                                        No questions match that search
 
                                     </h3>
 
@@ -719,10 +633,7 @@ export default function FaqExperience() {
                                         max-w-sm text-sm
                                         leading-[1.85] text-plum/80">
 
-                                        We couldn&apos;t find an answer
-                                        matching your search.
-                                        Try another phrase or
-                                        speak directly with our clinic.
+                                        Try a shorter phrase such as “price” or “hours”, or ask the clinic directly.
 
                                     </p>
 
@@ -783,45 +694,19 @@ export default function FaqExperience() {
                                         className={styles.assistanceLighting}
                                     />
 
-                                    <p className={styles.assistanceCaption}>
-
-                                        A personal welcome.
-
-                                    </p>
-
                                 </div>
 
                                 <div className={styles.assistanceContent}>
 
-                                    <p className="text-[10px]
-                                        font-semibold uppercase
-                                        tracking-[0.2em] text-gild">
-
-                                        Personal assistance
-
-                                    </p>
-
-                                    <h2 className="mt-4 font-display
-                                        text-4xl leading-tight
-                                        tracking-tight">
-
-                                        Still have
-
-                                        <span className="block italic
-                                            text-gild">
-
-                                            a question?
-
-                                        </span>
-
+                                    <h2 className="font-display text-3xl font-medium leading-tight tracking-tight">
+                                        Ask the clinic
                                     </h2>
 
                                     <p className="mt-4 text-sm
                                         leading-[1.85] text-cream/85">
 
-                                        Some questions are best
-                                        discussed personally.
-                                        Connect directly with our clinic.
+                                        If your question isn&apos;t here, message or call
+                                        and the clinic will answer it directly.
 
                                     </p>
 
@@ -927,7 +812,7 @@ export default function FaqExperience() {
                                     items-center justify-between
                                     gap-3 px-2 text-xs
                                     font-medium text-plum/80
-                                    hover:text-copper-text"
+                                    hover:text-wine"
                             >
 
                                 Read our Google reviews
@@ -961,24 +846,11 @@ export default function FaqExperience() {
 
                         <div>
 
-                            <p className={eyebrow}>
-                                Discover a little more
-                            </p>
-
                             <h2
                                 id="discovery-title"
-                                className="mt-5 font-display
-                                    text-[clamp(2.8rem,5vw,5rem)]
-                                    font-medium leading-tight
-                                    tracking-[-0.045em]"
+                                className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                             >
-
-                                Your next
-
-                                <span className="italic text-copper-text">
-                                    {" "}chapter.
-                                </span>
-
+                                Before you book
                             </h2>
 
                         </div>
@@ -1006,18 +878,10 @@ export default function FaqExperience() {
 
                                 <div>
 
-                                    <p className="text-[10px]
-                                        uppercase tracking-[0.2em]
-                                        text-cream/85">
-
-                                        The person behind Elysèa
-
-                                    </p>
-
                                     <h3 className="mt-3 font-display
                                         text-3xl sm:text-4xl">
 
-                                        Meet your doctor.
+                                        Meet the doctor
 
                                     </h3>
 
@@ -1055,18 +919,10 @@ export default function FaqExperience() {
 
                                 <div>
 
-                                    <p className="text-[10px]
-                                        uppercase tracking-[0.2em]
-                                        text-cream/85">
-
-                                        The Elysèa environment
-
-                                    </p>
-
                                     <h3 className="mt-3 font-display
                                         text-3xl sm:text-4xl">
 
-                                        Discover our clinic.
+                                        See the clinic
 
                                     </h3>
 
@@ -1099,7 +955,7 @@ export default function FaqExperience() {
                                 hover:text-cream"
                         >
 
-                            Explore all treatments
+                            See all treatments
 
                             <ArrowUpRight
                                 aria-hidden="true"

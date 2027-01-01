@@ -38,7 +38,7 @@ const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
 const eyebrow =
-    "text-[11px] font-semibold uppercase tracking-[0.22em] text-copper-text";
+    "text-sm font-semibold text-wine";
 
 export default function VisitDetails() {
 
@@ -64,27 +64,11 @@ export default function VisitDetails() {
 
                     <div className="lg:col-span-8">
 
-                        <p className={eyebrow}>
-                            Come and meet us
-                        </p>
-
                         <h2
                             id="visit-title"
-                            className="mt-5 font-display
-                                text-[clamp(3rem,6vw,5.8rem)]
-                                font-medium leading-[1.04]
-                                tracking-[-0.045em]"
+                            className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
-
-                            Find your way
-
-                            <span className="block italic
-                                text-copper-text">
-
-                                to Elysèa.
-
-                            </span>
-
+                            Find the clinic
                         </h2>
 
                     </div>
@@ -252,7 +236,7 @@ export default function VisitDetails() {
                             text-3xl font-medium tracking-tight
                             sm:text-4xl">
 
-                            Visit Elysèa.
+                            {CLINIC.name}
 
                         </h3>
 
@@ -277,7 +261,7 @@ export default function VisitDetails() {
                             rel="noopener noreferrer"
                             className="mt-4 inline-flex min-h-11
                                 items-center gap-2 text-sm
-                                font-semibold text-copper-text"
+                                font-semibold text-wine"
                         >
 
                             Open in Google Maps
@@ -332,9 +316,9 @@ export default function VisitDetails() {
                                             {row.label}
 
                                             {isToday && (
-                                                <span className="text-[10px]
+                                                <span className="text-[13px]
                                                     font-semibold
-                                                    text-copper-text">
+                                                    text-wine">
                                                     Today
                                                 </span>
                                             )}

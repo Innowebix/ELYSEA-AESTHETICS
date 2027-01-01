@@ -13,7 +13,7 @@
             #fbf7f1 0%,
             transparent 65%
         ),
-        #f6efe7;
+        #f8f0ed;
 }
 
 .cover {
@@ -30,23 +30,6 @@
     padding-block: 68px 50px;
 }
 
-.brandWatermark {
-    position: absolute;
-    z-index: -1;
-    top: 2%;
-    left: 50%;
-    width: max-content;
-    transform: translateX(-50%);
-    color: rgba(58, 36, 48, 0.045);
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(8rem, 19vw, 19rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.08em;
-    user-select: none;
-    pointer-events: none;
-}
-
 .coverContent {
     position: relative;
     z-index: 3;
@@ -55,48 +38,15 @@
     padding-right: 12px;
 }
 
-.coverEyebrow {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    color: #87452b;
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    line-height: 1.5;
-    text-transform: uppercase;
-}
-
-.coverEyebrow > span {
-    width: 36px;
-    height: 1px;
-    flex-shrink: 0;
-    background: #b4643c;
-}
-
 .coverTitle {
+    margin-bottom: 18px;
     position: relative;
     margin-top: 28px;
     font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(4.2rem, 7.1vw, 7.8rem);
+    font-size: clamp(3.4rem, 6.2vw, 6.4rem);
     font-weight: 500;
     line-height: 0.98;
-    letter-spacing: -0.065em;
-}
-
-.titleMask {
-    display: block;
-    overflow: hidden;
-    padding-bottom: 0.12em;
-}
-
-.titleMask > span {
-    display: block;
-}
-
-.titleAccent {
-    font-style: italic;
-    color: #87452b;
+    letter-spacing: -0.04em;
 }
 
 .coverDescription {
@@ -105,13 +55,6 @@
     font-size: 15px;
     line-height: 1.9;
     color: rgba(58, 36, 48, 0.82);
-}
-
-.coverIdentity {
-    margin-top: 30px;
-    padding-top: 22px;
-    border-top: 1px solid rgba(58, 36, 48, 0.16);
-    max-width: 340px;
 }
 
 /* Architectural portrait */
@@ -130,33 +73,6 @@
     overflow: hidden;
     border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px;
     background: #e7dac8;
-}
-
-.portraitOutline {
-    position: absolute;
-    inset: -14px 13px 34px -14px;
-    z-index: -1;
-    border: 1px solid rgba(180, 100, 60, 0.45);
-    border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px;
-    pointer-events: none;
-}
-
-.portraitImage {
-    object-fit: cover;
-    object-position: center 18%;
-}
-
-.portraitCaption {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 15px;
-    color: rgba(58, 36, 48, 0.75);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
 }
 
 /* Editorial side rail */
@@ -186,7 +102,7 @@
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.07em;
-    color: #87452b;
+    color: #8a2f48;
 }
 
 /* Professional credentials */
@@ -212,11 +128,9 @@
 }
 
 .credentials dt {
-    color: #87452b;
-    font-size: 10px;
+    color: #8a2f48;
+    font-size: 13px;
     font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
 }
 
 .credentials dd {
@@ -297,14 +211,13 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #b4643c;
+    background: #b34a64;
 }
 
 .stepNumber {
-    color: #87452b;
+    color: #8a2f48;
     font-family: var(--font-display), Georgia, serif;
     font-size: clamp(3.5rem, 5vw, 5rem);
-    font-style: italic;
     line-height: 1;
     letter-spacing: -0.045em;
 }
@@ -353,127 +266,6 @@
     align-items: center;
     gap: 20px;
     padding: 28px 0 0;
-}
-
-/* Closing editorial */
-
-.closing {
-    position: relative;
-    padding: 110px 0 120px;
-    background:
-        radial-gradient(
-            ellipse at center,
-            #fbf7f1,
-            #f6efe7 75%
-        );
-}
-
-.closingEmblem {
-    position: relative;
-    width: 80px;
-    height: 80px;
-    margin-inline: auto;
-}
-
-/* =====================================================
-   Purposeful editorial motion
-   ===================================================== */
-
-@media (prefers-reduced-motion: no-preference) {
-
-    .coverEyebrow {
-        animation:
-            contentArrival 850ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .titleMask > span {
-        animation:
-            titleArrival 1150ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .titleMask:nth-child(2) > span {
-        animation-delay: 150ms;
-    }
-
-    .coverDescription,
-    .coverIdentity {
-        animation:
-            contentArrival 1000ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            200ms both;
-    }
-
-    .portrait {
-        animation:
-            portraitArrival 1500ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .portraitImage {
-        animation:
-            photographicArrival 2800ms
-            cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .coverRail {
-        animation:
-            contentArrival 1000ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            350ms both;
-    }
-
-    .credentials {
-        animation:
-            contentArrival 1000ms
-            cubic-bezier(0.16, 1, 0.3, 1)
-            450ms both;
-    }
-}
-
-@keyframes titleArrival {
-    from {
-        opacity: 0;
-        transform: translateY(35%);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes contentArrival {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes portraitArrival {
-    from {
-        opacity: 0.5;
-    }
-
-    to {
-        opacity: 1;
-    }
-}
-
-@keyframes photographicArrival {
-    from {
-        transform: scale(1.045);
-    }
-
-    to {
-        transform: scale(1);
-    }
 }
 
 /* =====================================================
@@ -550,22 +342,8 @@
         padding-top: 40px;
     }
 
-    .brandWatermark {
-        top: 20px;
-        font-size: 25vw;
-    }
-
     .coverContent {
         padding: 0;
-    }
-
-    .coverEyebrow {
-        font-size: 9px;
-        letter-spacing: 0.16em;
-    }
-
-    .coverEyebrow > span {
-        width: 24px;
     }
 
     .coverTitle {
@@ -578,11 +356,6 @@
         font-size: 14px;
     }
 
-    .coverIdentity {
-        margin-top: 24px;
-        padding-top: 18px;
-    }
-
     .portrait {
         width: calc(100% - 28px);
         max-width: 390px;
@@ -591,10 +364,6 @@
 
     .portraitFrame {
         aspect-ratio: 4 / 5;
-    }
-
-    .portraitOutline {
-        inset: -9px 9px 30px -9px;
     }
 
     .coverRail {
@@ -688,25 +457,12 @@
         grid-row: 3;
         padding-top: 24px;
     }
-
-    .closing {
-        padding: 70px 0 85px;
-    }
-
-    .closingEmblem {
-        width: 65px;
-        height: 65px;
-    }
 }
 
 @media (max-width: 374px) {
 
     .coverTitle {
         font-size: 3.1rem;
-    }
-
-    .portraitCaption {
-        font-size: 8px;
     }
 
     .coverRail {

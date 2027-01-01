@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/seo";
+import { isProduction, SITE_URL } from "@/lib/seo";
 import { CLINIC } from "@/lib/clinic";
 import Navbar from "@/components/navbar";
 import MobileContactBar from "@/components/mobile-contact-bar";
@@ -56,7 +56,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <html lang="en" className={`${display.variable} ${sans.variable}`}>
 
             <body>
-                <GoogleTagManager gtmId="GTM-TM8W8CM3" />
+                {isProduction && <GoogleTagManager gtmId="GTM-TM8W8CM3" />}
                 <a
                     href="#main-content"
                     className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"
@@ -69,7 +69,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         <noscript>
                             <style>{`
                                 .js-only-menu-trigger,
-                                .js-only-faq,
                                 .js-only-disclaimer {
                                     display: none !important;
                                 }
@@ -79,7 +78,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                                 aria-label="Fallback mobile navigation"
                                 className="border-b border-sand bg-cream px-6 pb-6 pt-24 xl:hidden"
                             >
-                                <p className="mb-4 text-xs font-bold uppercase tracking-widest text-copper-text">
+                                <p className="mb-4 text-sm font-bold text-wine">
                                     Explore Elysèa
                                 </p>
 
@@ -105,8 +104,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                         </div>
                     </div>
                     <Atmosphere />
+                    <MobileContactBar />
                 </SmoothScroll>
-                <MobileContactBar />
                 <div className="grain" aria-hidden="true" />
             </body>
         </html>

@@ -1,3 +1,6 @@
+import EnquiryBand from "@/components/enquiry-band";
+import { Flutes } from "@/components/flutes";
+import TreatmentRows from "@/components/treatment-rows";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -20,7 +23,7 @@ import { CLINIC } from "@/lib/clinic";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import { TREATMENT_MEDIA } from "@/lib/treatment-media";
 import { createPageMetadata } from "@/lib/seo";
-import { getBreadcrumbSchema } from "@/lib/schema";
+import { getBreadcrumbSchema, getTreatmentSchema } from "@/lib/schema";
 
 import {
     getTreatment,
@@ -68,22 +71,20 @@ export async function generateMetadata({
 const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
-const eyebrow =
-    "text-[11px] font-semibold uppercase tracking-[0.20em] text-copper-text";
 
 const consultationTopics = [
     {
-        title: "Understanding your concerns.",
+        title: "Understanding your concerns",
         description:
             "Discuss your individual concerns, relevant medical history and what you would like to achieve.",
     },
     {
-        title: "Exploring suitability.",
+        title: "Exploring suitability",
         description:
             "Ask about suitable treatment options, alternatives, potential risks and realistic expectations.",
     },
     {
-        title: "Planning your next step.",
+        title: "Planning your next step",
         description:
             "Discuss preparation, aftercare, recovery considerations, availability and costs before making a decision.",
     },
@@ -161,6 +162,7 @@ export default async function TreatmentPage({
     return (
         <div className="relative bg-porcelain text-plum">
 
+            <JsonLd data={getTreatmentSchema(treatment)} />
             <JsonLd
                 data={getBreadcrumbSchema([
                     { name: "Home", pathname: "/" },
@@ -193,7 +195,7 @@ export default async function TreatmentPage({
                     >
                         <Link
                             href="/"
-                            className="hover:text-copper-text"
+                            className="hover:text-wine"
                         >
                             Home
                         </Link>
@@ -202,7 +204,7 @@ export default async function TreatmentPage({
 
                         <Link
                             href="/treatments"
-                            className="hover:text-copper-text"
+                            className="hover:text-wine"
                         >
                             Treatments
                         </Link>
@@ -211,7 +213,7 @@ export default async function TreatmentPage({
 
                         <Link
                             href={category.href}
-                            className="hover:text-copper-text"
+                            className="hover:text-wine"
                         >
                             {category.name}
                         </Link>
@@ -228,42 +230,14 @@ export default async function TreatmentPage({
                         <figure className={styles.heroPhotograph}>
 
                             {media && (
-                                <Image
+                                <Flutes
                                     src={media.src}
                                     alt=""
-                                    fill
-                                    priority
                                     sizes="(min-width:1440px) 1312px, 100vw"
-                                    className={styles.heroImage}
-                                    style={{
-                                        objectPosition:
-                                            media.position,
-                                    }}
+                                    position={media.position}
+                                    ribs={12}
                                 />
                             )}
-
-                            <div
-                                aria-hidden="true"
-                                className={styles.heroLighting}
-                            />
-
-                            <div className={styles.photoEdition}>
-
-                                <span>
-                                    Elysèa
-                                </span>
-
-                                <span>
-                                    Collection {category.number}
-                                </span>
-
-                            </div>
-
-                            <figcaption
-                                className={styles.photoCaption}
-                            >
-                                {category.name} collection imagery
-                            </figcaption>
 
                         </figure>
 
@@ -271,35 +245,12 @@ export default async function TreatmentPage({
 
                             <div className={styles.panelContent}>
 
-                                <Link
-                                    href={category.href}
-                                    className="inline-flex items-center
-                                        gap-3 text-[11px] font-semibold
-                                        uppercase tracking-[0.18em]
-                                        text-copper-text"
-                                >
-                                    <span
-                                        aria-hidden="true"
-                                        className="h-px w-8 bg-copper"
-                                    />
-
-                                    {category.subtitle}
-                                </Link>
-
                                 <h1 className={styles.heroTitle}>
                                     {treatment.name}
                                 </h1>
 
-                                <p className={styles.heroAccent}>
-                                    Care, with consideration.
-                                </p>
-
                                 <p className={styles.heroDescription}>
-                                    Explore this treatment at
-                                    {" "}{CLINIC.name}{" "}
-                                    and discuss your individual
-                                    concerns, suitability and available
-                                    options with our clinic.
+                                    Ask {CLINIC.doctor.name} whether {treatment.name} suits you, what it involves and which alternatives to consider.
                                 </p>
 
                                 <div className={styles.heroActions}>
@@ -319,7 +270,7 @@ export default async function TreatmentPage({
                                             className="h-4 w-4"
                                         />
 
-                                        Treatment enquiry
+                                        Ask about this treatment
 
                                         <ArrowUpRight
                                             aria-hidden="true"
@@ -335,9 +286,9 @@ export default async function TreatmentPage({
                                         className="group inline-flex min-h-11
                                             items-center gap-3 text-sm
                                             font-semibold text-plum
-                                            hover:text-copper-text"
+                                            hover:text-wine"
                                     >
-                                        Discover more
+                                        What to know first
 
                                         <ArrowDown
                                             aria-hidden="true"
@@ -397,22 +348,9 @@ export default async function TreatmentPage({
 
                     <div className="lg:col-span-8">
 
-                        <div className="flex items-center gap-3">
-
-                            <span className="h-px w-9 bg-copper" />
-
-                            <p className={eyebrow}>
-                                The treatment experience
-                            </p>
-
-                        </div>
-
                         <h2
                             id="overview-title"
-                            className="mt-5 max-w-3xl font-display
-                                text-[clamp(2.7rem,5vw,4.8rem)]
-                                font-medium leading-[1.05]
-                                tracking-[-0.045em]"
+                            className="max-w-3xl font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
                             {reviewed ? treatment.name : consultation?.heading ?? "Your consultation"}
                         </h2>
@@ -480,43 +418,24 @@ export default async function TreatmentPage({
                                 border-plum/15 pt-10 sm:mt-20"
                         >
 
-                            <p className={eyebrow}>
-                                Your consultation
-                            </p>
+                            <h3 className="font-display text-3xl font-medium tracking-tight">
 
-                            <h3 className="mt-4 font-display
-                                text-3xl font-medium tracking-tight
-                                sm:text-4xl">
-
-                                A considered next step.
+                                What to expect at your consultation
 
                             </h3>
 
-                            <div className="mt-8 space-y-3">
+                            <div className="mt-8 border-b border-plum/15">
 
                                 {consultationTopics.map(
                                     (topic, index) => (
 
                                     <article
                                         key={topic.title}
-                                        className="group grid
-                                            grid-cols-[42px_1fr]
-                                            gap-4 rounded-[20px]
-                                            border border-plum/10
-                                            bg-cream p-5
-                                            transition-colors
-                                            hover:border-copper/40
-                                            sm:grid-cols-[68px_1fr]
-                                            sm:gap-6 sm:p-7"
+                                        className="group grid grid-cols-[36px_1fr] gap-3 border-t border-plum/15 py-6 sm:grid-cols-[56px_1fr]"
                                     >
 
-                                        <span className="font-display
-                                            text-3xl italic
-                                            text-copper-text
-                                            sm:text-4xl">
-
-                                            {String(index + 1)
-                                                .padStart(2, "0")}
+                                        <span className="font-display text-2xl text-wine">
+                                            {index + 1}
 
                                         </span>
 
@@ -555,59 +474,19 @@ export default async function TreatmentPage({
 
                         <div className={styles.enquiryPanel}>
 
-                            <div
-                                aria-hidden="true"
-                                className={styles.enquiryOrbit}
-                            />
-
                             <div className="relative">
 
-                                <p className="text-[10px] font-semibold
-                                    uppercase tracking-[0.20em]
-                                    text-gild">
-
-                                    Personalised consultation
-
-                                </p>
-
-                                <h2 className="mt-5 font-display
-                                    text-4xl font-medium
-                                    leading-tight tracking-tight">
-
-                                    It starts with
-                                    <span className="block italic text-gild">
-                                        a conversation.
-                                    </span>
-
+                                <h2 className="font-display text-3xl font-medium leading-tight tracking-tight">
+                                    Ask about {treatment.name}
                                 </h2>
 
                                 <p className="mt-5 text-sm
                                     leading-[1.85] text-cream/85">
 
-                                    Speak with our clinic about
-                                    this treatment and available
-                                    consultation appointments.
+                                    Find out whether it suits you, what it costs
+                                    and when you can come in.
 
                                 </p>
-
-                                <div className="mt-8 border-y
-                                    border-cream/15 py-5">
-
-                                    <p className="text-[10px] uppercase
-                                        tracking-widest text-cream/75">
-
-                                        Your selected treatment
-
-                                    </p>
-
-                                    <p className="mt-2 font-display
-                                        text-xl leading-tight">
-
-                                        {treatment.name}
-
-                                    </p>
-
-                                </div>
 
                                 <a
                                     href={treatment.whatsappUrl}
@@ -700,51 +579,18 @@ export default async function TreatmentPage({
 
                         </figure>
 
-                        <div className="mt-4 flex items-center
-                            justify-between gap-4 text-[10px]
-                            font-semibold uppercase
-                            tracking-widest text-plum/75">
-
-                            <span>Meet your doctor</span>
-
-                            <span>ELYSÈA</span>
-
-                        </div>
-
                     </div>
 
                     <div className="relative lg:col-span-7
                         lg:pl-16 xl:pl-24">
 
-                        <span
-                            aria-hidden="true"
-                            className={styles.doctorWatermark}
-                        >
-                            ELYSÈA
-                        </span>
-
                         <div className="relative">
-
-                            <p className={eyebrow}>
-                                The person behind your care
-                            </p>
 
                             <h2
                                 id="doctor-title"
-                                className="mt-5 font-display
-                                    text-[clamp(2.8rem,5vw,5rem)]
-                                    font-medium leading-[1.03]
-                                    tracking-[-0.045em]"
+                                className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                             >
-                                {CLINIC.doctor.nameParts.prefix}
-
-                                <span className="block italic
-                                    text-copper-text">
-
-                                    {CLINIC.doctor.nameParts.suffix}
-
-                                </span>
-
+                                {CLINIC.doctor.name}
                             </h2>
 
                             <p className="mt-5 text-sm
@@ -758,7 +604,7 @@ export default async function TreatmentPage({
                                 leading-relaxed text-plum/80">
 
                                 {CLINIC.doctor.qualifications}
-                                {" · "}
+                                {", "}
                                 {CLINIC.doctor.additionalDesignations}
 
                             </p>
@@ -787,7 +633,7 @@ export default async function TreatmentPage({
                                     hover:bg-plum hover:text-cream"
                             >
 
-                                Discover our story
+                                More about the doctor
 
                                 <ArrowUpRight
                                     aria-hidden="true"
@@ -820,24 +666,11 @@ export default async function TreatmentPage({
 
                     <div className="lg:col-span-5">
 
-                        <p className={eyebrow}>
-                            Before your visit
-                        </p>
-
                         <h2
                             id="questions-title"
-                            className="mt-5 font-display
-                                text-[clamp(2.7rem,5vw,4.8rem)]
-                                font-medium leading-[1.05]
-                                tracking-[-0.045em]"
+                            className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                         >
-                            A little more
-                            <span className="block italic
-                                text-copper-text">
-
-                                clarity.
-
-                            </span>
+                            Questions people ask
                         </h2>
 
                         <p className="mt-6 max-w-sm text-sm
@@ -853,10 +686,10 @@ export default async function TreatmentPage({
                             href="/faq"
                             className="mt-7 inline-flex min-h-11
                                 items-center gap-3 text-sm
-                                font-semibold text-copper-text"
+                                font-semibold text-wine"
                         >
 
-                            Explore all FAQs
+                            Read all questions
 
                             <ArrowUpRight
                                 aria-hidden="true"
@@ -920,26 +753,11 @@ export default async function TreatmentPage({
 
                             <div>
 
-                                <p className={eyebrow}>
-                                    The {category.subtitle} collection
-                                </p>
-
                                 <h2
                                     id="related-title"
-                                    className="mt-4 font-display
-                                        text-[clamp(2.6rem,5vw,4.5rem)]
-                                        font-medium leading-tight
-                                        tracking-[-0.04em]"
+                                    className="font-display text-[clamp(2.2rem,4vw,3.6rem)] font-medium leading-[1.08] tracking-[-0.03em]"
                                 >
-
-                                    More to
-                                    <span className="italic
-                                        text-copper-text">
-
-                                        {" "}discover.
-
-                                    </span>
-
+                                    Other {category.name.toLowerCase()} treatments
                                 </h2>
 
                             </div>
@@ -948,112 +766,20 @@ export default async function TreatmentPage({
                                 href={category.href}
                                 className="inline-flex min-h-11
                                     items-center gap-3 text-sm
-                                    font-semibold text-copper-text"
+                                    font-semibold text-wine"
                             >
                                 <ArrowLeft
                                     aria-hidden="true"
                                     className="h-4 w-4"
                                 />
 
-                                Back to collection
+                                All {category.name.toLowerCase()} treatments
 
                             </Link>
 
                         </div>
 
-                        <ul className="grid gap-4 sm:grid-cols-2
-                            lg:grid-cols-3">
-
-                            {related.map((item, index) => (
-
-                                <li key={item.id}>
-
-                                    <Link
-                                        href={item.href}
-                                        className={`${styles.relatedTile}
-                                            group relative flex
-                                            min-h-[250px] flex-col
-                                            justify-between overflow-hidden
-                                            rounded-[24px] p-6 sm:p-8
-                                            ${
-                                                index === 0
-                                                    ? "bg-plum text-cream"
-                                                    : "border border-plum/15 bg-porcelain text-plum"
-                                            }`}
-                                    >
-
-                                        <div
-                                            aria-hidden="true"
-                                            className={`${styles.relatedOrbit}
-                                                ${
-                                                    index === 0
-                                                        ? "border-cream/10"
-                                                        : "border-copper/15"
-                                                }`}
-                                        />
-
-                                        <div className="relative">
-
-                                            <p className={`text-[10px]
-                                                font-semibold uppercase
-                                                tracking-widest
-                                                ${
-                                                    index === 0
-                                                        ? "text-gild"
-                                                        : "text-copper-text"
-                                                }`}>
-
-                                                {category.name}
-
-                                            </p>
-
-                                            <h3 className="mt-6
-                                                font-display text-3xl
-                                                font-medium leading-tight
-                                                tracking-tight">
-
-                                                {item.name}
-
-                                            </h3>
-
-                                        </div>
-
-                                        <div className="relative mt-10
-                                            flex items-center
-                                            justify-between gap-3">
-
-                                            <span className="text-sm
-                                                font-semibold">
-
-                                                Discover treatment
-
-                                            </span>
-
-                                            <span className="grid
-                                                h-11 w-11 shrink-0
-                                                place-items-center
-                                                rounded-full border
-                                                border-current">
-
-                                                <ArrowUpRight
-                                                    aria-hidden="true"
-                                                    className="h-5 w-5
-                                                        motion-safe:transition-transform
-                                                        motion-safe:group-hover:-translate-y-0.5
-                                                        motion-safe:group-hover:translate-x-0.5"
-                                                />
-
-                                            </span>
-
-                                        </div>
-
-                                    </Link>
-
-                                </li>
-
-                            ))}
-
-                        </ul>
+                        <TreatmentRows treatments={related} />
 
                         <p className="mt-5 text-xs
                             leading-relaxed text-plum/75">
@@ -1072,113 +798,7 @@ export default async function TreatmentPage({
 
             {/* 06 — Closing consultation experience */}
 
-            <section
-                aria-labelledby="closing-title"
-                className={styles.closingSection}
-            >
-
-                <div className={styles.closingMedia}>
-
-                    <Image
-                        src={CLINIC_MEDIA.receptionWide}
-                        alt=""
-                        fill
-                        sizes="(min-width:1024px) 65vw, 100vw"
-                        className="object-cover"
-                    />
-
-                </div>
-
-                <div
-                    aria-hidden="true"
-                    className={styles.closingLighting}
-                />
-
-                <div className={`${container} relative z-10`}>
-
-                    <div className="max-w-2xl">
-
-                        <p className="text-[11px] font-semibold
-                            uppercase tracking-[0.22em] text-gild">
-
-                            Your next chapter
-
-                        </p>
-
-                        <h2
-                            id="closing-title"
-                            className="mt-5 font-display
-                                text-[clamp(3rem,6vw,5.8rem)]
-                                font-medium leading-[1.04]
-                                tracking-[-0.045em]"
-                        >
-
-                            Care begins
-                            <span className="block italic text-gild">
-
-                                with you.
-
-                            </span>
-
-                        </h2>
-
-                        <p className="mt-6 max-w-md text-[15px]
-                            leading-[1.85] text-cream/85">
-
-                            Have questions about {treatment.name}?
-                            Connect with our clinic to discuss
-                            your concerns and consultation
-                            availability.
-
-                        </p>
-
-                        <div className="mt-8 flex flex-wrap gap-3">
-
-                            <a
-                                href={treatment.whatsappUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex min-h-12
-                                    items-center gap-3 rounded-full
-                                    bg-cream px-6 py-3 text-sm
-                                    font-semibold text-plum
-                                    hover:bg-sand"
-                            >
-
-                                <MessageCircle
-                                    aria-hidden="true"
-                                    className="h-4 w-4"
-                                />
-
-                                Enquire on WhatsApp
-
-                            </a>
-
-                            <Link
-                                href="/contact"
-                                className="inline-flex min-h-12
-                                    items-center gap-3 rounded-full
-                                    border border-cream/40 px-6 py-3
-                                    text-sm font-semibold
-                                    hover:bg-cream/10"
-                            >
-
-                                Contact our clinic
-
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="h-4 w-4"
-                                />
-
-                            </Link>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
+            <EnquiryBand topic={treatment.name} />
 
         </div>
     );

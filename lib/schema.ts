@@ -1,4 +1,5 @@
 import type { InsightArticle } from "./insights";
+import type { Treatment } from "./treatments";
 import { CLINIC_MEDIA } from "./clinic-media";
 import { CLINIC, HOURS } from "./clinic";
 import {
@@ -23,6 +24,7 @@ export function getClinicSchema() {
                 url: absoluteUrl("/"),
                 description: SITE_DESCRIPTION,
                 telephone: CLINIC.phone,
+                email: CLINIC.email,
                 hasMap: CLINIC.mapsUrl,
                 geo: {
                     "@type": "GeoCoordinates",
@@ -99,6 +101,27 @@ export function getDoctorSchema() {
     };
 }
 
+export function getTreatmentSchema(treatment: Treatment) {
+    if (!SITE_URL) return null;
+
+    return {
+        "@context": context,
+        "@type": "Service",
+        "@id": `${absoluteUrl(treatment.href)}#service`,
+        name: treatment.name,
+        serviceType: treatment.categoryName,
+        url: absoluteUrl(treatment.href),
+        areaServed: { "@type": "City", name: CLINIC.city },
+        provider: {
+            "@type": "MedicalClinic",
+            "@id": `${SITE_URL}/#clinic`,
+            name: SITE_NAME,
+            url: absoluteUrl("/"),
+            telephone: CLINIC.phone,
+        },
+    };
+}
+
 interface Breadcrumb {
     name: string;
     pathname: string;
@@ -133,6 +156,8 @@ export function getGuideSchema(article: InsightArticle, cover?: string) {
         headline: article.title,
         description: article.excerpt,
         inLanguage: "en-IN",
+        dateModified: article.updatedOn,
+        author: { "@id": `${SITE_URL}/#clinic`, "@type": "MedicalClinic", name: CLINIC.name },
         image: absoluteUrl(cover ?? CLINIC_MEDIA.receptionWide),
         publisher: {
             "@type": "MedicalClinic",

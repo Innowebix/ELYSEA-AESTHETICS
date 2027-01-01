@@ -18,14 +18,11 @@
 		"test:clinic": "node scripts/verify-clinic.cjs"
 	},
 	"dependencies": {
-		"@next/third-parties": "^16.5.3",
-		"@radix-ui/react-accordion": "^1.2.1",
+		"@next/third-parties": "16.4.6",
 		"@radix-ui/react-dialog": "^1.1.2",
 		"@radix-ui/react-slot": "^1.1.0",
 		"class-variance-authority": "^0.7.0",
 		"clsx": "^2.1.1",
-		"framer-motion": "^11.11.9",
-		"gsap": "3.15.1",
 		"lenis": "^1.1.14",
 		"lucide-react": "^0.451.0",
 		"next": "16.4.6",

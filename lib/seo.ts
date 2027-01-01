@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { CLINIC } from "./clinic";
 
 const productionOrigin = "https://www.elyseaaesthetics.in";
-const isProduction =
+export const isProduction =
     process.env.VERCEL_ENV === "production" &&
     process.env.NODE_ENV === "production";
 
@@ -27,16 +27,31 @@ function resolveSiteUrl(): string | undefined {
         );
     }
 
-    return url.origin;
+    // The bare domain is the same website; canonical addresses use www.
+    return url.hostname === new URL(productionOrigin).hostname.replace(/^www\./, "")
+        ? productionOrigin
+        : url.origin;
 }
 
 export const SITE_URL = resolveSiteUrl();
 
-// Preview builds stay noindex even when they inherit production settings.
-export const SITE_INDEXING_ENABLED =
-    isProduction && Boolean(SITE_URL) &&
-    (process.env.SITE_INDEXING_ENABLED === "true" ||
-        (process.env.SITE_INDEXING_ENABLED === undefined && SITE_URL === productionOrigin));
+function resolveIndexing(): boolean {
+    const raw = process.env.SITE_INDEXING_ENABLED?.trim().toLowerCase();
+
+    if (raw && raw !== "true" && raw !== "false") {
+        throw new Error(
+            "SITE_INDEXING_ENABLED must be true, false or empty."
+        );
+    }
+
+    // Preview builds stay noindex even when they inherit production settings.
+    if (!isProduction || !SITE_URL) return false;
+
+    // Without an explicit choice, only the clinic's own domain is indexed.
+    return raw ? raw === "true" : SITE_URL === productionOrigin;
+}
+
+export const SITE_INDEXING_ENABLED = resolveIndexing();
 
 export const SITE_NAME = CLINIC.name;
 

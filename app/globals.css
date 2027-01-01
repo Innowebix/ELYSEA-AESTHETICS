@@ -4,32 +4,16 @@
 
 @layer base {
 	:root {
-		--background: 34 43% 94%;
+		--background: 16 44% 95%;
 		--foreground: 327 25% 13%;
-		--card: 36 50% 97%;
-		--card-foreground: 327 25% 13%;
-		--popover: 36 50% 97%;
-		--popover-foreground: 327 25% 13%;
-		--primary: 327 23% 18%;
-		--primary-foreground: 36 45% 96%;
-		--secondary: 16 57% 88%;
-		--secondary-foreground: 327 23% 18%;
-		--muted: 34 30% 89%;
-		--muted-foreground: 327 10% 40%;
-		--accent: 16 57% 88%;
-		--accent-foreground: 327 23% 18%;
-		--destructive: 354 58% 42%;
-		--destructive-foreground: 36 45% 96%;
 		--border: 35 32% 83%;
-		--input: 35 32% 83%;
-		--ring: 20 49% 47%;
 		--radius: 1rem;
 	}
 
 	* {
 		@apply border-border;
 		scrollbar-width: thin;
-		scrollbar-color: #b4643c #efe5d6;
+		scrollbar-color: #b34a64 #f1e3df;
 	}
 
 	html {
@@ -53,12 +37,12 @@
 		height: 8px;
 	}
 	::-webkit-scrollbar-track {
-		background: #efe5d6;
+		background: #f1e3df;
 	}
 	::-webkit-scrollbar-thumb {
-		background: linear-gradient(180deg, #b4643c, #c4526a);
+		background: linear-gradient(180deg, #b34a64, #c4526a);
 		border-radius: 999px;
-		border: 2px solid #efe5d6;
+		border: 2px solid #f1e3df;
 	}
 	::-webkit-scrollbar-thumb:hover {
 		background: #c4526a;
@@ -125,244 +109,62 @@ html.lenis body {
 	color: transparent;
 }
 
-
-
-/* ---- Shimmering gradient type ---- */
-.shimmer-text {
-	background-size: 220% 100%;
-	animation: shimmer 9s ease-in-out infinite;
+/* ---- Reading progress ----
+   Shown only where the browser can tie it to scrolling by itself. */
+.scroll-progress {
+	display: none;
 }
 
-@keyframes shimmer {
-	0%,
-	100% {
-		background-position: 0% 50%;
-	}
-	50% {
-		background-position: 100% 50%;
-	}
-}
-
-/* ---- Breathing ---- */
-.breath-ring {
-	animation: breathe 12s ease-in-out infinite;
-}
-.breath-ring-delay {
-	animation-delay: 0.6s;
-}
-.breath-core {
-	animation: breathe-core 12s ease-in-out infinite;
-}
-
-@keyframes breathe {
-	0%,
-	100% {
-		transform: scale(0.72);
-		opacity: 0.35;
-	}
-	33% {
-		transform: scale(1.08);
-		opacity: 0.9;
-	}
-	50% {
-		transform: scale(1.08);
-		opacity: 0.75;
-	}
-	85% {
-		transform: scale(0.72);
-		opacity: 0.35;
+@supports (animation-timeline: scroll()) {
+	.scroll-progress {
+		position: fixed;
+		inset: 0 0 auto;
+		z-index: 60;
+		display: block;
+		height: 2px;
+		background: #8a2f48;
+		transform-origin: left;
+		animation: reading linear both;
+		animation-timeline: scroll(root);
 	}
 }
 
-@keyframes breathe-core {
-	0%,
-	100% {
-		transform: scale(0.8);
-	}
-	33%,
-	50% {
-		transform: scale(1.5);
-	}
-	85% {
-		transform: scale(0.8);
+@keyframes reading {
+	from {
+		transform: scaleX(0);
 	}
 }
 
-.logo-halo {
-	animation: halo 6s ease-in-out infinite;
+/* ---- Ribbed wall ----
+   Vertical panel joints, as on the clinic's reception wall. */
+.ribbed {
+	background-image: repeating-linear-gradient(
+		90deg,
+		rgba(58, 36, 48, 0.075) 0 1px,
+		transparent 1px calc(100% / 18)
+	);
 }
 
-@keyframes halo {
-	0%,
-	100% {
-		opacity: 0.25;
-		transform: scale(0.9);
-	}
-	50% {
-		opacity: 0.6;
-		transform: scale(1.15);
-	}
-}
-
-/* ---- Dust & light ---- */
-.dust-mote {
-	animation-name: drift;
-	animation-timing-function: ease-in-out;
-	animation-iteration-count: infinite;
-	filter: blur(0.4px);
-}
-
-@keyframes drift {
-	0% {
-		transform: translate3d(0, 0, 0);
-		opacity: 0;
-	}
-	15% {
-		opacity: 0.7;
-	}
-	50% {
-		transform: translate3d(26px, -46px, 0);
-		opacity: 0.5;
-	}
-	85% {
-		opacity: 0.6;
-	}
-	100% {
-		transform: translate3d(-14px, -96px, 0);
-		opacity: 0;
-	}
-}
-
-.story-shaft {
-	animation: shaft 9s ease-in-out infinite;
-}
-
-@keyframes shaft {
-	0%,
-	100% {
-		opacity: 0.25;
-		transform: translateX(0);
-	}
-	50% {
-		opacity: 0.7;
-		transform: translateX(10px);
-	}
-}
-
-.story-rain {
-	animation: rain 3.4s linear infinite;
-}
-
-@keyframes rain {
-	0% {
-		opacity: 0;
-		transform: translateY(-24px);
-	}
-	25% {
-		opacity: 0.6;
-	}
-	100% {
-		opacity: 0;
-		transform: translateY(70px);
-	}
-}
-
-.story-hand {
-	transform-origin: 240px 250px;
-	animation: hand 24s linear infinite;
-}
-
-@keyframes hand {
-	to {
-		transform: rotate(360deg);
-	}
-}
-
-.story-ripple {
-	transform-origin: 240px 260px;
-	animation: ripple 5.5s ease-out infinite;
-}
-
-@keyframes ripple {
-	0% {
-		transform: scale(0.6);
-		opacity: 0;
-	}
-	25% {
-		opacity: 0.7;
-	}
-	100% {
-		transform: scale(1.25);
-		opacity: 0;
-	}
-}
-
-.story-wave {
-	transform-origin: center bottom;
-	animation: wave 1.9s ease-in-out infinite;
-}
-
-@keyframes wave {
-	0%,
-	100% {
-		transform: scaleY(0.35);
-	}
-	50% {
-		transform: scaleY(1);
-	}
-}
-
-.story-bloom {
-	animation: bloom 7s ease-in-out infinite;
-}
-
-@keyframes bloom {
-	0%,
-	100% {
-		opacity: 0.5;
-		transform: scale(0.94);
-		transform-origin: center;
-	}
-	50% {
-		opacity: 1;
-		transform: scale(1.08);
-		transform-origin: center;
-	}
-}
-
-.story-twinkle {
-	animation: twinkle 4.5s ease-in-out infinite;
-}
-
-@keyframes twinkle {
-	0%,
-	100% {
-		opacity: 0.25;
-	}
-	50% {
-		opacity: 1;
-	}
-}
-
-/* ---- Hero line-art draw-on ---- */
-.face-draw {
-	stroke-dasharray: 1;
-	stroke-dashoffset: 1;
-	opacity: 0;
-	animation: face-draw 1.7s ease-in-out forwards;
-}
-
-@keyframes face-draw {
-	0% {
-		stroke-dashoffset: 1;
-		opacity: 0;
-	}
-	10% {
-		opacity: 1;
-	}
-	100% {
-		stroke-dashoffset: 0;
-		opacity: 1;
+/* ---- Disclosures ----
+   Panels open to their own height where the browser supports it. */
+@supports (interpolate-size: allow-keywords) {
+	@media (prefers-reduced-motion: no-preference) {
+		details {
+			interpolate-size: allow-keywords;
+		}
+		details::details-content {
+			height: 0;
+			overflow: clip;
+			opacity: 0;
+			transition:
+				height 420ms cubic-bezier(0.16, 1, 0.3, 1),
+				opacity 300ms ease,
+				content-visibility 420ms allow-discrete;
+		}
+		details[open]::details-content {
+			height: auto;
+			opacity: 1;
+		}
 	}
 }
 
@@ -376,54 +178,13 @@ html.lenis body {
 		transition-duration: 0.01ms !important;
 	}
 
-	.animate-marquee,
 	.animate-aurora-a,
 	.animate-aurora-b,
-	.animate-spin-slow,
-	.animate-float,
-	.animate-ping,
-	.grain,
-	.shimmer-text,
-	.breath-ring,
-	.breath-core,
-	.logo-halo,
-	.dust-mote,
-	.story-shaft,
-	.story-rain,
-	.story-hand,
-	.story-ripple,
-	.story-wave,
-	.story-bloom,
-	.story-twinkle {
+	.grain {
 		animation: none !important;
-	}
-	.face-draw {
-		animation: none !important;
-		stroke-dashoffset: 0;
-		opacity: 1;
 	}
 	html {
 		scroll-behavior: auto;
-	}
-}
-
-/* =========================================
-   ELYSÈA - GOOGLE MAP STYLING
-========================================= */
-
-.clinic-map-frame {
-	filter: grayscale(0.78) sepia(0.14) saturate(0.82) contrast(0.96) brightness(1.03);
-	transition: filter 450ms ease;
-}
-
-.clinic-map-frame:hover,
-.clinic-map-frame:focus-visible {
-	filter: grayscale(0.2) sepia(0.04) saturate(0.95) contrast(1);
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.clinic-map-frame {
-		transition: none;
 	}
 }
 
@@ -458,12 +219,4 @@ html.lenis body {
 
 #main-content {
     scroll-margin-top: 88px;
-}
-
-@media (forced-colors: active) {
-    .shimmer-text {
-        background: none !important;
-        color: CanvasText !important;
-        -webkit-text-fill-color: CanvasText !important;
-    }
 }

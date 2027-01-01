@@ -1,206 +1,91 @@
-"use client";
-
 import Link from "next/link";
-import {
-    ArrowDownRight,
-    ArrowUpRight,
-    MapPin,
-    MessageCircle,
-    Star,
-} from "lucide-react";
-import { motion } from "framer-motion";
+import { CalendarDays, MapPin, Star } from "lucide-react";
 
-import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
-import { useReducedMotion } from "@/lib/use-reduced-motion";
-import { EASE_OUT, Magnetic, SplitText } from "@/components/motion";
-import { Sparkle } from "@/components/primitives";
-
-const WHATSAPP_URL = createWhatsAppUrl(
-    `Hello, I would like to request an appointment at ${CLINIC.name}.`
-);
+import BookLink from "@/components/book-link";
+import { Flutes } from "@/components/flutes";
+import OpenStatus from "@/components/open-status";
+import { CLINIC } from "@/lib/clinic";
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
 
 export default function Hero() {
-    const reduced = useReducedMotion();
-
     return (
         <section
             id="home"
-            className="relative flex min-h-[100svh] items-end overflow-hidden pb-16 pt-[clamp(9rem,28svh,16rem)] sm:pb-20 lg:items-center lg:pb-24 lg:pt-28"
+            className="ribbed relative flex flex-col bg-blush text-plum lg:min-h-[100svh]"
         >
-            {/* Atmospheric depth */}
-<div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-12 xl:px-16">
-                <div className="max-w-[780px]">
+            <div className="relative h-[34svh] min-h-[230px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[52%]">
+                <Flutes
+                    src={CLINIC_MEDIA.receptionWide}
+                    alt={`The reception at ${CLINIC.name}`}
+                    sizes="(min-width: 1024px) 94vw, 100vw"
+                    position="42% center"
+                />
+            </div>
 
-                    {/* Eyebrow */}
-                    <motion.div
-                        initial={reduced ? false : { opacity: 0, y: 16 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, ease: EASE_OUT, delay: 0.1 }}
-                        className="mb-7 flex items-center gap-3"
-                    >
-                        <span aria-hidden="true" className="h-px w-10 bg-copper" />
-                        <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-copper-text sm:text-[11px]">
-                            {CLINIC.name} · {CLINIC.city}
+            <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center px-5 pb-8 pt-7 sm:px-10 lg:px-16 lg:pb-32 lg:pt-32">
+                <div className="lg:w-[45%]">
+                    <h1 className="font-display text-[clamp(2.2rem,11vw,2.75rem)] sm:text-[clamp(2.75rem,5.5vw,5.4rem)] font-medium leading-[1.01] tracking-[-0.04em]">
+                        {/* Set lines keep the page still while the typeface loads. */}
+                        <span className="block whitespace-nowrap sm:inline lg:block">
+                            Skin, hair &amp;
+                        </span>{" "}
+                        <span className="block whitespace-nowrap sm:inline lg:block">
+                            aesthetic clinic
+                        </span>{" "}
+                        <span className="block whitespace-nowrap sm:inline lg:block">
+                            in {CLINIC.city}
                         </span>
-                        <Sparkle className="h-3 w-3 text-gild" />
-                    </motion.div>
-
-                    {/* Cinematic headline */}
-                    <h1 className="font-display text-[clamp(3.2rem,7.2vw,6.8rem)] font-medium leading-[0.98] tracking-[-0.05em] text-plum">
-                        {reduced ? (
-                            <>
-                                Skin, Hair &amp; Aesthetic{" "}
-                                <span className="mt-1 block italic text-copper-text">
-                                    Clinic in {CLINIC.city}
-                                </span>
-                            </>
-                        ) : (
-                            <>
-                                <SplitText
-                                    text="Skin, Hair & Aesthetic"
-                                    immediate
-                                    stagger={0.048}
-                                    delay={0.2}
-                                />{" "}
-                                <span className="mt-1 block italic text-copper-text">
-                                    <SplitText
-                                        text={`Clinic in ${CLINIC.city}`}
-                                        immediate
-                                        stagger={0.045}
-                                        delay={0.65}
-                                    />
-                                </span>
-                            </>
-                        )}
                     </h1>
 
-                    {/* Supporting line */}
-                    <motion.p
-                        initial={reduced ? false : { opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.9, ease: EASE_OUT, delay: 0.95 }}
-                        className="mt-7 max-w-lg text-[15px] leading-[1.85] text-plum/75 sm:mt-8 sm:text-base"
-                    >
-                        Meet {CLINIC.doctor.name}, {CLINIC.doctor.qualifications},{" "}
-                        {CLINIC.doctor.additionalDesignations} with{" "}
-                        {CLINIC.doctor.experienceYears}+ years of experience.
-                        Visit {CLINIC.name} in Zadeshwar, {CLINIC.city}.
-                    </motion.p>
+                    <p className="mt-4 max-w-md text-base leading-relaxed text-plum/85 lg:mt-7 lg:text-lg">
+                        See {CLINIC.doctor.name}, cosmetologist and trichologist
+                        with {CLINIC.doctor.experienceYears}+ years of experience,
+                        in Zadeshwar.
+                    </p>
 
-                    {/* CTAs */}
-                    <motion.div
-                        initial={reduced ? false : { opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.85, ease: EASE_OUT, delay: 1.15 }}
-                        className="mt-9 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:items-center"
-                    >
-                        <Magnetic strength={0.16}>
-                            <motion.a
-                                href={WHATSAPP_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                whileTap={reduced ? undefined : { scale: 0.97 }}
-                                className="group relative inline-flex min-h-[54px] items-center justify-center gap-3 overflow-hidden rounded-full bg-plum px-8 py-4 text-sm font-semibold text-cream shadow-[0_18px_44px_-16px_rgba(58,36,48,0.55)] transition-colors duration-300 hover:bg-copper-text"
-                            >
-                                {!reduced && (
-                                    <span
-                                        aria-hidden="true"
-                                        className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
-                                    />
-                                )}
-                                <MessageCircle aria-hidden="true" className="relative h-4 w-4" />
-                                <span className="relative">Request an Appointment</span>
-                                <ArrowUpRight
-                                    aria-hidden="true"
-                                    className="relative h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                                />
-                            </motion.a>
-                        </Magnetic>
-
+                    <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-9">
+                        <BookLink
+                            className="inline-flex min-h-14 items-center justify-center whitespace-nowrap gap-3 rounded-full bg-plum px-7 text-[15px] font-semibold text-cream transition-colors duration-300 hover:bg-wine"
+                        >
+                            <CalendarDays aria-hidden="true" className="h-5 w-5" />
+                            Request an appointment
+                        </BookLink>
                         <Link
                             href="/treatments"
-                            className="group inline-flex min-h-[54px] items-center justify-center gap-3 rounded-full border border-plum/20 bg-white/30 px-8 py-4 text-sm font-semibold text-plum backdrop-blur-sm transition-all duration-300 hover:border-copper-text hover:bg-cream/80 hover:text-copper-text"
+                            className="inline-flex min-h-14 items-center justify-center whitespace-nowrap rounded-full border border-plum/45 px-7 text-[15px] font-semibold transition-colors duration-300 hover:border-plum hover:bg-cream"
                         >
-                            Explore treatments
-                            <ArrowDownRight
-                                aria-hidden="true"
-                                className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:translate-y-0.5"
-                            />
+                            See treatments
                         </Link>
-                    </motion.div>
-
-                    {/* Minimal trust strip */}
-                    <motion.div
-                        initial={reduced ? false : { opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 1, ease: EASE_OUT, delay: 1.35 }}
-                        className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-sand/70 pt-7 sm:mt-14"
-                    >
-                        {CLINIC.reviewVerifiedOn && (
-                            <>
-                                <a
-                                    href={CLINIC.mapsUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group inline-flex items-center gap-2.5"
-                                    aria-label={`Google rating ${CLINIC.rating} out of 5`}
-                                >
-                                    <span aria-hidden="true" className="flex gap-0.5 text-gild-text">
-                                        {[1, 2, 3, 4, 5].map((s) => (
-                                            <Star key={s} className="h-3.5 w-3.5 fill-current" />
-                                        ))}
-                                    </span>
-                                    <span className="text-sm font-bold text-plum">
-                                        {CLINIC.rating.toFixed(1)}
-                                    </span>
-                                    <span className="text-xs text-plum/60">
-                                        · {CLINIC.googleReviewCount} reviews
-                                    </span>
-                                </a>
-
-                                <span aria-hidden="true" className="hidden h-4 w-px bg-sand sm:block" />
-                            </>
-                        )}
-
-                        <div className="flex items-center gap-2 text-sm text-plum/80">
-                            <MapPin aria-hidden="true" className="h-3.5 w-3.5 text-copper-text" />
-                            <span className="font-medium text-plum">{CLINIC.city}</span>
-                            <span className="text-plum/55">· Gujarat</span>
-                        </div>
-
-                        <span aria-hidden="true" className="hidden h-4 w-px bg-sand md:block" />
-
-                        <p className="hidden text-sm text-plum/80 md:block">
-                            <span className="font-semibold text-plum">
-                                {CLINIC.doctor.experienceYears}+ years
-                            </span>
-                            <span className="text-plum/55"> clinical experience</span>
-                        </p>
-                    </motion.div>
+                    </div>
                 </div>
             </div>
 
-            {/* Scroll cue — cinematic */}
-            {!reduced && (
-                <motion.div
-                    className="pointer-events-none absolute inset-x-0 bottom-5 flex justify-center lg:bottom-7"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.8, duration: 1 }}
-                    aria-hidden="true"
-                >
-                    <div className="flex flex-col items-center gap-2.5">
-                        <span className="text-[9px] font-semibold uppercase tracking-[0.28em] text-plum/40">
-                            Scroll
-                        </span>
-                        <motion.span
-                            className="h-10 w-px origin-top bg-gradient-to-b from-copper/80 via-copper/40 to-transparent"
-                            animate={{ scaleY: [0.3, 1, 0.3], opacity: [0.35, 1, 0.35] }}
-                            transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-                        />
-                    </div>
-                </motion.div>
-            )}
+            <div className="relative border-t border-plum/20 lg:absolute lg:bottom-0 lg:left-0 lg:w-[48%] lg:pl-[max(0px,calc((100vw-1440px)/2))]">
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-1 px-5 py-4 text-sm font-medium sm:px-10 lg:min-h-20 lg:pl-16 lg:pr-8">
+                    <OpenStatus />
+                    <a
+                        href={CLINIC.mapsDirectionsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+                    >
+                        <MapPin aria-hidden="true" className="h-4 w-4" />
+                        Directions to Zadeshwar
+                    </a>
+                    {CLINIC.reviewVerifiedOn && (
+                        <a
+                            href={CLINIC.mapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
+                        >
+                            <Star aria-hidden="true" className="h-4 w-4 fill-current" />
+                            {CLINIC.rating.toFixed(1)} on Google,{" "}
+                            {CLINIC.googleReviewCount} reviews
+                        </a>
+                    )}
+                </div>
+            </div>
         </section>
     );
 }

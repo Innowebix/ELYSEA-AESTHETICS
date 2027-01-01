@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo";
 import { CLINIC } from "@/lib/clinic";
+import JsonLd from "@/components/json-ld";
+import { getBreadcrumbSchema } from "@/lib/schema";
 
 import FaqExperience from "./faq-experience";
 
@@ -13,5 +15,15 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function FaqPage() {
-    return <FaqExperience />;
+    return (
+        <>
+            <JsonLd
+                data={getBreadcrumbSchema([
+                    { name: "Home", pathname: "/" },
+                    { name: "FAQs", pathname: "/faq" },
+                ])}
+            />
+            <FaqExperience />
+        </>
+    );
 }

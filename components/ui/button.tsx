@@ -10,12 +10,12 @@ const buttonVariants = cva(
             variant: {
                 default: "bg-plum text-cream shadow-sm hover:bg-ink hover:shadow-lift",
                 accent:
-                    "bg-gradient-to-r from-copper-text to-rose-text text-cream shadow-md hover:shadow-glow hover:brightness-95",
+                    "bg-gradient-to-r from-wine to-rose-text text-cream shadow-md hover:shadow-glow hover:brightness-95",
                 outline:
-                    "border border-plum/25 bg-transparent text-plum hover:border-copper hover:text-copper-text",
+                    "border border-plum/25 bg-transparent text-plum hover:border-berry hover:text-wine",
                 secondary: "bg-blush text-plum hover:bg-petal/70",
                 ghost: "text-plum hover:bg-blush/60",
-                link: "text-copper-text underline-offset-4 hover:underline",
+                link: "text-wine underline-offset-4 hover:underline",
                 inverse: "bg-cream text-plum shadow-md hover:bg-white hover:shadow-lift",
             },
             size: {

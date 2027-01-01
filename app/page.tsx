@@ -1,16 +1,16 @@
 import { CLINIC } from "@/lib/clinic";
-import TreatmentCinema from "@/components/treatment-cinema";
+import TreatmentIndex from "@/components/treatment-index";
 import JsonLd from "@/components/json-ld";
 import { getClinicSchema } from "@/lib/schema";
 import type { Metadata } from "next";
 import { createPageMetadata, SITE_NAME, SITE_DESCRIPTION } from "@/lib/seo";
 import Hero from "@/components/hero";
-import HeroStory from "@/components/hero-story";
+import DoctorEditorial from "@/components/doctor-editorial";
+import EnquiryBand from "@/components/enquiry-band";
+import GoogleReviews from "@/components/google-reviews";
 import {
-    HomeDoctor,
     HomeClinic,
     HomeFaq,
-    HomeContact,
 } from "@/components/home-sections";
 
 export const metadata: Metadata = createPageMetadata({
@@ -23,14 +23,13 @@ export default function Page() {
     return (
         <>
             <JsonLd data={getClinicSchema()} />
-            <HeroStory
-                hero={<Hero />}
-                doctor={<HomeDoctor />}
-            />
-            <TreatmentCinema />
+            <Hero />
+            <TreatmentIndex />
+            <DoctorEditorial />
+            <GoogleReviews />
             <HomeClinic />
             <HomeFaq />
-            <HomeContact />
+            <EnquiryBand />
         </>
     );
 }

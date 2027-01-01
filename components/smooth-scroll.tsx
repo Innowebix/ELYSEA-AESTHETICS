@@ -121,8 +121,13 @@ export function SmoothScroll({
         ).matches;
 
         if (lenisRef.current && !reducedMotion) {
+            // Lenis already applies the element's own scroll margin.
+            const margin = parseFloat(
+                getComputedStyle(element).scrollMarginTop
+            ) || 0;
+
             lenisRef.current.scrollTo(element, {
-                offset: -88,
+                offset: Math.min(0, margin - 88),
                 duration: 1.4,
             });
 

@@ -22,58 +22,6 @@
     background: #3a2430;
 }
 
-.heroImage {
-    object-fit: cover;
-}
-
-.heroLighting {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(33, 18, 25, 0.38),
-            transparent 40%,
-            transparent 65%,
-            rgba(33, 18, 25, 0.45)
-        );
-}
-
-.photoEdition {
-    position: absolute;
-    top: 30px;
-    right: 36px;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 7px;
-    color: #fbf7f1;
-}
-
-.photoEdition > span:first-child {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: 32px;
-    line-height: 1;
-}
-
-.photoEdition > span:last-child {
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-.photoCaption {
-    position: absolute;
-    right: 30px;
-    bottom: 25px;
-    color: #fbf7f1;
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-align: right;
-}
-
 .editorialPanel {
     position: relative;
     z-index: 2;
@@ -98,15 +46,6 @@
     line-height: 1.02;
     letter-spacing: -0.05em;
     overflow-wrap: anywhere;
-}
-
-.heroAccent {
-    margin-top: 18px;
-    color: #87452b;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(1.4rem, 2.5vw, 2.5rem);
-    font-style: italic;
-    line-height: 1.2;
 }
 
 .heroDescription {
@@ -150,7 +89,7 @@
 }
 
 .chapterNav a:hover {
-    color: #87452b;
+    color: #8a2f48;
 }
 
 /* Consultation rail */
@@ -170,25 +109,6 @@
         );
 }
 
-.enquiryOrbit {
-    position: absolute;
-    top: -100px;
-    right: -120px;
-    width: 340px;
-    height: 340px;
-    border: 1px solid rgba(251, 247, 241, 0.12);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.enquiryOrbit::after {
-    position: absolute;
-    inset: 22px;
-    border: 1px solid rgba(251, 247, 241, 0.08);
-    border-radius: 50%;
-    content: "";
-}
-
 /* Doctor editorial */
 
 .doctorPhotograph {
@@ -197,19 +117,6 @@
     overflow: hidden;
     border-radius: 28px;
     background: #e7dac8;
-}
-
-.doctorWatermark {
-    position: absolute;
-    top: -100px;
-    right: -30px;
-    color: rgba(58, 36, 48, 0.045);
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(6rem, 12vw, 13rem);
-    line-height: 1;
-    letter-spacing: -0.08em;
-    pointer-events: none;
-    user-select: none;
 }
 
 /* Accessible native accordion */
@@ -272,139 +179,8 @@
 
 .question summary:focus-visible,
 .chapterNav a:focus-visible {
-    outline: 2px solid #87452b;
+    outline: 2px solid #8a2f48;
     outline-offset: 5px;
-}
-
-/* Related treatment editorial tiles */
-
-.relatedTile {
-    isolation: isolate;
-    transition:
-        border-color 300ms ease,
-        box-shadow 300ms ease;
-}
-
-.relatedTile:hover {
-    border-color: rgba(180, 100, 60, 0.45);
-    box-shadow: 0 15px 45px rgba(58, 36, 48, 0.07);
-}
-
-.relatedOrbit {
-    position: absolute;
-    top: -80px;
-    right: -90px;
-    width: 260px;
-    height: 260px;
-    border-width: 1px;
-    border-style: solid;
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-/* Closing photographic chapter */
-
-.closingSection {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding: 110px 0;
-    color: #fbf7f1;
-    background: #3a2430;
-}
-
-.closingMedia {
-    position: absolute;
-    inset: 0 0 0 35%;
-    z-index: -2;
-}
-
-.closingLighting {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        linear-gradient(
-            90deg,
-            #3a2430 0%,
-            #3a2430 25%,
-            rgba(58, 36, 48, 0.94) 44%,
-            rgba(58, 36, 48, 0.38) 100%
-        );
-}
-
-/* Controlled editorial motion */
-
-@media (prefers-reduced-motion: no-preference) {
-    .heroImage {
-        animation: photographicArrival
-            2800ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .editorialPanel {
-        animation: panelArrival
-            1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    }
-
-    .panelContent {
-        animation: contentArrival
-            950ms cubic-bezier(0.16, 1, 0.3, 1)
-            150ms both;
-    }
-
-    .relatedTile {
-        transition:
-            transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-            border-color 300ms ease,
-            box-shadow 300ms ease;
-    }
-
-    .relatedTile:hover {
-        transform: translateY(-3px);
-    }
-
-    .relatedOrbit {
-        transition: transform 700ms ease;
-    }
-
-    .relatedTile:hover .relatedOrbit {
-        transform: scale(1.12);
-    }
-}
-
-@keyframes photographicArrival {
-    from {
-        transform: scale(1.045);
-    }
-
-    to {
-        transform: scale(1);
-    }
-}
-
-@keyframes panelArrival {
-    from {
-        opacity: 0.7;
-        transform: translateY(16px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes contentArrival {
-    from {
-        opacity: 0.4;
-        transform: translateY(10px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 /* Tablet */
@@ -424,17 +200,8 @@
         margin-left: 28px;
     }
 
-    .photoCaption {
-        top: 90px;
-        bottom: auto;
-    }
-
     .chapterNav {
         gap: 8px 26px;
-    }
-
-    .closingSection {
-        padding: 85px 0;
     }
 }
 
@@ -448,26 +215,6 @@
     .heroPhotograph {
         min-height: 320px;
         border-radius: 22px;
-    }
-
-    .photoEdition {
-        top: 22px;
-        right: 20px;
-    }
-
-    .photoEdition > span:first-child {
-        font-size: 25px;
-    }
-
-    .photoEdition > span:last-child {
-        font-size: 9px;
-    }
-
-    .photoCaption {
-        top: 75px;
-        right: 20px;
-        max-width: 160px;
-        font-size: 9px;
     }
 
     .editorialPanel {
@@ -485,10 +232,6 @@
         margin-top: 18px;
         font-size: clamp(2.25rem, 8.6vw, 3.5rem);
         line-height: 1.08;
-    }
-
-    .heroAccent {
-        font-size: 1.35rem;
     }
 
     .heroDescription {
@@ -517,12 +260,6 @@
         font-size: 12px;
     }
 
-    .doctorWatermark {
-        top: -35px;
-        right: 0;
-        font-size: 5.5rem;
-    }
-
     .question summary {
         min-height: 76px;
         gap: 16px;
@@ -536,24 +273,10 @@
     .question > p {
         padding-right: 10px;
     }
-
-    .closingSection {
-        padding: 72px 0;
-    }
-
-    .closingMedia {
-        inset: 0;
-    }
-
-    .closingLighting {
-        background: rgba(58, 36, 48, 0.91);
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .questionIcon,
-    .relatedTile,
-    .relatedOrbit,
     .chapterNav a {
         transition: none;
     }

@@ -249,22 +249,9 @@ export function DesktopTreatmentMenu({
 
                 <div className={styles.panelHeader}>
 
-                    <div className={styles.headerIdentity}>
-
-                        <span className={styles.headerLine} />
-
-                        <p className={styles.eyebrow}>
-                            The Elysèa collection
-                        </p>
-
-                    </div>
-
                     <span className={styles.collectionCount}>
 
-                        {TREATMENT_STATS.categoryCount}
-                        {" collections · "}
-                        {TREATMENT_STATS.serviceCount}
-                        {" treatments"}
+                        {TREATMENT_STATS.serviceCount} treatments in {TREATMENT_STATS.categoryCount} areas
 
                     </span>
 
@@ -303,10 +290,6 @@ export function DesktopTreatmentMenu({
                                             : ""
                                     }`}
                                 >
-
-                                    <span className={styles.categoryNumber}>
-                                        {category.number}
-                                    </span>
 
                                     <div className={styles.categoryContent}>
 
@@ -359,7 +342,7 @@ export function DesktopTreatmentMenu({
                         className={styles.secondaryAction}
                     >
 
-                        Speak with our clinic
+                        Contact the clinic
 
                         <ArrowUpRight
                             aria-hidden="true"
@@ -391,11 +374,11 @@ export function MobileTreatmentCollections({
 
             <summary className="flex min-h-12
                 cursor-pointer list-none items-center
-                justify-between gap-4 py-2 pl-9
+                justify-between gap-4 py-2 
                 text-sm font-semibold text-gild
                 [&::-webkit-details-marker]:hidden">
 
-                Explore treatment collections
+                Browse treatment areas
 
                 <ChevronDown
                     aria-hidden="true"
@@ -473,7 +456,7 @@ export function MobileTreatmentCollections({
 
                                     </p>
 
-                                    <p className="mt-1 text-[10px]
+                                    <p className="mt-1 text-[13px]
                                         text-cream/80">
 
                                         {category.serviceCount}
