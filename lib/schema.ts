@@ -2,6 +2,7 @@ import type { InsightArticle } from "./insights";
 import type { Treatment } from "./treatments";
 import { CLINIC_MEDIA } from "./clinic-media";
 import { CLINIC, HOURS } from "./clinic";
+import { TREATMENT_CATEGORIES } from "./treatments";
 import {
     absoluteUrl,
     SITE_URL,
@@ -21,7 +22,9 @@ export function getClinicSchema() {
                 "@type": "MedicalClinic",
                 "@id": `${SITE_URL}/#clinic`,
                 name: SITE_NAME,
+                alternateName: CLINIC.alternateNames,
                 url: absoluteUrl("/"),
+                sameAs: CLINIC.profiles,
                 description: SITE_DESCRIPTION,
                 telephone: CLINIC.phone,
                 email: CLINIC.email,
@@ -48,7 +51,31 @@ export function getClinicSchema() {
                         closes: row.closes,
                     })),
                 areaServed: { "@type": "City", name: CLINIC.city },
-                employee: { "@id": `${SITE_URL}/about#doctor` },
+                employee: {
+                    "@type": "Person",
+                    "@id": `${SITE_URL}/about#doctor`,
+                    name: CLINIC.doctor.name,
+                    jobTitle: CLINIC.doctor.additionalDesignations,
+                    url: absoluteUrl("/about"),
+                },
+                hasOfferCatalog: {
+                    "@type": "OfferCatalog",
+                    name: `Treatments at ${SITE_NAME}`,
+                    itemListElement: TREATMENT_CATEGORIES.map((category) => ({
+                        "@type": "OfferCatalog",
+                        name: category.name,
+                        url: absoluteUrl(category.href),
+                        itemListElement: category.services.map((treatment) => ({
+                            "@type": "Offer",
+                            itemOffered: {
+                                "@type": "Service",
+                                "@id": `${absoluteUrl(treatment.href)}#service`,
+                                name: treatment.name,
+                                url: absoluteUrl(treatment.href),
+                            },
+                        })),
+                    })),
+                },
                 image: absoluteUrl(
                     CLINIC_MEDIA.receptionWide
                 ),
@@ -60,6 +87,7 @@ export function getClinicSchema() {
                 "@type": "WebSite",
                 "@id": `${SITE_URL}/#website`,
                 name: SITE_NAME,
+                alternateName: CLINIC.alternateNames,
                 url: absoluteUrl("/"),
                 inLanguage: "en-IN",
                 publisher: {

@@ -1,5 +1,6 @@
 "use client";
 
+import PhotoHero from "@/components/photo-hero";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -93,6 +94,18 @@ const questionMetadata: Record<string, QuestionMeta> = {
         keywords: "",
         href: "/insights/first-hair-consultation-bharuch",
         label: "Prepare for a hair consultation",
+    },
+    "Which is the best skin or hair clinic in Bharuch?": {
+        topic: "consultation",
+        keywords: "compare top choose",
+        href: "/insights",
+        label: "Read the guides",
+    },
+    "Is Elysea Aesthetics the same as Elysèa Aesthetic Clinic?": {
+        topic: "visit",
+        keywords: "name spelling",
+        href: "/our-clinic",
+        label: "See the clinic",
     },
     "Can I ask about acne scars and pigmentation together?": {
         topic: "treatments",
@@ -232,155 +245,119 @@ export default function FaqExperience() {
 
             {/* 01 — Search-led editorial hero */}
 
-            <header className={styles.hero}>
+            <PhotoHero
+                src={CLINIC_MEDIA.logoWall}
+                position="54% 100%"
+                trail={[{ label: "Home", href: "/" }, { label: "FAQs" }]}
+                title="Common questions"
+            >
+                <p>Search for a topic, or browse the full list below.</p>
 
-                <div className={`${container} relative`}>
+                <form
+                    role="search"
+                    aria-label="Search frequently asked questions"
+                    className={styles.searchExperience}
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        goToQuestions();
+                    }}
+                >
 
-                    <nav
-                        aria-label="Breadcrumb"
-                        className="flex items-center gap-3
-                            text-xs font-medium text-cream/85"
+                    <label
+                        htmlFor="faq-search"
+                        className="sr-only"
                     >
-                        <Link
-                            href="/"
-                            className="hover:text-gild"
-                        >
-                            Home
-                        </Link>
+                        Search frequently asked questions
+                    </label>
 
-                        <span aria-hidden="true">/</span>
+                    <div className={styles.searchBar}>
 
-                        <span aria-current="page">
-                            FAQs
-                        </span>
-                    </nav>
+                        <Search
+                            aria-hidden="true"
+                            className="h-5 w-5 shrink-0
+                                text-wine sm:h-6 sm:w-6"
+                        />
 
-                    <div className={styles.heroContent}>
+                        <input
+                            id="faq-search"
+                            type="search"
+                            value={query}
+                            autoComplete="off"
+                            onChange={(event) =>
+                                updateSearch(event.target.value)
+                            }
+                            placeholder="What would you like to know?"
+                            className={styles.searchInput}
+                        />
 
-                        <h1 className={styles.heroTitle}>
-                            Common questions
-                        </h1>
-
-                        <p className={styles.heroDescription}>
-
-                            Search for a topic, or browse the full list below.
-
-                        </p>
-
-                        {/* Search */}
-
-                        <form
-                            role="search"
-                            aria-label="Search frequently asked questions"
-                            className={styles.searchExperience}
-                            onSubmit={(event) => {
-                                event.preventDefault();
-                                goToQuestions();
-                            }}
-                        >
-
-                            <label
-                                htmlFor="faq-search"
-                                className="sr-only"
+                        {query && (
+                            <button
+                                type="button"
+                                aria-label="Clear search"
+                                onClick={resetSearch}
+                                className={styles.clearButton}
                             >
-                                Search frequently asked questions
-                            </label>
-
-                            <div className={styles.searchBar}>
-
-                                <Search
+                                <X
                                     aria-hidden="true"
-                                    className="h-5 w-5 shrink-0
-                                        text-wine sm:h-6 sm:w-6"
+                                    className="h-5 w-5"
                                 />
+                            </button>
+                        )}
 
-                                <input
-                                    id="faq-search"
-                                    type="search"
-                                    value={query}
-                                    autoComplete="off"
-                                    onChange={(event) =>
-                                        updateSearch(event.target.value)
-                                    }
-                                    placeholder="What would you like to know?"
-                                    className={styles.searchInput}
-                                />
+                        <button
+                            type="submit"
+                            className={styles.searchButton}
+                            aria-label="View matching questions"
+                        >
 
-                                {query && (
-                                    <button
-                                        type="button"
-                                        aria-label="Clear search"
-                                        onClick={resetSearch}
-                                        className={styles.clearButton}
-                                    >
-                                        <X
-                                            aria-hidden="true"
-                                            className="h-5 w-5"
-                                        />
-                                    </button>
-                                )}
+                            <span className="hidden sm:inline">
+                                Find answers
+                            </span>
 
-                                <button
-                                    type="submit"
-                                    className={styles.searchButton}
-                                    aria-label="View matching questions"
-                                >
+                            <ArrowUpRight
+                                aria-hidden="true"
+                                className="h-5 w-5"
+                            />
 
-                                    <span className="hidden sm:inline">
-                                        Find answers
-                                    </span>
-
-                                    <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="h-5 w-5"
-                                    />
-
-                                </button>
-
-                            </div>
-
-                            <p className="mt-3 text-xs
-                                leading-relaxed text-cream/80">
-
-                                Search our {FAQS.length} frequently
-                                asked questions.
-
-                            </p>
-
-                        </form>
-
-                        {/* Quick discovery */}
-
-                        <div className={styles.quickSearches}>
-
-                            {quickSearches.map((item) => (
-
-                                <button
-                                    key={item.query}
-                                    type="button"
-                                    aria-pressed={
-                                        query === item.query &&
-                                        topic === "all"
-                                    }
-                                    onClick={() =>
-                                        selectQuickSearch(item.query)
-                                    }
-                                    className={styles.quickSearch}
-                                >
-
-                                    {item.label}
-
-                                </button>
-
-                            ))}
-
-                        </div>
+                        </button>
 
                     </div>
 
-                </div>
+                    <p className="mt-3 text-sm
+                        leading-relaxed text-cream/90">
 
-            </header>
+                        Search our {FAQS.length} frequently
+                        asked questions.
+
+                    </p>
+
+                </form>
+
+                <div className={styles.quickSearches}>
+
+                    {quickSearches.map((item) => (
+
+                        <button
+                            key={item.query}
+                            type="button"
+                            aria-pressed={
+                                query === item.query &&
+                                topic === "all"
+                            }
+                            onClick={() =>
+                                selectQuickSearch(item.query)
+                            }
+                            className={styles.quickSearch}
+                        >
+
+                            {item.label}
+
+                        </button>
+
+                    ))}
+
+                </div>
+            </PhotoHero>
 
             {/* 02 — Interactive knowledge experience */}
 
@@ -784,7 +761,7 @@ export default function FaqExperience() {
                                                         leading-relaxed"
                                                 >
 
-                                                    <dt className="text-cream/80">
+                                                    <dt className="text-cream/90">
                                                         {item.label}
                                                     </dt>
 

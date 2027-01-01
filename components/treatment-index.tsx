@@ -1,62 +1,50 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, FocusEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { Flutes } from "@/components/flutes";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import { TREATMENT_MEDIA } from "@/lib/treatment-media";
 import { TREATMENT_CATEGORIES, TREATMENT_STATS } from "@/lib/treatments";
-import { cn } from "@/lib/utils";
 
-/** Long enough to cross another row on the way to the photograph. */
-const HOVER_INTENT = 110;
+import styles from "./treatment-index.module.css";
 
-function getMedia(slug: string) {
-    return (
-        TREATMENT_MEDIA[slug] ?? {
-            src: CLINIC_MEDIA.receptionWide,
-            position: "center",
-        }
-    );
+/** Each card is a shade deeper than the one it covers. */
+const TONES = ["blush", "sand", "petal", "wine", "plum", "ink"] as const;
+
+/**
+ * A pinned card counts as visible to the browser even when later cards lie on
+ * top of it. Someone moving through the links by keyboard would lose sight of
+ * the focused link, so the page returns to the place where its card is free.
+ */
+function uncover(event: FocusEvent<HTMLElement>) {
+    if (!event.target.matches(":focus-visible")) return;
+
+    const card = event.currentTarget;
+    const marker = card.previousElementSibling;
+    const style = getComputedStyle(card);
+    if (!marker || style.position !== "sticky") return;
+
+    window.scrollTo({
+        top:
+            window.scrollY +
+            marker.getBoundingClientRect().top -
+            parseFloat(style.top),
+        behavior: "instant",
+    });
 }
 
+/** One card for each treatment area. They pin and stack while scrolling. */
 export default function TreatmentIndex() {
-    const [{ active, previous }, setView] = useState<{
-        active: number;
-        previous: number | null;
-    }>({ active: 0, previous: null });
-    const timer = useRef<number | undefined>(undefined);
-
-    useEffect(() => () => window.clearTimeout(timer.current), []);
-
-    function show(index: number, delay = 0) {
-        window.clearTimeout(timer.current);
-        timer.current = window.setTimeout(() => {
-            setView((view) =>
-                view.active === index
-                    ? view
-                    : { active: index, previous: view.active }
-            );
-        }, delay);
-    }
-
-    const category = TREATMENT_CATEGORIES[active];
-    const media = getMedia(category.slug);
-    const before =
-        previous === null
-            ? null
-            : getMedia(TREATMENT_CATEGORIES[previous].slug);
-
     return (
         <section
             aria-labelledby="treatments-title"
             className="bg-cream py-16 text-plum sm:py-24 lg:py-28"
         >
-            <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
+            <div className="mx-auto max-w-[1440px] px-3 sm:px-10 lg:px-16">
+                <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4 px-2 sm:px-0">
                     <div>
                         <h2
                             id="treatments-title"
@@ -78,106 +66,71 @@ export default function TreatmentIndex() {
                     </Link>
                 </div>
 
-                <div className="mt-9 grid gap-x-16 lg:mt-14 lg:grid-cols-12 xl:gap-x-24">
-                    <ul
-                        className="border-b border-plum/15 lg:col-span-7"
-                        onPointerLeave={() => window.clearTimeout(timer.current)}
-                    >
-                        {TREATMENT_CATEGORIES.map((item, index) => {
-                            const thumbnail = getMedia(item.slug);
-                            const isActive = index === active;
+                <div
+                    className={styles.stack}
+                    style={{ "--count": TREATMENT_CATEGORIES.length } as CSSProperties}
+                >
+                    {TREATMENT_CATEGORIES.map((category, index) => {
+                        const media = TREATMENT_MEDIA[category.slug] ?? {
+                            src: CLINIC_MEDIA.receptionWide,
+                            position: "center",
+                        };
+                        const order = {
+                            "--index": index,
+                            "--marker": `--card-${index}`,
+                            "--next": `--card-${index + 1}`,
+                        } as CSSProperties;
 
-                            return (
-                                <li key={item.slug} className="border-t border-plum/15">
-                                    <Link
-                                        href={item.href}
-                                        onPointerEnter={(event) => {
-                                            if (event.pointerType === "mouse") {
-                                                show(index, HOVER_INTENT);
-                                            }
-                                        }}
-                                        onFocus={() => show(index)}
-                                        className="group flex items-center gap-4 py-4 lg:min-h-[104px] lg:gap-6 lg:py-3"
-                                    >
-                                        <span className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-2xl bg-sand lg:hidden">
-                                            <Image
-                                                src={thumbnail.src}
-                                                alt=""
-                                                fill
-                                                sizes="120px"
-                                                className="object-cover"
-                                                style={{ objectPosition: thumbnail.position }}
-                                            />
-                                        </span>
-                                        <span
-                                            className={cn(
-                                                "min-w-0 flex-1 transition-[transform,color] duration-500 ease-out",
-                                                isActive && "lg:text-wine motion-safe:lg:translate-x-4"
-                                            )}
-                                        >
-                                            <span className="block font-display text-[1.6rem] font-medium leading-tight tracking-[-0.03em] lg:text-[clamp(2.2rem,3.4vw,3.2rem)]">
-                                                {item.name}
-                                            </span>
-                                            <span className="mt-1 block text-sm leading-relaxed text-plum/75 lg:hidden">
-                                                {item.services
-                                                    .slice(0, 2)
-                                                    .map((service) => service.name)
-                                                    .join(", ")}{" "}
-                                                and {item.services.length - 2} more
-                                            </span>
-                                        </span>
-                                        <ArrowRight
-                                            aria-hidden="true"
-                                            className={cn(
-                                                "h-5 w-5 shrink-0 transition-opacity duration-300 lg:h-6 lg:w-6",
-                                                isActive ? "lg:text-wine" : "lg:opacity-30"
-                                            )}
-                                        />
-                                    </Link>
-                                </li>
-                            );
-                        })}
-                    </ul>
-
-                    {/* Desktop preview of the highlighted area */}
-                    <div className="hidden lg:col-span-5 lg:block">
-                        <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] bg-sand">
-                            {before && (
-                                <Image
-                                    src={before.src}
-                                    alt=""
-                                    fill
-                                    sizes="45vw"
-                                    className="object-cover"
-                                    style={{ objectPosition: before.position }}
-                                />
-                            )}
-                            <Flutes
+                        return [
+                            // Marks where the card sits before it is pinned.
+                            <span
+                                key={`${category.slug}-marker`}
+                                aria-hidden="true"
+                                className={styles.marker}
+                                style={order}
+                            />,
+                            <article
                                 key={category.slug}
-                                src={media.src}
-                                position={media.position}
-                                sizes="45vw"
-                                ribs={7}
-                                mode={before ? "swap" : "scroll"}
-                            />
-                        </div>
-
-                        <p className="mt-6 text-[15px] font-semibold">
-                            {category.name} treatments
-                        </p>
-                        <ul className="mt-2 flex min-h-[132px] flex-wrap content-start gap-x-5">
-                            {category.services.map((service) => (
-                                <li key={service.id}>
-                                    <Link
-                                        href={service.href}
-                                        className="inline-flex min-h-8 items-center text-[15px] text-plum/85 underline decoration-plum/25 underline-offset-4 transition-colors hover:text-wine hover:decoration-wine"
-                                    >
-                                        {service.name}
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
+                                aria-labelledby={`area-${category.slug}`}
+                                className={styles.slot}
+                                style={order}
+                                onFocus={uncover}
+                            >
+                                <div
+                                    className={styles.card}
+                                    data-tone={TONES[index % TONES.length]}
+                                >
+                                    <div className={styles.words}>
+                                        <h3 id={`area-${category.slug}`}>
+                                            <Link href={category.href} className={styles.area}>
+                                                <span>{category.name}</span>
+                                                <span aria-hidden="true" className={styles.arrow}>
+                                                    <ArrowRight className="h-5 w-5" />
+                                                </span>
+                                            </Link>
+                                        </h3>
+                                        <ul className={styles.treatments}>
+                                            {category.services.map((service) => (
+                                                <li key={service.id}>
+                                                    <Link href={service.href}>{service.name}</Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                    <div className={styles.photo}>
+                                        <Image
+                                            src={media.src}
+                                            alt=""
+                                            fill
+                                            sizes="(min-width: 1024px) 60vw, 100vw"
+                                            className="object-cover"
+                                            style={{ objectPosition: media.position }}
+                                        />
+                                    </div>
+                                </div>
+                            </article>,
+                        ];
+                    })}
                 </div>
             </div>
         </section>

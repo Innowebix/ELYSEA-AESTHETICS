@@ -181,6 +181,14 @@ async function main() {
                 `Missing Twitter card: ${route}`
             );
 
+            // Medical advertising rules bar claims such as "best" or "No.1".
+            const claims = [
+                html.match(/<title>(.*?)<\/title>/i)?.[1],
+                getMeta(html, "name", "description"),
+                html.match(/<h1\b[^>]*>([\s\S]+?)<\/h1>/i)?.[1],
+            ].join(" ");
+            assert.doesNotMatch(claims, /\b(best|no\.? ?1|number one|leading|top)\b/i, "Superlative claim on " + route);
+
             console.log(
                 `[PASS] ${shouldIndex ? "INDEX" : "NOINDEX"} ${route}`
             );

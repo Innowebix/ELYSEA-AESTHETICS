@@ -1,5 +1,5 @@
+import PhotoHero, { heroButton, heroLink } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,128 +57,35 @@ export default function OurClinicPage() {
 
             {/* 01 — Architectural editorial cover */}
 
-            <header className={styles.hero}>
-
-                <div className={container}>
-
-                    <nav
-                        aria-label="Breadcrumb"
-                        className="mb-8 flex items-center gap-3
-                            text-xs font-medium text-plum/75"
+            <PhotoHero
+                src={CLINIC_MEDIA.receptionWide}
+                alt="Wide view of the reception at Elysèa Aesthetic Clinic"
+                position="37% 40%"
+                trail={[{ label: "Home", href: "/" }, { label: "Our Clinic" }]}
+                title="Inside the clinic"
+            >
+                <p>
+                    See where you&apos;ll check in, then plan your visit to
+                    Zadeshwar, {CLINIC.city}.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a href="#results" className={heroButton}>
+                        See the photos
+                        <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                    <a href="#plan-your-visit" className={heroLink}>
+                        Plan your visit
+                    </a>
+                    <a
+                        href={CLINIC_MEDIA.receptionWide}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={heroLink}
                     >
-                        <Link
-                            href="/"
-                            className="hover:text-wine"
-                        >
-                            Home
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <span aria-current="page">
-                            Our Clinic
-                        </span>
-
-                    </nav>
-
-                    <div className={styles.coverStage}>
-
-                        {/* Unobstructed architectural photograph */}
-
-                        <figure className={styles.coverPhoto}>
-
-                            <Flutes
-                                src={CLINIC_MEDIA.receptionWide}
-                                alt="Wide view of the reception at Elysèa Aesthetic Clinic"
-                                sizes="(min-width:1440px) 1312px, 100vw"
-                                ribs={12}
-                            />
-
-                            <a
-                                href={CLINIC_MEDIA.receptionWide}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="View full reception photograph in a new tab"
-                                className={styles.expandButton}
-                            >
-                                <Maximize2
-                                    aria-hidden="true"
-                                    className="h-5 w-5"
-                                />
-                            </a>
-
-                        </figure>
-
-                        {/* Integrated editorial title panel */}
-
-                        <div className={styles.coverPanel}>
-
-                            <div className={styles.coverPanelInner}>
-
-                                <h1 className={styles.heroTitle}>
-                                    Inside the clinic
-                                </h1>
-
-                                <p className={styles.heroDescription}>
-
-                                    See where you&apos;ll check in, then plan
-                                    your visit to Zadeshwar,
-                                    {` ${CLINIC.city}`}.
-
-                                </p>
-
-                                <div className="mt-7 flex flex-wrap
-                                    items-center gap-4">
-
-                                    <a
-                                        href="#results"
-                                        className="group inline-flex
-                                            min-h-12 items-center gap-4
-                                            rounded-full bg-plum px-6
-                                            py-3 text-sm font-semibold
-                                            text-cream transition-colors
-                                            hover:bg-ink"
-                                    >
-
-                                        See the photos
-
-                                        <ArrowDown
-                                            aria-hidden="true"
-                                            className="h-4 w-4
-                                                motion-safe:transition-transform
-                                                motion-safe:group-hover:translate-y-1"
-                                        />
-
-                                    </a>
-
-                                    <a
-                                        href="#plan-your-visit"
-                                        className="inline-flex min-h-11
-                                            items-center gap-2 text-sm
-                                            font-semibold text-wine
-                                            hover:underline"
-                                    >
-
-                                        Plan your visit
-
-                                        <ArrowUpRight
-                                            aria-hidden="true"
-                                            className="h-4 w-4"
-                                        />
-
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
+                        View this photo full size
+                    </a>
                 </div>
-
-            </header>
+            </PhotoHero>
 
             {/* 02 — Architectural photographic exhibition */}
 

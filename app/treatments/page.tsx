@@ -1,5 +1,5 @@
+import PhotoHero, { heroButton, heroLink } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,8 +19,6 @@ import {
     TREATMENT_STATS,
 } from "@/lib/treatments";
 
-import styles from "./treatments.module.css";
-
 export const metadata: Metadata = createPageMetadata({
     title: `Skin, Hair & Laser Treatments in ${CLINIC.city} | Elysèa`,
     description: `Explore skin, hair and laser treatments at ${CLINIC.name} in ${CLINIC.city}, including acne care, hair fall assessment, laser hair reduction and facials.`,
@@ -36,70 +34,25 @@ export default function TreatmentsPage() {
         <div className="relative bg-porcelain text-plum">
 
             {/* 01 — Editorial hero */}
-            <header className={styles.heroShell}>
-                <div className={styles.heroStage}>
-
-                    {/* Cinematic photographic canvas */}
-                    <div className={styles.heroMedia}>
-                        <Flutes
-                            src={
-                                TREATMENT_MEDIA["medical-facials"]?.src ??
-                                CLINIC_MEDIA.receptionWide
-                            }
-                            alt=""
-                            sizes="(min-width: 1024px) 75vw, 100vw"
-                            position={TREATMENT_MEDIA["medical-facials"]?.position ??
-                                    "center"}
-                        />
-                    </div>
-
-                    {/* Cinematic lighting */}
-                    <div
-                        aria-hidden="true"
-                        className={styles.heroLighting}
-                    />
-
-                    <div className={styles.heroInner}>
-
-                        <div className={styles.heroContent}>
-
-                            <h1 className={styles.heroTitle}>
-                                Skin, hair and laser treatments
-                            </h1>
-
-                            <p className={styles.heroDescription}>
-                                {TREATMENT_STATS.serviceCount} treatments in {TREATMENT_STATS.categoryCount} areas. Browse by area, or search for the concern you have in mind.
-                            </p>
-
-                            <div className={styles.heroActions}>
-                                <a
-                                    href="#treatment-collection"
-                                    className={styles.primaryAction}
-                                >
-                                    Browse by area
-                                    <ArrowDown
-                                        aria-hidden="true"
-                                        className="h-4 w-4"
-                                    />
-                                </a>
-
-                                <a
-                                    href="#treatment-directory"
-                                    className={styles.secondaryAction}
-                                >
-                                    Search treatments
-                                    <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="h-4 w-4"
-                                    />
-                                </a>
-                            </div>
-
-                        </div>
-
-                    </div>
+            <PhotoHero
+                src={TREATMENT_MEDIA["medical-facials"].src}
+                position="63% 42%"
+                trail={[{ label: "Home", href: "/" }, { label: "Treatments" }]}
+                title="Skin, hair and laser treatments"
+            >
+                <p>
+                    {TREATMENT_STATS.serviceCount} treatments in {TREATMENT_STATS.categoryCount} areas. Browse by area, or search for the concern you have in mind.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a href="#treatment-collection" className={heroButton}>
+                        Browse by area
+                        <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                    <a href="#treatment-directory" className={heroLink}>
+                        Search treatments
+                    </a>
                 </div>
-            </header>
+            </PhotoHero>
 
             {/* 02 — Photographic collection */}
             <section

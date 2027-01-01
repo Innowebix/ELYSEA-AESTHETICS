@@ -1,7 +1,8 @@
 /**
  * Patient reviews copied word for word from the clinic's Google listing.
  * Never write, shorten, correct or translate one. To add a review, paste the
- * full text exactly as it appears on Google.
+ * full text exactly as it appears on Google. Leave out reviews that describe the
+ * doctor with a title the listed qualifications do not show.
  */
 export interface GoogleReview {
     name: string;
@@ -22,18 +23,6 @@ export const GOOGLE_REVIEWS: readonly GoogleReview[] = [
         name: "Meet Patel",
         stars: 5,
         text: "Amazing Experience with consulting and skin care advice to daily routine medicine all very comfortable.",
-        copiedOn: "2027-01-01",
-    },
-    {
-        name: "Chandrika",
-        stars: 5,
-        text: "One of the best cosmetic dermatologist in bharuch. Had a great experience at Elysea Aesthetic Clicnic with Dr.Vrujal and her staff❤️",
-        copiedOn: "2027-01-01",
-    },
-    {
-        name: "Shweta Khilwani",
-        stars: 5,
-        text: "It was a good experience..definitely recommend it:)My skin has been glowing & healthy after using the treatments.The best dermatologist in the town with advanced machines..I would highly recommend her!",
         copiedOn: "2027-01-01",
     },
 ];

@@ -3,56 +3,6 @@
    Design System V1.0
    ===================================================== */
 
-.hero {
-    padding-top: 122px;
-    padding-bottom: 64px;
-}
-
-.coverStage {
-    position: relative;
-    isolation: isolate;
-}
-
-.coverPhoto {
-    position: relative;
-    min-height: clamp(540px, 76svh, 820px);
-    overflow: hidden;
-    background: #e7dac8;
-    border-radius: 4px 4px 28px 4px;
-}
-
-.coverPanel {
-    position: absolute;
-    z-index: 2;
-    bottom: -1px;
-    left: -1px;
-    width: min(57%, 690px);
-    background: #f8f0ed;
-    border-radius: 0 28px 0 0;
-}
-
-.coverPanelInner {
-    padding: clamp(28px, 3.5vw, 54px)
-        clamp(22px, 4vw, 60px) 22px 0;
-}
-
-.heroTitle {
-    margin-top: 20px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(3.2rem, 5.5vw, 6.4rem);
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.055em;
-}
-
-.heroDescription {
-    max-width: 410px;
-    margin-top: 18px;
-    color: rgba(58, 36, 48, 0.83);
-    font-size: 15px;
-    line-height: 1.85;
-}
-
 /* Full-size photograph controls */
 
 .expandButton {
@@ -176,23 +126,6 @@
 
 @media (max-width: 1023px) {
 
-    .hero {
-        padding-top: 108px;
-        padding-bottom: 50px;
-    }
-
-    .coverPhoto {
-        min-height: 650px;
-    }
-
-    .coverPanel {
-        width: min(76%, 650px);
-    }
-
-    .heroTitle {
-        font-size: clamp(3rem, 7vw, 5rem);
-    }
-
     .gallery {
         gap: 32px;
     }
@@ -207,42 +140,6 @@
    ===================================================== */
 
 @media (max-width: 639px) {
-
-    .hero {
-        padding-top: 100px;
-        padding-bottom: 40px;
-    }
-
-    .coverPhoto {
-        min-height: 0;
-        aspect-ratio: 4 / 5;
-        border-radius: 4px 4px 22px 4px;
-    }
-
-    .coverPanel {
-        position: relative;
-        bottom: auto;
-        left: auto;
-        width: calc(100% - 16px);
-        margin-top: -38px;
-        border-radius: 0 22px 0 0;
-    }
-
-    .coverPanelInner {
-        padding: 26px 12px 12px 0;
-    }
-
-    .heroTitle {
-        margin-top: 17px;
-        font-size: clamp(2.8rem, 10vw, 4.2rem);
-        line-height: 1.08;
-        letter-spacing: -0.045em;
-    }
-
-    .heroDescription {
-        margin-top: 14px;
-        font-size: 14px;
-    }
 
     .expandButton {
         top: 14px;

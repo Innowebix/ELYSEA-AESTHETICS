@@ -89,6 +89,11 @@ check("Coordinates and directions consistent", () => {
     );
 });
 
+check("Map pin is the clinic, not the centre of the embedded map", () => {
+    assert.deepEqual(CLINIC.coordinates, { latitude: 21.7251636, longitude: 73.0392982 });
+    assert.ok(!CLINIC.mapsEmbedUrl.includes(String(CLINIC.coordinates.longitude)));
+});
+
 check("Doctor identity preserved", () => {
     assert.equal(
         CLINIC.doctor.name,
@@ -264,7 +269,7 @@ check("Configured image assets exist", () => {
 });
 
 check("Shared FAQ content is complete", () => {
-    assert.equal(FAQS.length, 12);
+    assert.equal(FAQS.length, 14);
 
     assert.equal(
         new Set(FAQS.map(item => item.question)).size,
@@ -332,6 +337,10 @@ check("Structured clinic address and hours are consistent", () => {
     assert.ok(clinic);
     assert.equal(clinic.employee["@id"], getDoctorSchema()["@id"]);
     assert.equal(clinic.areaServed.name, CLINIC.city);
+    assert.deepEqual(clinic.alternateName, CLINIC.alternateNames);
+    assert.deepEqual(clinic.sameAs, CLINIC.profiles);
+    assert.equal(clinic.hasOfferCatalog.itemListElement
+        .reduce((total, item) => total + item.itemListElement.length, 0), 34);
     assert.equal(clinic.medicalSpecialty, undefined);
 
     assert.deepEqual(clinic.address, {

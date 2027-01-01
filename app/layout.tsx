@@ -8,6 +8,8 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import Overture from "@/components/overture";
+import { OVERTURE_SCRIPT } from "@/lib/overture";
 import Atmosphere from "@/components/atmosphere";
 import { GoogleTagManager } from "@next/third-parties/google";
 
@@ -53,17 +55,24 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="en" className={`${display.variable} ${sans.variable}`}>
+        <html
+            lang="en"
+            className={`${display.variable} ${sans.variable}`}
+            // The opening screen's script marks this element before React loads.
+            suppressHydrationWarning
+        >
 
             <body>
+                <script dangerouslySetInnerHTML={{ __html: OVERTURE_SCRIPT }} />
                 {isProduction && <GoogleTagManager gtmId="GTM-TM8W8CM3" />}
-                <a
-                    href="#main-content"
-                    className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"
-                >
-                    Skip to main content
-                </a>
                 <SmoothScroll>
+                    <Overture />
+                    <a
+                        href="#main-content"
+                        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-full focus:bg-plum focus:px-5 focus:py-2 focus:text-sm focus:font-semibold focus:text-cream"
+                    >
+                        Skip to main content
+                    </a>
                     <div className="relative">
                         <Navbar />
                         <noscript>

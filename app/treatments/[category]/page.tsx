@@ -1,5 +1,6 @@
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
+import PhotoHero, { heroButton } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import TreatmentRows from "@/components/treatment-rows";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -26,8 +27,6 @@ import {
     TREATMENT_CATEGORIES,
 } from "@/lib/treatments";
 
-import styles from "./category.module.css";
-
 interface PageProps {
     params: Promise<{
         category: string;
@@ -50,12 +49,15 @@ export async function generateMetadata({
         notFound();
     }
 
+    const description = TREATMENT_EDITORIAL[slug]?.description ??
+        `Explore ${category.name.toLowerCase()} services.`;
+
     return createPageMetadata({
         title: TREATMENT_EDITORIAL[slug]?.title ??
             `${category.name} Treatments in ${CLINIC.city} | ${CLINIC.name}`,
-        description:
-            TREATMENT_EDITORIAL[slug]?.description ??
-            `Explore ${category.name.toLowerCase()} services at ${CLINIC.name} in ${CLINIC.city}.`,
+        description: description.includes(CLINIC.city)
+            ? description
+            : `${description} At ${CLINIC.name}, ${CLINIC.city}.`,
         pathname: category.href,
     });
 }
@@ -63,6 +65,16 @@ export async function generateMetadata({
 const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
+
+const categoryGuides: Readonly<Record<string, readonly { label: string; href: string }[]>> = {
+    "skin-concern": [
+        { label: "How to choose a skin clinic", href: "/insights/choosing-a-skin-clinic-bharuch" },
+    ],
+    hair: [
+        { label: "How to choose a hair clinic", href: "/insights/choosing-a-hair-clinic-bharuch" },
+        { label: "Prepare for your first hair consultation", href: "/insights/first-hair-consultation-bharuch" },
+    ],
+};
 
 const consultationTopics = [
     {
@@ -118,87 +130,27 @@ export default async function CategoryPage({
 
             {/* 01 — Signature editorial masthead */}
 
-            <header
-                className={`${container} pb-16 pt-28 sm:pb-24 sm:pt-32 lg:pt-36`}
+            <PhotoHero
+                src={media?.src ?? CLINIC_MEDIA.receptionWide}
+                position={media?.position}
+                trail={[
+                    { label: "Home", href: "/" },
+                    { label: "Treatments", href: "/treatments" },
+                    { label: category.name },
+                ]}
+                title={editorial?.heading ?? category.name}
             >
-                <nav
-                    aria-label="Breadcrumb"
-                    className="mb-10 flex flex-wrap items-center gap-3 text-xs font-medium text-plum/75"
-                >
-                    <Link href="/" className="hover:text-wine">
-                        Home
-                    </Link>
-
-                    <span aria-hidden="true">/</span>
-
-                    <Link
-                        href="/treatments"
-                        className="hover:text-wine"
-                    >
-                        Treatments
-                    </Link>
-
-                    <span aria-hidden="true">/</span>
-
-                    <span aria-current="page">
-                        {category.name}
-                    </span>
-                </nav>
-
-                <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-
-                    <div className={`${styles.masthead} lg:col-span-8`}>
-
-                        <h1 className="font-display text-[clamp(2.7rem,6.2vw,5.8rem)] font-medium leading-[1] tracking-[-0.04em]">
-                            {editorial?.heading ?? category.name}
-                        </h1>
-
-                    </div>
-
-                    <div className={`${styles.introduction} lg:col-span-4 lg:pb-2`}>
-
-                        <p className="max-w-lg text-sm leading-[1.85] text-plum/80 sm:text-[15px]">
-                            {editorial?.description ??
-                                `Explore our ${category.name.toLowerCase()} services and discuss treatment suitability with our clinic.`}
-                        </p>
-
-                        <a
-                            href="#category-treatments"
-                            className="group mt-6 inline-flex min-h-12 items-center gap-5 rounded-full bg-plum px-6 py-3 text-sm font-semibold text-cream transition-colors hover:bg-ink"
-                        >
-                            See all {category.serviceCount} treatments
-
-                            <ArrowDown
-                                aria-hidden="true"
-                                className="h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-1"
-                            />
-                        </a>
-
-                    </div>
-
+                <p>
+                    {editorial?.description ??
+                        `Explore our ${category.name.toLowerCase()} services and discuss treatment suitability with our clinic.`}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a href="#category-treatments" className={heroButton}>
+                        See all {category.serviceCount} treatments
+                        <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                    </a>
                 </div>
-
-                {/* Panoramic photographic canvas */}
-
-                <figure className={`${styles.photograph} mt-10 sm:mt-14`}>
-
-                    <div className="relative min-h-[360px] overflow-hidden rounded-[24px] bg-plum sm:min-h-[440px] sm:rounded-[32px] lg:min-h-[clamp(380px,42vw,600px)]">
-
-                        {media && (
-                            <Flutes
-                                src={media.src}
-                                alt=""
-                                sizes="(min-width:1440px) 1312px, 100vw"
-                                position={media.position}
-                                ribs={12}
-                            />
-                        )}
-
-                    </div>
-
-                </figure>
-
-            </header>
+            </PhotoHero>
 
             {/* 02 — Editorial treatment showcase */}
 
@@ -276,18 +228,16 @@ export default async function CategoryPage({
 
                         <div className="lg:col-span-7">
 
-                            {(slug === "skin-concern" || slug === "hair") && (
+                            {(categoryGuides[slug] ?? []).map((guide) => (
                                 <Link
-                                    href={slug === "hair"
-                                        ? "/insights/first-hair-consultation-bharuch"
-                                        : "/insights/choosing-a-skin-clinic-bharuch"}
-                                    className="mb-4 inline-flex min-h-12 items-center gap-2 text-sm font-semibold underline underline-offset-4"
+                                    key={guide.href}
+                                    href={guide.href}
+                                    className="mb-4 mr-8 inline-flex min-h-12 items-center gap-2 text-sm font-semibold underline underline-offset-4"
                                 >
-                                    {slug === "hair" ? "Prepare for your first hair consultation" : "How to choose a skin clinic"}
+                                    {guide.label}
                                     <ArrowUpRight aria-hidden="true" size={16} />
                                 </Link>
-                            )}
-
+                            ))}
                             {(editorial?.questions ?? consultationTopics).map((topic) => (
                                 <article
                                     key={topic.title}

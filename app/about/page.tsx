@@ -1,5 +1,5 @@
+import PhotoHero, { heroButton } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -36,9 +36,6 @@ const whatsappUrl = createWhatsAppUrl(
 const container =
     "mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16";
 
-const eyebrow =
-    "text-sm font-semibold text-wine";
-
 const consultationSteps = [
     {
         number: "01",
@@ -74,179 +71,60 @@ export default function AboutPage() {
 
             {/* 01 — Editorial cover */}
 
-            <header className={styles.hero}>
-
-                <div className={container}>
-
-                    <nav
-                        aria-label="Breadcrumb"
-                        className="relative z-10 flex items-center
-                            gap-3 text-xs font-medium text-plum/75"
-                    >
-                        <Link
-                            href="/"
-                            className="hover:text-wine"
-                        >
-                            Home
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <span aria-current="page">
-                            About Us
-                        </span>
-                    </nav>
-
-                    <div className={styles.cover}>
-
-                        {/* Main editorial typography */}
-
-                        <div className={styles.coverContent}>
-
-                            <h1 className={styles.coverTitle}>
-                                {doctor.name}
-                            </h1>
-
-                            <p className="text-lg font-medium text-wine">
-
-                                    {doctor.designation}
-
-                                </p>
-
-                            <p className={styles.coverDescription}>
-                                A visit starts with your concerns and what you
-                                hope to change, before any treatment is discussed.
-                            </p>
-
-                            <a
-                                href="#story"
-                                className="group mt-7 inline-flex
-                                    min-h-12 items-center gap-5
-                                    rounded-full bg-plum px-6 py-3
-                                    text-sm font-semibold text-cream
-                                    transition-colors hover:bg-ink"
-                            >
-
-                                Read about the doctor
-
-                                <ArrowDown
-                                    aria-hidden="true"
-                                    className="h-4 w-4
-                                        motion-safe:transition-transform
-                                        motion-safe:group-hover:translate-y-1"
-                                />
-
-                            </a>
-
-                        </div>
-
-                        {/* Architectural portrait */}
-
-                        <figure className={styles.portrait}>
-
-                            <div className={styles.portraitFrame}>
-
-                                <Flutes
-                                    src={CLINIC_MEDIA.doctorPortrait}
-                                    alt={doctor.name}
-                                    sizes="(min-width:1024px) 36vw, 90vw"
-                                    position="center 18%"
-                                    ribs={7}
-                                />
-
-                            </div>
-
-                        </figure>
-
-                        {/* Editorial side rail */}
-
-                        <aside
-                            aria-label="Clinic location and experience"
-                            className={styles.coverRail}
-                        >
-
-                            <div className={styles.railLocation}>
-
-                                <span className={eyebrow}>
-                                    Based in
-                                </span>
-
-                                <p className="mt-3 font-display
-                                    text-2xl leading-tight">
-
-                                    {CLINIC.city}
-
-                                </p>
-
-                                <p className="mt-1 text-xs
-                                    text-plum/75">
-
-                                    {CLINIC.region}, {CLINIC.country}
-
-                                </p>
-
-                            </div>
-
-                            <div className={styles.railExperience}>
-
-                                <p className={styles.experienceNumber}>
-
-                                    {doctor.experienceYears}+
-
-                                </p>
-
-                                <p className="mt-2 text-xs
-                                    leading-relaxed text-plum/80">
-
-                                    Years of experience
-                                    in the medical field
-
-                                </p>
-
-                            </div>
-
-                        </aside>
-
-                    </div>
-
-                    {/* 02 — Professional identity strip */}
-
-                    <dl className={styles.credentials}>
-
-                        <div>
-
-                            <dt>Qualifications</dt>
-
-                            <dd>{doctor.qualifications}</dd>
-
-                        </div>
-
-                        <div>
-
-                            <dt>Professional role</dt>
-
-                            <dd>
-                                {doctor.designation}
-                                <span>
-                                    {doctor.additionalDesignations}
-                                </span>
-                            </dd>
-
-                        </div>
-
-                        <div>
-
-                            <dt>Registration number</dt>
-
-                            <dd>{doctor.registrationNumber}</dd>
-
-                        </div>
-
-                    </dl>
-
+            <PhotoHero
+                layout="portrait"
+                src={CLINIC_MEDIA.doctorPortrait}
+                alt={doctor.name}
+                position="50% 12%"
+                trail={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+                title={doctor.name}
+            >
+                <p className="text-lg font-semibold">{doctor.designation}</p>
+                <p className="mt-2">
+                    A visit starts with your concerns and what you hope to
+                    change, before any treatment is discussed.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a href="#story" className={heroButton}>
+                        Read about the doctor
+                        <ArrowDown aria-hidden="true" className="h-4 w-4" />
+                    </a>
                 </div>
+            </PhotoHero>
 
-            </header>
+            <div className={container}>
+                <dl className={styles.credentials}>
+                    <div>
+                        <dt>Qualifications</dt>
+                        <dd>{doctor.qualifications}</dd>
+                    </div>
+                    <div>
+                        <dt>Professional role</dt>
+                        <dd>
+                            {doctor.designation}
+                            <span>{doctor.additionalDesignations}</span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Experience</dt>
+                        <dd>
+                            {doctor.experienceYears}+ years
+                            <span>In the medical field</span>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Registration number</dt>
+                        <dd>{doctor.registrationNumber}</dd>
+                    </div>
+                    <div>
+                        <dt>Based in</dt>
+                        <dd>
+                            {CLINIC.city}
+                            <span>{CLINIC.region}, {CLINIC.country}</span>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
 
             {/* 03 — The person behind the clinic */}
 

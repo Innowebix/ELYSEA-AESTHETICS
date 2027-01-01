@@ -84,6 +84,21 @@ This is the project design target.
 
 Decorative icons do not need to be enlarged to this size.
 
+## Heroes
+
+Every page opens with `components/photo-hero.tsx`: a photo from edge to
+edge, with the title and introduction along its foot. While the page
+scrolls, the photo moves 40% slower than the words. The plum shade is
+attached to the words, so they stay readable over white walls. Pass a
+`position` that keeps the subject in view when a phone crops the sides.
+
+## Treatment Cards
+
+`components/treatment-index.tsx` shows one card per treatment area. Cards pin
+below the menu and stack while scrolling, each a shade deeper than the last.
+With reduced motion, or on a screen too short for a whole card, they are a
+plain column.
+
 ## Photography
 
 Use authentic clinic photographs.
@@ -105,6 +120,12 @@ clears as if seen through ribbed glass, after the ribbed wall in the
 clinic's reception. Use it for a page's main photo or for a photo that
 changes when someone makes a choice. Do not add fade-up entrances to
 sections. Other movement should only answer something the visitor did.
+
+Hero photos also move with the scroll, as described under Heroes.
+
+The one exception is the opening screen in `components/overture.tsx`, which
+plays for about 1.5 seconds on the first page of a browser session. Its
+timing is set in `lib/overture.ts`.
 
 Respect reduced-motion preferences.
 Essential content must remain accessible.

@@ -1,5 +1,5 @@
+import PhotoHero, { heroButton, heroLink } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import TreatmentRows from "@/components/treatment-rows";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -7,7 +7,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import {
-    ArrowDown,
     ArrowLeft,
     ArrowUpRight,
     MessageCircle,
@@ -63,7 +62,7 @@ export async function generateMetadata({
     return createPageMetadata({
         title: reviewed?.seoTitle ?? `${serviceName} in ${CLINIC.city} | ${CLINIC.name}`,
         description: reviewed?.seoDescription ??
-            `Enquire about ${serviceName} at ${CLINIC.name} in ${CLINIC.cityRegion}. Contact our clinic for information and availability.`,
+            `${serviceName} at ${CLINIC.name} in Zadeshwar, ${CLINIC.city}. ${CONSULTATIONS[treatment.id]?.question ?? "What should I ask first?"} See what to ask and how to book.`,
         pathname: treatment.href,
     });
 }
@@ -183,157 +182,44 @@ export default async function TreatmentPage({
 
             {/* 01 — Layered cinematic treatment hero */}
 
-            <header className={styles.heroShell}>
-
-                <div className={container}>
-
-                    <nav
-                        aria-label="Breadcrumb"
-                        className="mb-7 flex flex-wrap items-center
-                            gap-x-3 gap-y-2 text-xs font-medium
-                            leading-relaxed text-plum/75 sm:mb-9"
+            <PhotoHero
+                src={media?.src ?? CLINIC_MEDIA.receptionWide}
+                position={media?.position}
+                trail={[
+                    { label: "Home", href: "/" },
+                    { label: "Treatments", href: "/treatments" },
+                    { label: category.name, href: category.href },
+                    { label: treatment.name },
+                ]}
+                title={treatment.name}
+            >
+                <p>
+                    Ask {CLINIC.doctor.name} whether {treatment.name} suits you, what it involves and which alternatives to consider.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a
+                        href={treatment.whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={heroButton}
                     >
-                        <Link
-                            href="/"
-                            className="hover:text-wine"
-                        >
-                            Home
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <Link
-                            href="/treatments"
-                            className="hover:text-wine"
-                        >
-                            Treatments
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <Link
-                            href={category.href}
-                            className="hover:text-wine"
-                        >
-                            {category.name}
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <span aria-current="page">
-                            {treatment.name}
-                        </span>
-                    </nav>
-
-                    <div className={styles.heroComposition}>
-
-                        <figure className={styles.heroPhotograph}>
-
-                            {media && (
-                                <Flutes
-                                    src={media.src}
-                                    alt=""
-                                    sizes="(min-width:1440px) 1312px, 100vw"
-                                    position={media.position}
-                                    ribs={12}
-                                />
-                            )}
-
-                        </figure>
-
-                        <div className={styles.editorialPanel}>
-
-                            <div className={styles.panelContent}>
-
-                                <h1 className={styles.heroTitle}>
-                                    {treatment.name}
-                                </h1>
-
-                                <p className={styles.heroDescription}>
-                                    Ask {CLINIC.doctor.name} whether {treatment.name} suits you, what it involves and which alternatives to consider.
-                                </p>
-
-                                <div className={styles.heroActions}>
-
-                                    <a
-                                        href={treatment.whatsappUrl}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="group inline-flex min-h-12
-                                            items-center justify-center gap-3
-                                            rounded-full bg-plum px-6 py-3
-                                            text-sm font-semibold text-cream
-                                            transition-colors hover:bg-ink"
-                                    >
-                                        <MessageCircle
-                                            aria-hidden="true"
-                                            className="h-4 w-4"
-                                        />
-
-                                        Ask about this treatment
-
-                                        <ArrowUpRight
-                                            aria-hidden="true"
-                                            className="h-4 w-4
-                                                motion-safe:transition-transform
-                                                motion-safe:group-hover:-translate-y-0.5
-                                                motion-safe:group-hover:translate-x-0.5"
-                                        />
-                                    </a>
-
-                                    <a
-                                        href="#treatment-overview"
-                                        className="group inline-flex min-h-11
-                                            items-center gap-3 text-sm
-                                            font-semibold text-plum
-                                            hover:text-wine"
-                                    >
-                                        What to know first
-
-                                        <ArrowDown
-                                            aria-hidden="true"
-                                            className="h-4 w-4
-                                                motion-safe:transition-transform
-                                                motion-safe:group-hover:translate-y-1"
-                                        />
-                                    </a>
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    {/* Chapter navigation */}
-
-                    <nav
-                        aria-label="On this page"
-                        className={styles.chapterNav}
-                    >
-
-                        <a href="#treatment-overview">
-                            Treatment overview
-                        </a>
-
-                        <a href="#treatment-consultation">
-                            Your consultation
-                        </a>
-
-                        <a href="#treatment-doctor">
-                            Meet your doctor
-                        </a>
-
-                        <a href="#treatment-questions">
-                            Questions to discuss
-                        </a>
-
-                    </nav>
-
+                        <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                        Ask about this treatment
+                    </a>
+                    <a href="#treatment-overview" className={heroLink}>
+                        What to know first
+                    </a>
                 </div>
+            </PhotoHero>
 
-            </header>
+            <div className={container}>
+                <nav aria-label="On this page" className={styles.chapterNav}>
+                    <a href="#treatment-overview">Treatment overview</a>
+                    <a href="#treatment-consultation">Your consultation</a>
+                    <a href="#treatment-doctor">Meet your doctor</a>
+                    <a href="#treatment-questions">Questions to discuss</a>
+                </nav>
+            </div>
 
             {/* 02 — Treatment information and enquiry rail */}
 

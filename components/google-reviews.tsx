@@ -101,7 +101,8 @@ export default function GoogleReviews() {
                         </p>
                     </div>
 
-                    <div className="flex gap-3">
+                    {/* Nothing to move through when every review already fits. */}
+                    <div className={cn("flex gap-3", edge.start && edge.end && "hidden")}>
                         {([-1, 1] as const).map((direction) => {
                             const Icon = direction === 1 ? ArrowRight : ArrowLeft;
                             const atEdge = direction === 1 ? edge.end : edge.start;

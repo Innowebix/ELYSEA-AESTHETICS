@@ -1,10 +1,9 @@
+import PhotoHero, { heroButton, heroLink } from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 import {
-    ArrowDown,
     ArrowUpRight,
     MessageCircle,
 } from "lucide-react";
@@ -14,6 +13,7 @@ import JsonLd from "@/components/json-ld";
 import { CLINIC, createWhatsAppUrl } from "@/lib/clinic";
 import { CLINIC_MEDIA } from "@/lib/clinic-media";
 import { createPageMetadata } from "@/lib/seo";
+import { TRAVEL_CITIES } from "@/lib/travel";
 import { getBreadcrumbSchema, getClinicSchema } from "@/lib/schema";
 
 import VisitDetails from "./visit-details";
@@ -49,116 +49,33 @@ export default function ContactPage() {
 
             {/* 01 — The concierge cover */}
 
-            <header className={styles.hero}>
-
-                <div className={container}>
-
-                    <nav
-                        aria-label="Breadcrumb"
-                        className="flex items-center gap-3 text-xs
-                            font-medium text-plum/75"
+            <PhotoHero
+                src={CLINIC_MEDIA.receptionPortrait}
+                alt="Reception interior at Elysèa Aesthetic Clinic"
+                position="50% 24%"
+                trail={[{ label: "Home", href: "/" }, { label: "Contact Us" }]}
+                title="Contact the clinic"
+            >
+                <p>
+                    Message, call or email to ask about a treatment or request
+                    an appointment. The clinic confirms every booking before
+                    you travel.
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+                    <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={heroButton}
                     >
-                        <Link href="/" className="hover:text-wine">
-                            Home
-                        </Link>
-
-                        <span aria-hidden="true">/</span>
-
-                        <span aria-current="page">Contact Us</span>
-                    </nav>
-
-                    <div className={styles.heroComposition}>
-
-                        <div className={styles.heroContent}>
-
-                            <h1 className={styles.heroTitle}>
-                                Contact the clinic
-                            </h1>
-
-                            <div className={styles.heroDescription}>
-
-                                <p className="max-w-md text-[17px] leading-relaxed text-plum/85">
-
-                                    Message, call or email to ask about a treatment or request an appointment. The clinic confirms every booking before you travel.
-
-                                </p>
-
-                            </div>
-
-                            <div className={styles.heroActions}>
-
-                                <a
-                                    href={whatsappUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="group inline-flex min-h-[52px]
-                                        items-center justify-center gap-4
-                                        rounded-full bg-plum px-7 py-3
-                                        text-sm font-semibold text-cream
-                                        transition-colors hover:bg-ink"
-                                >
-
-                                    <MessageCircle
-                                        aria-hidden="true"
-                                        className="h-4 w-4"
-                                    />
-
-                                    Message on WhatsApp
-
-                                    <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="h-4 w-4
-                                            motion-safe:transition-transform
-                                            motion-safe:group-hover:-translate-y-1
-                                            motion-safe:group-hover:translate-x-1"
-                                    />
-
-                                </a>
-
-                                <a
-                                    href="#visit"
-                                    className="group inline-flex min-h-11
-                                        items-center gap-3 text-sm
-                                        font-semibold text-wine"
-                                >
-
-                                    Find the clinic
-
-                                    <ArrowDown
-                                        aria-hidden="true"
-                                        className="h-4 w-4
-                                            motion-safe:transition-transform
-                                            motion-safe:group-hover:translate-y-1"
-                                    />
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                        {/* Authentic clinic photography */}
-
-                        <figure className={styles.heroPhotograph}>
-
-                            <div className={styles.photoFrame}>
-
-                                <Flutes
-                                    src={CLINIC_MEDIA.receptionPortrait}
-                                    alt="Reception interior at Elysèa Aesthetic Clinic"
-                                    sizes="(min-width:1024px) 38vw, 100vw"
-                                    ribs={7}
-                                />
-
-                            </div>
-
-                        </figure>
-
-                    </div>
-
+                        <MessageCircle aria-hidden="true" className="h-5 w-5" />
+                        Message on WhatsApp
+                    </a>
+                    <a href="#visit" className={heroLink}>
+                        Find the clinic
+                    </a>
                 </div>
-
-            </header>
+            </PhotoHero>
 
             {/* 02 — Integrated concierge communication panel */}
 
@@ -191,15 +108,20 @@ export default function ContactPage() {
                     <div>
                         <h3 className="font-display text-2xl">Get directions from your city</h3>
                         <p className="mt-2 text-sm leading-6 text-plum/80">
-                            Choose a starting city in Google Maps, then adjust the departure point for your route.
+                            Drive times are approximate and change with traffic. Choose a starting city to
+                            open the route in Google Maps, then adjust the departure point.
                         </p>
                         <ul className="mt-5 grid gap-x-6 sm:grid-cols-2">
-                            {["Ankleshwar", "Surat", "Vadodara", "Anand", "Nadiad", "Ahmedabad", "Mumbai"].map(city => (
+                            {TRAVEL_CITIES.map(({ city, state, drive }) => (
                                 <li key={city} className="border-t border-plum/15">
-                                    <a href={`${CLINIC.mapsDirectionsUrl}&origin=${encodeURIComponent(city + (city === "Mumbai" ? ", Maharashtra" : ", Gujarat"))}`}
-                                        aria-label={`Directions from ${city} to ${CLINIC.name} in ${CLINIC.city}`}
+                                    <a href={`${CLINIC.mapsDirectionsUrl}&origin=${encodeURIComponent(`${city}, ${state}`)}`}
+                                        aria-label={`${city}, about ${drive} by road. Directions to ${CLINIC.name} in ${CLINIC.city}`}
                                         className="flex min-h-14 items-center justify-between gap-2 text-sm font-semibold hover:text-wine">
-                                        {city} <ArrowUpRight aria-hidden="true" size={16} />
+                                        <span>
+                                            {city}
+                                            <span className="ml-2 font-normal text-plum/80">about {drive}</span>
+                                        </span>
+                                        <ArrowUpRight aria-hidden="true" size={16} />
                                     </a>
                                 </li>
                             ))}

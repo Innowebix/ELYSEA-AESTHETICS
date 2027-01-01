@@ -1,5 +1,6 @@
+import { CLINIC_MEDIA } from "@/lib/clinic-media";
+import PhotoHero from "@/components/photo-hero";
 import EnquiryBand from "@/components/enquiry-band";
-import { Flutes } from "@/components/flutes";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -80,98 +81,37 @@ export default async function InsightPage({
 
                 {/* Magazine-inspired article masthead */}
 
-                <header className={styles.articleHeader}>
-
-                    <div className={styles.container}>
-
-                        <nav
-                            aria-label="Breadcrumb"
-                            className="flex flex-wrap gap-3
-                                text-xs text-plum/75"
-                        >
-                            <Link href="/">Home</Link>
-
-                            <span aria-hidden="true">/</span>
-
-                            <Link href="/insights">Insights</Link>
-
-                            <span aria-hidden="true">/</span>
-
-                            <span aria-current="page">
-                                {article.title}
-                            </span>
-                        </nav>
-
-                        <div className={styles.articleHeading}>
-
-                            <p className="mt-6 text-sm font-semibold
-                                text-wine">
-
-                                {article.category}
-
-                            </p>
-
-                            <h1 className={styles.articleTitle}>
-                                {article.title}
-                            </h1>
-
-                            <p className={styles.articleExcerpt}>
-                                {article.excerpt}
-                            </p>
-
-                            {article.updatedOn && (
-                                <p className="mt-5 text-sm text-plum/75">
-                                    By {CLINIC.name}, updated{" "}
-                                    <time dateTime={article.updatedOn}>
-                                        {new Date(article.updatedOn).toLocaleDateString(
-                                            "en-IN",
-                                            { dateStyle: "long", timeZone: "UTC" }
-                                        )}
-                                    </time>
-                                </p>
-                            )}
-
-                            {article.review && (
-
-                                <div className="mx-auto mt-6 max-w-xl
-                                    border-t border-plum/15 pt-5
-                                    text-sm leading-relaxed text-plum/80">
-
-                                    <p>
-                                        Reviewed by {article.review.reviewer}
-                                    </p>
-
-                                    <p className="mt-2">
-                                        Review date:{" "}
-                                        <time dateTime={article.review.reviewedOn}>
-                                            {article.review.reviewedOn}
-                                        </time>
-                                    </p>
-
-                                </div>
-
-                            )}
-
-                        </div>
-
-                        {cover && (
-
-                            <figure className={styles.articleCover}>
-
-                                <Flutes
-                                    src={cover.src}
-                                    alt=""
-                                    sizes="(min-width:1440px) 1312px, 100vw"
-                                    position={cover.position}
-                                />
-
-                            </figure>
-
-                        )}
-
-                    </div>
-
-                </header>
+                <PhotoHero
+                    src={cover?.src ?? CLINIC_MEDIA.receptionWide}
+                    position={cover?.position}
+                    trail={[
+                        { label: "Home", href: "/" },
+                        { label: "Insights", href: "/insights" },
+                        { label: article.category },
+                    ]}
+                    title={article.title}
+                >
+                    <p>{article.excerpt}</p>
+                    {article.updatedOn && (
+                        <p className="mt-4 text-sm text-cream/90">
+                            By {CLINIC.name}, updated{" "}
+                            <time dateTime={article.updatedOn}>
+                                {new Date(article.updatedOn).toLocaleDateString(
+                                    "en-IN",
+                                    { dateStyle: "long", timeZone: "UTC" }
+                                )}
+                            </time>
+                        </p>
+                    )}
+                    {article.review && (
+                        <p className="mt-2 text-sm text-cream/90">
+                            Reviewed by {article.review.reviewer},{" "}
+                            <time dateTime={article.review.reviewedOn}>
+                                {article.review.reviewedOn}
+                            </time>
+                        </p>
+                    )}
+                </PhotoHero>
 
                 {/* Focused reading experience */}
 

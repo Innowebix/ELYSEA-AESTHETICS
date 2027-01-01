@@ -3,128 +3,22 @@
    Design System V1.0
    ===================================================== */
 
-.hero {
-    position: relative;
-    overflow: hidden;
-    padding-top: 132px;
-    background:
-        radial-gradient(
-            ellipse at 65% 42%,
-            #fbf7f1 0%,
-            transparent 65%
-        ),
-        #f8f0ed;
-}
-
-.cover {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns:
-        minmax(0, 1.15fr)
-        minmax(0, 1fr)
-        minmax(100px, 0.34fr);
-    align-items: center;
-    gap: 0;
-    min-height: clamp(580px, 72svh, 780px);
-    padding-block: 68px 50px;
-}
-
-.coverContent {
-    position: relative;
-    z-index: 3;
-    min-width: 0;
-    padding-top: 20px;
-    padding-right: 12px;
-}
-
-.coverTitle {
-    margin-bottom: 18px;
-    position: relative;
-    margin-top: 28px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(3.4rem, 6.2vw, 6.4rem);
-    font-weight: 500;
-    line-height: 0.98;
-    letter-spacing: -0.04em;
-}
-
-.coverDescription {
-    max-width: 360px;
-    margin-top: 18px;
-    font-size: 15px;
-    line-height: 1.9;
-    color: rgba(58, 36, 48, 0.82);
-}
-
-/* Architectural portrait */
-
-.portrait {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    margin: 0;
-}
-
-.portraitFrame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 0.76;
-    overflow: hidden;
-    border-radius: 50% 50% 8px 8px / 36% 36% 8px 8px;
-    background: #e7dac8;
-}
-
-/* Editorial side rail */
-
-.coverRail {
-    align-self: stretch;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 30px;
-    padding: 90px 0 50px 30px;
-}
-
-.railLocation {
-    padding-top: 18px;
-    border-top: 1px solid rgba(58, 36, 48, 0.18);
-}
-
-.railExperience {
-    padding-top: 24px;
-    border-top: 1px solid rgba(58, 36, 48, 0.18);
-}
-
-.experienceNumber {
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(3.8rem, 6vw, 6.4rem);
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: -0.07em;
-    color: #8a2f48;
-}
-
 /* Professional credentials */
 
 .credentials {
     display: grid;
-    grid-template-columns: 1fr 1.6fr 1fr;
-    margin: 24px 0 0;
-    border-top: 1px solid rgba(58, 36, 48, 0.18);
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 40px 48px;
+    margin: 0;
+    padding-block: 52px 60px;
 }
 
 .credentials > div {
-    padding: 30px 26px 36px;
-    border-right: 1px solid rgba(58, 36, 48, 0.14);
+    grid-column: span 2;
 }
 
-.credentials > div:first-child {
-    padding-left: 0;
-}
-
-.credentials > div:last-child {
-    border-right: 0;
+.credentials > div:nth-child(-n + 2) {
+    grid-column: span 3;
 }
 
 .credentials dt {
@@ -147,7 +41,7 @@
     margin-top: 6px;
     color: rgba(58, 36, 48, 0.8);
     font-family: var(--font-sans), sans-serif;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0;
 }
 
@@ -274,47 +168,6 @@
 
 @media (max-width: 1023px) {
 
-    .hero {
-        padding-top: 115px;
-    }
-
-    .cover {
-        grid-template-columns:
-            minmax(0, 1fr)
-            minmax(0, 0.95fr);
-        gap: 24px;
-        padding-block: 64px 24px;
-        min-height: auto;
-    }
-
-    .coverTitle {
-        font-size: clamp(3.4rem, 7vw, 5.6rem);
-    }
-
-    .coverRail {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        align-items: center;
-        padding: 20px 0 0;
-        border-top: 1px solid rgba(58, 36, 48, 0.15);
-    }
-
-    .railLocation,
-    .railExperience {
-        border: 0;
-        padding-top: 0;
-    }
-
-    .railExperience {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-    }
-
-    .railExperience > p:last-child {
-        max-width: 120px;
-    }
-
     .careJourney {
         gap: 24px;
         margin-top: 55px;
@@ -332,67 +185,13 @@
 
 @media (max-width: 639px) {
 
-    .hero {
-        padding-top: 100px;
-    }
-
-    .cover {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 32px;
-        padding-top: 40px;
-    }
-
-    .coverContent {
-        padding: 0;
-    }
-
-    .coverTitle {
-        margin-top: 22px;
-        font-size: clamp(3.7rem, 14vw, 5.6rem);
-    }
-
-    .coverDescription {
-        margin-top: 12px;
-        font-size: 14px;
-    }
-
-    .portrait {
-        width: calc(100% - 28px);
-        max-width: 390px;
-        margin-inline: auto;
-    }
-
-    .portraitFrame {
-        aspect-ratio: 4 / 5;
-    }
-
-    .coverRail {
-        grid-column: auto;
-        gap: 18px;
-        align-items: flex-start;
-    }
-
-    .railExperience {
-        display: block;
-    }
-
-    .experienceNumber {
-        font-size: 3.8rem;
-    }
-
     .credentials {
-        grid-template-columns: 1fr;
-        margin-top: 10px;
+        gap: 24px;
+        padding-block: 36px 44px;
     }
 
-    .credentials > div {
-        padding: 22px 0;
-        border-right: 0;
-        border-bottom: 1px solid rgba(58, 36, 48, 0.14);
-    }
-
-    .credentials > div:last-child {
-        border-bottom: 0;
+    .credentials > div:nth-child(n) {
+        grid-column: 1 / -1;
     }
 
     .credentials dd {
@@ -459,13 +258,3 @@
     }
 }
 
-@media (max-width: 374px) {
-
-    .coverTitle {
-        font-size: 3.1rem;
-    }
-
-    .coverRail {
-        gap: 10px;
-    }
-}

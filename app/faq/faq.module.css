@@ -3,57 +3,15 @@
    Design System V1.0
    ===================================================== */
 
-.hero {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    padding-top: 122px;
-    padding-bottom: 72px;
-    color: #fbf7f1;
-
-    background:
-        radial-gradient(
-            ellipse at 50% 45%,
-            #503340 0%,
-            #3a2430 55%,
-            #291923 100%
-        );
-}
-
-.heroContent {
-    max-width: 950px;
-    margin-inline: auto;
-    padding-top: 55px;
-    text-align: center;
-}
-
-.heroTitle {
-    margin-top: 30px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(4rem, 8.4vw, 8.5rem);
-    font-weight: 500;
-    line-height: 0.96;
-    letter-spacing: -0.055em;
-}
-
-.heroDescription {
-    max-width: 520px;
-    margin: 14px auto 0;
-    font-size: 15px;
-    line-height: 1.85;
-    color: rgba(251, 247, 241, 0.87);
-}
-
 /* Search-led interaction */
 
 .searchExperience {
-    max-width: 730px;
-    margin: 38px auto 0;
+    margin-top: 20px;
 }
 
 .searchBar {
     display: flex;
-    min-height: 76px;
+    min-height: 64px;
     align-items: center;
     gap: 14px;
     padding: 8px 8px 8px 24px;
@@ -95,7 +53,7 @@
 
 .searchButton {
     display: inline-flex;
-    min-height: 58px;
+    min-height: 48px;
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
@@ -130,18 +88,17 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 9px;
-    margin-top: 24px;
+    gap: 8px;
+    margin-top: 14px;
 }
 
 .quickSearch {
-    min-height: 42px;
-    padding: 10px 17px;
-    border: 1px solid rgba(251, 247, 241, 0.23);
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid rgba(251, 247, 241, 0.45);
     border-radius: 999px;
     color: #fbf7f1;
-    font-size: 12px;
+    font-size: 14px;
     transition:
         background 250ms ease,
         color 250ms ease;
@@ -490,11 +447,6 @@
 
 @media (max-width: 1023px) {
 
-    .hero {
-        padding-top: 110px;
-        padding-bottom: 60px;
-    }
-
     .topicNavigation {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -524,27 +476,8 @@
 
 @media (max-width: 639px) {
 
-    .hero {
-        padding-top: 100px;
-        padding-bottom: 42px;
-    }
-
-    .heroContent {
-        padding-top: 40px;
-    }
-
-    .heroTitle {
-        margin-top: 24px;
-        font-size: clamp(3rem, 12vw, 5rem);
-        letter-spacing: -0.045em;
-    }
-
-    .heroDescription {
-        font-size: 14px;
-    }
-
     .searchExperience {
-        margin-top: 28px;
+        margin-top: 18px;
     }
 
     .searchBar {

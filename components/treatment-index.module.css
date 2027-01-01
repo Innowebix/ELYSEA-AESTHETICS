@@ -1,0 +1,223 @@
+/* Without stacking this is a plain column of cards. That is what visitors get
+   with reduced motion, and on screens too short to hold a whole card. */
+.stack {
+    --menu: 90px;
+    --peek: 14px;
+    --room: 28px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 48px;
+}
+
+.marker {
+    display: block;
+    height: 0;
+}
+
+.slot {
+    margin-bottom: 20px;
+}
+
+.slot:last-child {
+    margin-bottom: 0;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    min-height: 480px;
+    overflow: hidden;
+    border-radius: 32px;
+    background: var(--ground);
+    color: #3a2430;
+    transform-origin: 50% 0;
+}
+
+.card[data-tone="blush"] { --ground: #f2d7cd; }
+.card[data-tone="sand"] { --ground: #e7dac8; }
+.card[data-tone="petal"] { --ground: #e4b3a4; }
+.card[data-tone="wine"] { --ground: #8a2f48; color: #fbf7f1; }
+.card[data-tone="plum"] { --ground: #3a2430; color: #fbf7f1; }
+.card[data-tone="ink"] { --ground: #211219; color: #fbf7f1; }
+
+.words {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 44px 48px 36px;
+}
+
+.area {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.6rem, 4.6vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.arrow {
+    display: grid;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    margin-top: 4px;
+    place-items: center;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+.area:hover .arrow {
+    border-color: transparent;
+    background: #fbf7f1;
+    color: #3a2430;
+}
+
+.treatments {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+}
+
+.treatments a {
+    display: flex;
+    min-height: 46px;
+    align-items: center;
+    border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    padding-block: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: underline transparent 1px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color 200ms ease;
+}
+
+.treatments a:hover {
+    text-decoration-color: currentColor;
+}
+
+/* On dark cards the outline needs the light colour. */
+.card:is([data-tone="wine"], [data-tone="plum"], [data-tone="ink"]) a:focus-visible {
+    outline-color: #fbf7f1;
+    box-shadow: 0 0 0 3px #3a2430;
+}
+
+/* Framed by the card, so only its colour shows along the stacked edges. */
+.photo {
+    position: relative;
+    min-height: 0;
+    margin: 18px 18px 18px 0;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+@media (max-width: 1023px) {
+    .words {
+        padding: 30px 32px 26px;
+    }
+
+    .card {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(150px, 1fr) auto;
+        min-height: 620px;
+    }
+
+    .photo {
+        grid-row: 1;
+        margin: 18px 18px 0;
+    }
+}
+
+@media (max-width: 639px) {
+    .stack {
+        --menu: 84px;
+        --peek: 7px;
+        /* The contact bar at the foot of the screen. */
+        --room: calc(66px + env(safe-area-inset-bottom));
+        margin-top: 32px;
+    }
+
+    .card {
+        grid-template-rows: minmax(110px, 1fr) auto;
+        min-height: 500px;
+        border-radius: 24px;
+    }
+
+    .photo {
+        margin: 10px 10px 0;
+        border-radius: 16px;
+    }
+
+    .words {
+        gap: 12px;
+        padding: 18px 20px 14px;
+    }
+
+    .area {
+        align-items: center;
+        font-size: clamp(1.9rem, 8.6vw, 2.5rem);
+    }
+
+    .arrow {
+        width: 44px;
+        height: 44px;
+        margin-top: 0;
+    }
+
+    .treatments {
+        column-gap: 16px;
+    }
+
+    .treatments a {
+        min-height: 44px;
+        padding-block: 4px;
+        font-size: 14px;
+        line-height: 1.25;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 360px) {
+    .slot {
+        position: sticky;
+        top: calc(var(--menu) + var(--index) * var(--peek));
+        /* Also holds every card until the last one leaves, so the stack
+           scrolls away in one piece. */
+        margin-bottom: calc(5svh + (var(--count) - 1 - var(--index)) * var(--peek));
+    }
+
+    .card {
+        height: calc(100svh - var(--menu) - (var(--count) - 1) * var(--peek) - var(--room));
+        min-height: 0;
+        max-height: 640px;
+        box-shadow: 0 -14px 40px -22px rgba(33, 18, 25, 0.5);
+    }
+
+    /* A covered card steps back while the next one slides over it. */
+    @supports (animation-timeline: view()) and (timeline-scope: --a) {
+        .stack {
+            timeline-scope: --card-1, --card-2, --card-3, --card-4, --card-5;
+        }
+
+        .marker {
+            view-timeline: var(--marker) block;
+        }
+
+        .slot:not(:last-child) .card {
+            animation: step-back linear both;
+            animation-timeline: var(--next);
+            animation-range: cover 25% cover 88%;
+        }
+    }
+}
+
+@keyframes step-back {
+    to {
+        transform: scale(calc(1 - (var(--count) - 1 - var(--index)) * 0.018));
+    }
+}

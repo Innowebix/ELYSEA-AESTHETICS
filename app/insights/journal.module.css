@@ -18,26 +18,6 @@
 
 /* Editorial masthead */
 
-.masthead {
-    padding-top: 122px;
-    background:
-        radial-gradient(ellipse at center, #fbf7f1, transparent 75%),
-        #f8f0ed;
-}
-
-.mastheadContent {
-    padding: 64px 0 72px;
-}
-
-.mastheadTitle {
-    margin-top: 24px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(3.2rem, 6.2vw, 5.8rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-}
-
 /* Featured editorial spread */
 
 .featuredStory {
@@ -135,42 +115,6 @@
 }
 
 /* Individual article cover */
-
-.articleHeader {
-    padding-top: 122px;
-}
-
-.articleHeading {
-    max-width: 1000px;
-    margin-inline: auto;
-    padding: 64px 0 55px;
-    text-align: center;
-}
-
-.articleTitle {
-    margin-top: 25px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(3rem, 6.5vw, 7rem);
-    font-weight: 500;
-    line-height: 1.04;
-    letter-spacing: -0.05em;
-}
-
-.articleExcerpt {
-    max-width: 690px;
-    margin: 26px auto 0;
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    line-height: 1.85;
-    color: rgba(58, 36, 48, 0.82);
-}
-
-.articleCover {
-    position: relative;
-    min-height: clamp(350px, 42vw, 600px);
-    overflow: hidden;
-    border-radius: 4px 4px 28px 4px;
-    background: #e7dac8;
-}
 
 /* Long-form editorial reading */
 
@@ -272,10 +216,6 @@
         padding-inline: 40px;
     }
 
-    .mastheadTitle {
-        font-size: clamp(3.2rem, 8vw, 5rem);
-    }
-
     .featuredStory {
         grid-template-columns: 1fr;
         gap: 35px;
@@ -313,21 +253,6 @@
         padding-inline: 20px;
     }
 
-    .masthead,
-    .articleHeader {
-        padding-top: 100px;
-    }
-
-    .mastheadContent {
-        padding: 40px 0 45px;
-    }
-
-    .mastheadTitle {
-        font-size: clamp(2.7rem, 11vw, 4rem);
-        line-height: 0.95;
-        letter-spacing: -0.05em;
-    }
-
     .featuredPhoto {
         min-height: 0;
         aspect-ratio: 5 / 4;
@@ -347,19 +272,6 @@
         bottom: 16px;
         width: 46px;
         height: 46px;
-    }
-
-    .articleHeading {
-        padding: 45px 0 35px;
-    }
-
-    .articleTitle {
-        font-size: clamp(2.5rem, 10vw, 4rem);
-    }
-
-    .articleCover {
-        min-height: 280px;
-        border-radius: 4px 4px 22px 4px;
     }
 
     .articleParagraph {

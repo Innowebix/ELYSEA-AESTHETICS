@@ -14,6 +14,8 @@ No database or external content API is required.
 - lib/clinic-media.ts: public clinic image paths.
 - lib/reviews.ts: patient reviews copied from Google.
 - lib/clinic-content.ts: shared FAQ and medical disclaimer.
+- lib/travel.ts: starting cities and approximate drive times. These are
+  places people travel from, not clinic locations.
 - lib/treatments.ts: derived treatment catalogue and routes.
 - lib/seo.ts: metadata and indexing configuration.
 - lib/schema.ts: structured data generation.
@@ -59,6 +61,9 @@ Maintain the address components and coordinates centrally.
 
 Generate display addresses and structured postal addresses
 from the same source.
+
+The coordinates must be the clinic's own pin on its Google listing.
+The numbers inside the embed URL are only the centre of the map view.
 
 Google Maps short links and embed URLs must be confirmed
 separately when the clinic location changes.

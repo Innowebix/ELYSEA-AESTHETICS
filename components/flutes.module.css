@@ -61,6 +61,13 @@
         animation-delay: calc(var(--rib) * 35ms);
     }
 
+    /* Wait behind the opening screen and clear as it parts. */
+    :global(html[data-overture="play"]) .load .rib,
+    :global(html[data-overture="play"]) .load .lens,
+    :global(html[data-overture="play"]) .load .rib::after {
+        animation-play-state: paused !important;
+    }
+
     .lens {
         animation: focus 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }

@@ -38,6 +38,14 @@ export const FAQS = [
     answer: "Check who will examine your skin, their qualifications and what the consultation fee covers. For acne, scars or pigmentation, ask how the clinician compares options and how follow-up costs are explained.",
   },
   {
+    question: "Which is the best skin or hair clinic in Bharuch?",
+    answer: "No official body ranks clinics, so compare them on facts you can check: who will see you, their qualifications and registration number, the full cost and how follow-up works. Our guides to choosing a skin clinic and a hair clinic list the questions to ask.",
+  },
+  {
+    question: "Is Elysea Aesthetics the same as Elysèa Aesthetic Clinic?",
+    answer: `Yes. The clinic's name is ${CLINIC.name}, and it is also written as ${CLINIC.alternateNames.join(" or ")}. Appointments take place in Zadeshwar, ${CLINIC.city}.`,
+  },
+  {
     question: "Which appointment should I request for hair fall?",
     answer: "Ask for a hair and scalp consultation. Tell the clinic whether you want to discuss shedding, thinning, patches or dandruff. You can request an appointment without selecting a procedure.",
   },

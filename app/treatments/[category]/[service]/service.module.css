@@ -3,67 +3,6 @@
    Design System V1.0
    ===================================================== */
 
-.heroShell {
-    padding-top: 132px;
-    padding-bottom: 24px;
-}
-
-.heroComposition {
-    position: relative;
-    isolation: isolate;
-    padding-bottom: 1px;
-}
-
-.heroPhotograph {
-    position: relative;
-    min-height: clamp(420px, 42vw, 620px);
-    overflow: hidden;
-    border-radius: 30px;
-    background: #3a2430;
-}
-
-.editorialPanel {
-    position: relative;
-    z-index: 2;
-    width: min(76%, 850px);
-    margin-top: -210px;
-    margin-left: 40px;
-    border: 1px solid rgba(58, 36, 48, 0.09);
-    border-radius: 4px 30px 30px 30px;
-    background: #fbf7f1;
-    box-shadow: 0 24px 75px rgba(58, 36, 48, 0.08);
-}
-
-.panelContent {
-    padding: clamp(30px, 4vw, 64px);
-}
-
-.heroTitle {
-    margin-top: 22px;
-    font-family: var(--font-display), Georgia, serif;
-    font-size: clamp(2.8rem, 5.2vw, 5.6rem);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.05em;
-    overflow-wrap: anywhere;
-}
-
-.heroDescription {
-    max-width: 510px;
-    margin-top: 22px;
-    color: rgba(58, 36, 48, 0.82);
-    font-size: 15px;
-    line-height: 1.85;
-}
-
-.heroActions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
-    margin-top: 28px;
-}
-
 /* Chapter navigation */
 
 .chapterNav {
@@ -72,9 +11,7 @@
     align-items: center;
     justify-content: center;
     gap: 14px 40px;
-    margin-top: 42px;
     padding: 18px 0;
-    border-top: 1px solid rgba(58, 36, 48, 0.14);
     border-bottom: 1px solid rgba(58, 36, 48, 0.14);
 }
 
@@ -186,20 +123,6 @@
 /* Tablet */
 
 @media (max-width: 1023px) {
-    .heroShell {
-        padding-top: 120px;
-    }
-
-    .heroPhotograph {
-        min-height: 430px;
-    }
-
-    .editorialPanel {
-        width: calc(100% - 56px);
-        margin-top: -145px;
-        margin-left: 28px;
-    }
-
     .chapterNav {
         gap: 8px 26px;
     }
@@ -208,51 +131,10 @@
 /* Independent mobile composition */
 
 @media (max-width: 639px) {
-    .heroShell {
-        padding-top: 104px;
-    }
-
-    .heroPhotograph {
-        min-height: 320px;
-        border-radius: 22px;
-    }
-
-    .editorialPanel {
-        width: calc(100% - 20px);
-        margin-top: -85px;
-        margin-left: 10px;
-        border-radius: 4px 22px 22px 22px;
-    }
-
-    .panelContent {
-        padding: 26px 22px 30px;
-    }
-
-    .heroTitle {
-        margin-top: 18px;
-        font-size: clamp(2.25rem, 8.6vw, 3.5rem);
-        line-height: 1.08;
-    }
-
-    .heroDescription {
-        margin-top: 18px;
-        font-size: 14px;
-    }
-
-    .heroActions {
-        gap: 10px;
-        margin-top: 24px;
-    }
-
-    .heroActions > a:first-child {
-        width: 100%;
-    }
-
     .chapterNav {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 4px 12px;
-        margin-top: 30px;
         padding: 12px 0;
     }
 
