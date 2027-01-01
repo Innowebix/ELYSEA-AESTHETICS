@@ -128,52 +128,58 @@ export default function GoogleReviews() {
                         })}
                     </div>
                 </div>
-
-                <ul
-                    id="reviews-track"
-                    ref={track}
-                    tabIndex={0}
-                    aria-labelledby="reviews-title"
-                    className="mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 py-2 [scrollbar-width:none] sm:scroll-px-10 sm:gap-6 sm:px-10 lg:mt-12 lg:scroll-px-16 lg:px-16 [&::-webkit-scrollbar]:hidden"
-                >
-                    {GOOGLE_REVIEWS.map((review) => (
-                        <li
-                            key={review.name}
-                            className="w-[86%] shrink-0 snap-start sm:w-[460px] lg:w-[540px]"
-                        >
-                            <figure className="flex h-full flex-col justify-between gap-8 rounded-[28px] bg-cream p-6 sm:p-9">
-                                <blockquote
-                                    cite={CLINIC.reviewsUrl}
-                                    className={cn(
-                                        "font-display tracking-[-0.01em]",
-                                        getQuoteSize(review.text)
-                                    )}
-                                >
-                                    {review.text}
-                                </blockquote>
-                                <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-plum/15 pt-5">
-                                    <span className="text-[15px] font-semibold">
-                                        {review.name}
-                                    </span>
-                                    <span
-                                        role="img"
-                                        aria-label={`${review.stars} out of 5 stars`}
-                                        className="flex gap-1 text-gild"
-                                    >
-                                        {Array.from({ length: review.stars }, (_, star) => (
-                                            <Star
-                                                key={star}
-                                                aria-hidden="true"
-                                                className="h-4 w-4 fill-current"
-                                            />
-                                        ))}
-                                    </span>
-                                </figcaption>
-                            </figure>
-                        </li>
-                    ))}
-                </ul>
             </div>
+
+            {/* The row runs to both screen edges; its first card lines up with the heading. */}
+            <ul
+                id="reviews-track"
+                ref={track}
+                tabIndex={0}
+                aria-labelledby="reviews-title"
+                className="mt-9 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 py-2 [scrollbar-width:none] sm:scroll-px-10 sm:gap-6 sm:px-10 lg:mt-12 lg:scroll-px-[max(4rem,calc((100%-1440px)/2+4rem))] lg:px-[max(4rem,calc((100%-1440px)/2+4rem))] [&::-webkit-scrollbar]:hidden"
+            >
+                {GOOGLE_REVIEWS.map((review) => (
+                    <li
+                        key={review.name}
+                        className="w-[86%] shrink-0 snap-start sm:w-[460px] lg:w-[540px]"
+                    >
+                        <figure className="flex h-full flex-col justify-between gap-8 rounded-[28px] bg-cream p-6 sm:p-9">
+                            <blockquote
+                                cite={CLINIC.reviewsUrl}
+                                className={cn(
+                                    "whitespace-pre-line font-display tracking-[-0.01em]",
+                                    getQuoteSize(review.text)
+                                )}
+                            >
+                                {review.text}
+                            </blockquote>
+                            <figcaption className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-plum/15 pt-5">
+                                <span className="text-[15px] font-semibold">
+                                    {review.name}
+                                </span>
+                                <span
+                                    role="img"
+                                    aria-label={`${review.stars} out of 5 stars`}
+                                    className="flex gap-1 text-gild"
+                                >
+                                    {Array.from({ length: 5 }, (_, star) => (
+                                        <Star
+                                            key={star}
+                                            aria-hidden="true"
+                                            className={cn(
+                                                "h-4 w-4",
+                                                star < review.stars
+                                                    ? "fill-current"
+                                                    : "text-plum/35"
+                                            )}
+                                        />
+                                    ))}
+                                </span>
+                            </figcaption>
+                        </figure>
+                    </li>
+                ))}
+            </ul>
         </section>
     );
 }
